@@ -1,5 +1,9 @@
 # Bitácora · El Metro
 
+## 29-nov-2026 · Relevo documental de F2
+- Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
+- Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
+
 ## 2026-11-27 · Plan de Reconstrucción 3D v6 («Efecto GTA · Sistema Integrado en Relieve Real»)
 - **Publicado:** `docs/PLAN-RECONSTRUCCION-3D-V6.md` alineado con el plan maestro y la base ejecutable `motorcity/motor-v6/`.
 - **Qué define:** migración sobre el nuevo motor 3D compartido `motor-v6` usando los datos reales ya extraídos de `src/data/` (**12 Zonas Hero**, 5.407 edificios, 760 vías y 406 m de relieve real hasta Santo Domingo con 47,3 % de pendiente), trenes en escala SI (23 × 3,20 × 3,85 m sobre viaducto +6,80 m), cámara cenital única con auto-seguimiento y desvanecimiento alfa por edificio (fin del tramado ajedrezado y de los 276 MB de heap), parkour + acceso a 5 Skateparks cercanos a estaciones y migrador transparente de `elmetro.v1`.
