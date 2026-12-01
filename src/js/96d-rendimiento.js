@@ -40,10 +40,10 @@
       const cuenta = ms => new Promise(res => { let n = 0; const t0 = performance.now(), f = () => { n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(n * 1000 / (performance.now() - t0)); }; requestAnimationFrame(f); });
       const s = S(), antes = { v: s.vistaL, c: s.cal3d }; UI.close(); Game.start('libre', 'lb:San Antonio', { back: 'cover' });
       L.vista(Game.st, '2d'); await cuenta(800); const f2 = await cuenta(3000);
-      let f3 = 0; if (!(s.q === 'low') && G3.init()) { s.cal3d = 0; this.nivel = 0; L.vista(Game.st, 'cen3d'); await cuenta(1000); f3 = await cuenta(3000); }
+      let f3 = 0; if (false) {   /* 3.13.0: Ciudad Libre ya no tiene mundo 3D que medir (ni que crear) */ s.cal3d = 0; this.nivel = 0; L.vista(Game.st, 'cen3d'); await cuenta(1000); f3 = await cuenta(3000); }
       const nv = f3 >= 30 ? 0 : f3 >= 22 ? 1 : f3 >= 16 ? 2 : f3 >= 11 ? 3 : 4; s.cal3d = 'auto'; this.nivel = nv; this._2d = 0;
       const ir2d = !f3 || f3 < 9; s.vistaL = ir2d ? '2d' : (antes.v || 'cen3d'); if (f2 < 24 && s.q !== 'low') s.q = 'low'; Save.write();
-      Game.stop(); Game.start('libre', 'lb:San Antonio', { back: 'cover' }); if (ir2d) L.vista(Game.st, '2d'); else L.vista(Game.st, s.vistaL);
+      Game.stop(); Game.start('libre', 'lb:San Antonio', { back: 'cover' }); L.vista(Game.st, '2d');   /* 3.13.0: la ciudad semi‑3D, el único mundo de Ciudad Libre */
       UI.modal(`<div class="pag">📏 Tu celular</div><h2>${f3 >= 22 ? 'Va muy bien' : f3 >= 11 ? 'Va bien con ajustes' : 'Mejor en 2D'}</h2><div class="kv"><b>Vista 2D</b><span>${Math.round(f2)} cuadros por segundo</span><b>Vista 3D</b><span>${f3 ? Math.round(f3) + ' cuadros por segundo' : 'sin 3D'}</span><b>Calidad 3D</b><span>automática, empieza en «${NOMBRE[nv]}»</span><b>Vista de Ciudad Libre</b><span>${ir2d ? 'desde arriba (2D)' : s.vistaL === 'cen3d' ? '3D cenital' : s.vistaL}</span>${f2 < 24 ? '<b>Calidad gráfica</b><span>celular modesto</span>' : ''}</div><p class="m">Se ajusta solo mientras juegas. Puedes cambiarlo en Ajustes.</p><button class="btn pri" id="mdOk">Listo</button>`);
       const ok = $('#mdOk'); if (ok) ok.onclick = () => UI.close();
     }

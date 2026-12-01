@@ -37,14 +37,16 @@ const Libre = EM.modes.libre = {
      ángulo de base y 🎥 suelta la cámara para mirar la ciudad. */
   VISTAS: [['cen3d', '🛰', '3D Cenital']],
   ZOOMS: [[.55, '🛰', 'de lejos'], [1, '🗺', 'cenital'], [2, '🔎', 'de cerca'], [3.6, '🎮', 'casi tercera persona']], ZU_MAX: 4,   /* 3.11.1: de cerca, una cámara de persecución alta (unos 40° y el ojo a 8 m o más), no pegada a las paredes */
-  zoomPreset(st) { const z = st.zoomU || 1; let i = 0, d = 1e9; this.ZOOMS.forEach((q, k) => { const e = Math.abs(Math.log(z / q[0])); if (e < d) { d = e; i = k; } }); return i; },
-  gl(st) { return !!st.vista3 && !EM.headless && Save.d.settings.q !== 'low' && G3.init(); },
+  ZOOMS2D: [[.6, '🛰', 'de lejos'], [1, '🗺', 'normal'], [1.6, '🔎', 'de cerca'], [2.3, '🏠', 'muy de cerca']],   /* 3.13.0: los acercamientos de la ciudad semi‑3D (más allá, el dibujo se ve borroso) */
+  zooms(st) { return st && st.vista3 ? this.ZOOMS : this.ZOOMS2D; },
+  zoomPreset(st) { const z = st.zoomU || 1; let i = 0, d = 1e9; this.zooms(st).forEach((q, k) => { const e = Math.abs(Math.log(z / q[0])); if (e < d) { d = e; i = k; } }); return i; },
+  gl() { return false; },   /* 3.13.0: Ciudad Libre ya no arma el mundo 3D (el autor, 1‑dic: «elimina ese mundo, debemos ahorrar memoria»): ni el contexto WebGL ni sus mallas se crean aquí */
   vista(st, v) {
-    v = 'cen3d';   /* 3.11.0: la cámara única */
-    if (EM.headless || Save.d.settings.q === 'low' || !G3.init()) { this.msg(st, 'La vista 3D necesita «Calidad gráfica: Normal» y WebGL', 'y'); v = '2d'; }
+    v = '2d';   /* 3.13.0: el único mundo de Ciudad Libre es la ciudad semi‑3D; el 3D se eliminó para ahorrar memoria */
+    if (v !== '2d') { this.msg(st, 'La vista 3D necesita «Calidad gráfica: Normal» y WebGL', 'y'); v = '2d'; }
     st.vista3 = v === '2d' ? null : v; st.cy = st.h; st.cyo = 0; st.cpo = 0; st._cine = null; st._ec = null;
     Save.d.settings.vistaL = v; Save.write();
-    const A = this.VISTAS.find(q => q[0] === v) || this.VISTAS[0]; this.msg(st, A[1] + ' ' + A[2], 'b'); this.updCtl(st);
+    const A = v === '2d' ? ['2d', '🗺', 'Ciudad'] : this.VISTAS.find(q => q[0] === v) || this.VISTAS[0]; this.msg(st, A[1] + ' ' + A[2], 'b'); this.updCtl(st);
   },
   /* joystick coherente con la cámara: en 3D Cenital y 2D el norte es arriba; en 3p/1p/dron/cine sigue el rumbo de la cámara */
   joyMundo(st) { const j = st.joy; if (!st.vista3 || !j.m) return j;
@@ -80,8 +82,7 @@ const Libre = EM.modes.libre = {
     if (sv.veh && (lv === 'lb:ultimo' || (trama && !fresh)) && VEH[sv.veh]) { st.parked = st.parked.filter(p => !(p.kind === sv.veh && dist(p.x, p.y, st.x, st.y) < 40)); st.veh = { kind: sv.veh, col: VEH[sv.veh].col, id: -1 }; st.mode = 'veh'; st.h = sv.h || st.h; }
     if (trama) Trama.init(st);
     if (lv === 'lb:mapa') st.abrirMapa = 1;
-    const prefV = Save.d.settings.vistaL || 'cen3d';
-    st.vista3 = prefV !== '2d' && !EM.headless && Save.d.settings.q !== 'low' ? 'cen3d' : null; st.cy = st.h;   /* 3.11.0: la cámara única (un guardado de 3ª, 1ª, panorámica o cine vuelve a la 3D Cenital) */
+    st.vista3 = null; st.cy = st.h;   /* 3.13.0 (1‑dic, el autor): el mundo jugable es la ciudad semi‑3D, la misma del mapa; el mundo 3D se eliminó de Ciudad Libre para ahorrar memoria */
     st.inicio = { x: st.x, y: st.y }; st.h2 = st.h; st.thr = 0; st.wv = 0; st._crEspera = 25; if (typeof Gente !== 'undefined') Gente.crear(st);
     if (EM.mundoRPG && EM.mundoRPG.initLibre) EM.mundoRPG.initLibre(st);
     return st;
@@ -199,6 +200,7 @@ const Libre = EM.modes.libre = {
     if (st.shake > 0) st.shake -= dt;
     // cámara: sigue al jugador con adelanto y zoom según la velocidad
     const V = this.V(st), kT = st.far ? .42 : st.mode === 'walk' ? 2.1 : st.mode === 'ride' ? (st.ride.line.kind === 'cable' ? 1.5 : 1.15) : st.veh.kind === 'bici' ? 1.8 : lerp(1.7, 1.05, clamp(Math.abs(st.vf) / V.vmax, 0, 1));
+    if (!st.vista3 && st.zoomObj) { st.zoomU = st.zoomObj + ((st.zoomU || 1) - st.zoomObj) * Math.exp(-dt * 9); if (Math.abs(st.zoomU - st.zoomObj) < .004) { st.zoomU = st.zoomObj; st.zoomObj = 0; } }   /* 3.13.0: el 👁 también acerca en la ciudad semi‑3D */
     if (!st.camLibre) { st.cam.k += (kT * (st.zoomU || 1) - st.cam.k) * Math.min(1, dt * 2); const lead = st.mode === 'walk' ? 6 : 1.1 * st.vf; st.cam.x += (st.x + Math.cos(st.h) * lead - st.cam.x) * Math.min(1, dt * 4); st.cam.y += (st.y + Math.sin(st.h) * lead - st.cam.y) * Math.min(1, dt * 4); }
     if (st.vista3 && st.vista3 !== 'cen3d') { const mov = st.vista3 === '1p' || st.mode === 'ride' || Math.abs(st.vf) > .6, d = Math.atan2(Math.sin(st.h - (st.cy || 0)), Math.cos(st.h - (st.cy || 0))); if (st.cy == null) st.cy = st.h; if (mov) st.cy += d * Math.min(1, dt * (st.vista3 === '1p' ? 12 : st.vista3 === 'dron' ? .5 : st.mode === 'walk' ? 1.5 : 2.6)); else if (st.vista3 === 'dron') st.cy += dt * .07; }
     if ((st._sv = (st._sv || 0) + dt) > 5) { st._sv = 0; this.persist(st); }
@@ -464,13 +466,13 @@ const Libre = EM.modes.libre = {
     $('#lbFoto').onclick = () => this.photo(st); $('#lbZoom').onclick = () => { st.far = !st.far; }; $('#lbRun').onclick = () => { st.run = !st.run; $('#lbRun').classList.toggle('on', st.run); }; $('#lbFF').onclick = () => { const s = Save.d.settings; s.ritmo = ((s.ritmo | 0) + 1) % 3; Save.write(); const R = this.RITMOS[s.ritmo]; this.msg(st, '⏩ Ritmo ' + R[0] + (R[2] > 1 ? ' · en metro y cable ×' + R[2] : '') , 'b'); this.updCtl(st); };
     $('#lbGuia').onclick = () => { if (typeof Gente !== 'undefined') Gente.guia(st); };
     $('#lbMini').onclick = () => this.mapa(st); if (st.abrirMapa) { st.abrirMapa = 0; setTimeout(() => this.mapa(st, 1), 350); }
-    $('#lbVista').onclick = () => { const Q = this.ZOOMS[(this.zoomPreset(st) + 1) % this.ZOOMS.length]; st.zoomObj = Q[0]; this.msg(st, Q[1] + ' Cámara ' + Q[2] + ' · pellizca para acercar o alejar', 'b'); this.updCtl(st); };   /* 3.11.0: acercamientos de la cámara única */ $('#lbAyuda').onclick = () => this.ayuda(st);
+    $('#lbVista').onclick = () => { const Z = this.zooms(st), Q = Z[(this.zoomPreset(st) + 1) % Z.length]; st.zoomObj = Q[0]; this.msg(st, Q[1] + ' Cámara ' + Q[2] + ' · pellizca para acercar o alejar', 'b'); this.updCtl(st); };   /* 3.11.0: acercamientos de la cámara única */ $('#lbAyuda').onclick = () => this.ayuda(st);
     this.updCtl(st);
   },
   updCtl(st) {
     if (EM.headless || Game.st !== st) return; this.letrero(st); const jb = $('#lbJob'); if (!jb) return; const J = st.goal ? null : st.job;
     if (st.goal) { const G = st.goal, d = dist(st.x, st.y, G.x, G.y); jb.className = 'jobbar trama'; jb.innerHTML = `<b>📖 ${esc(G.title)}</b><span>${esc(G.hint)}</span><em>${d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km'}</em>`; }
-    const vb = $('#lbVistaN'); if (vb) { const Q = this.ZOOMS[this.zoomPreset(st)]; vb.textContent = Q[1]; $('#lbVista').classList.toggle('on', !!st.vista3); $('#lbVista').title = 'Cámara ' + Q[2] + ': toca para acercar o alejar'; }
+    const vb = $('#lbVistaN'); if (vb) { const Q = this.zooms(st)[this.zoomPreset(st)]; vb.textContent = Q[1]; $('#lbVista').classList.toggle('on', !!st.vista3); $('#lbVista').title = 'Cámara ' + Q[2] + ': toca para acercar o alejar'; }
     const ff = $('#lbFF'); if (ff) { const r = clamp(Save.d.settings.ritmo | 0, 0, 2), R = this.RITMOS[r]; ff.classList.toggle('on', r > 0); const n = $('#lbFFn'); if (n) n.textContent = st.mode === 'ride' ? '×' + R[2] : R[0]; }
     if (!st.goal && !J && st.guia) { const G = st.guia, d = dist(st.x, st.y, G.x, G.y); jb.className = 'jobbar guia'; jb.innerHTML = `<b>📍 ${esc(G.title)}</b><span>${esc(G.hint || '')}</span><em>${d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km'}</em>`; }
     if (J) { const left = J.limit ? Math.max(0, J.limit - J.t) : 0, d = J.x != null ? dist(st.x, st.y, J.x, J.y) : 0; jb.classList.remove('hide'); jb.innerHTML = `<b>${esc(J.title)}</b><span>${esc(J.hint || '')}</span><em>${d ? (d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1) + ' km') : ''}${J.limit ? ' · ⏱ ' + pad2(Math.floor(left / 60)) + ':' + pad2(Math.floor(left % 60)) : ''}${J.k === 'reparacion' && J.hold ? ' · reparando ' + Math.round(J.hold / 3 * 100) + '%' : ''}</em>`; jb.className = 'jobbar' + (J.limit && left < 20 ? ' low' : ''); } else if (!st.goal && !st.guia) jb.classList.add('hide');
