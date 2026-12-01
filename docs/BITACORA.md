@@ -8,10 +8,16 @@
   - `36-libre.js`: Ciudad Libre arranca en la ciudad semi‑3D (`st.vista3 = null`). El 3D queda en pruebas: Ajustes → «El mundo de Ciudad Libre» → «🛰 3D (en pruebas)», o `?vista3d` en la dirección.
   - El 👁 recorre cuatro acercamientos propios de la ciudad semi‑3D (de lejos, normal, de cerca y muy de cerca, hasta 2,3). Antes el paso suave solo corría en el 3D.
   - `65-menu.js`: el ajuste nuevo `settings.mundoL` (`ciudad` o `3d`) reemplaza la «Vista principal» de cinco cámaras. Un guardado viejo con `vistaL = 'cen3d'` ya no fuerza el 3D. El guardado `elmetro.v1` no cambia de forma.
-  - `96d-rendimiento.js`: «📏 Medir mi celular» deja la ciudad semi‑3D, salvo que se haya elegido el 3D.
+  - **El mundo 3D de Ciudad Libre se eliminó** (el autor, 1‑dic: «elimina ese mundo, debemos ahorrar memoria»): `Libre.gl()` ya no lo arma, así que no se crean el contexto WebGL ni sus mallas. También salió de Ajustes, y «📏 Medir mi celular» ya no lo prende. Los modos que ya tenían su 3D propio siguen igual: la cabina, la carrera y el cable.
 - **Qué se probó:** `node tools/test.mjs 100` (0 errores) y capturas propias de Ciudad Libre antes y después.
 
 ### Lo que falta en la ciudad semi‑3D (las notas del autor, para la próxima sesión)
+> **La decisión del autor (1‑dic):** la ciudad semi‑3D es el mundo **definitivo** de El Metro (y de EnCicla) hasta que el mundo 3D de Run City esté terminado. La hace la IA a cargo de El Metro:
+> - terminar bien ese mundo (lo de abajo);
+> - **darle las vistas de cámara de Run City** («maqueta», «justa» y «rumbo cercano», que giran con el rumbo y se acercan con el pellizco), para que sea más jugable y divertido.
+>
+> El código del 3D de Ciudad Libre (`draw3D`, `97d` y `97e`) quedó sin usar. Se puede borrar con las pruebas en verde, para que el archivo pese menos.
+
 1. **Las casas, bien hechas y fieles a Medellín** (`11-edificios.js`: `estilo`, `dibEd`, `fachada` y `dibTanque`):
    - el ladrillo a la vista con su junta;
    - una fila de ventanas por piso de 3 m, con rejas en el primer piso;
@@ -22,7 +28,7 @@
    - en el Centro, edificios comerciales de 4 a 8 pisos con avisos sin marcas;
    - en El Poblado y Laureles, torres de ladrillo con balcones de vidrio.
 2. **Muy de cerca se ve borroso:** los mosaicos se pintan a 4 px por metro (`VC.L[0]`). Falta un nivel de detalle más fino para el acercamiento «muy de cerca».
-3. **El 3D en pruebas:** arreglar el tramado de oclusión, que tapa medio cuadro, y la escala de lo cercano, o retirarlo si no alcanza a la ciudad semi‑3D.
+3. **Las cámaras de Run City** en la ciudad semi‑3D: las tres perspectivas, el giro con el rumbo y el pellizco (el 3D de pruebas se eliminó).
 4. **Los lugares reconocibles** (las estaciones, el Parque de las Luces, la Plaza Botero, el Pueblito Paisa y la Biblioteca España) con su silueta real, dibujada a mano sobre la planta de OSM.
 5. **Más vida en la calle:** peatones y carros a la escala de la ciudad semi‑3D, que hoy se ven pequeños frente a los edificios.
 

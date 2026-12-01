@@ -40,10 +40,10 @@ const Libre = EM.modes.libre = {
   ZOOMS2D: [[.6, '🛰', 'de lejos'], [1, '🗺', 'normal'], [1.6, '🔎', 'de cerca'], [2.3, '🏠', 'muy de cerca']],   /* 3.13.0: los acercamientos de la ciudad semi‑3D (más allá, el dibujo se ve borroso) */
   zooms(st) { return st && st.vista3 ? this.ZOOMS : this.ZOOMS2D; },
   zoomPreset(st) { const z = st.zoomU || 1; let i = 0, d = 1e9; this.zooms(st).forEach((q, k) => { const e = Math.abs(Math.log(z / q[0])); if (e < d) { d = e; i = k; } }); return i; },
-  gl(st) { return !!st.vista3 && !EM.headless && Save.d.settings.q !== 'low' && G3.init(); },
+  gl() { return false; },   /* 3.13.0: Ciudad Libre ya no arma el mundo 3D (el autor, 1‑dic: «elimina ese mundo, debemos ahorrar memoria»): ni el contexto WebGL ni sus mallas se crean aquí */
   vista(st, v) {
-    v = v === '2d' ? '2d' : 'cen3d';   /* 3.13.0: '2d' es la ciudad semi‑3D (el mundo jugable); lo demás, el 3D en pruebas */
-    if (v !== '2d' && (EM.headless || Save.d.settings.q === 'low' || !G3.init())) { this.msg(st, 'La vista 3D necesita «Calidad gráfica: Normal» y WebGL', 'y'); v = '2d'; }
+    v = '2d';   /* 3.13.0: el único mundo de Ciudad Libre es la ciudad semi‑3D; el 3D se eliminó para ahorrar memoria */
+    if (v !== '2d') { this.msg(st, 'La vista 3D necesita «Calidad gráfica: Normal» y WebGL', 'y'); v = '2d'; }
     st.vista3 = v === '2d' ? null : v; st.cy = st.h; st.cyo = 0; st.cpo = 0; st._cine = null; st._ec = null;
     Save.d.settings.vistaL = v; Save.write();
     const A = v === '2d' ? ['2d', '🗺', 'Ciudad'] : this.VISTAS.find(q => q[0] === v) || this.VISTAS[0]; this.msg(st, A[1] + ' ' + A[2], 'b'); this.updCtl(st);
@@ -82,8 +82,7 @@ const Libre = EM.modes.libre = {
     if (sv.veh && (lv === 'lb:ultimo' || (trama && !fresh)) && VEH[sv.veh]) { st.parked = st.parked.filter(p => !(p.kind === sv.veh && dist(p.x, p.y, st.x, st.y) < 40)); st.veh = { kind: sv.veh, col: VEH[sv.veh].col, id: -1 }; st.mode = 'veh'; st.h = sv.h || st.h; }
     if (trama) Trama.init(st);
     if (lv === 'lb:mapa') st.abrirMapa = 1;
-    const pide3D = Save.d.settings.mundoL === '3d' || (typeof location !== 'undefined' && /[?&]vista3d\b/.test(location.search));
-    st.vista3 = pide3D && !EM.headless && Save.d.settings.q !== 'low' ? 'cen3d' : null; st.cy = st.h;   /* 3.13.0 (1‑dic, el autor): el mundo jugable es la ciudad semi‑3D, la misma del mapa; el 3D queda en pruebas (Ajustes → «🛰 3D, en pruebas» o ?vista3d) */
+    st.vista3 = null; st.cy = st.h;   /* 3.13.0 (1‑dic, el autor): el mundo jugable es la ciudad semi‑3D, la misma del mapa; el mundo 3D se eliminó de Ciudad Libre para ahorrar memoria */
     st.inicio = { x: st.x, y: st.y }; st.h2 = st.h; st.thr = 0; st.wv = 0; st._crEspera = 25; if (typeof Gente !== 'undefined') Gente.crear(st);
     if (EM.mundoRPG && EM.mundoRPG.initLibre) EM.mundoRPG.initLibre(st);
     return st;
