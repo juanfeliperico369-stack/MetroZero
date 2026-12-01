@@ -1,5 +1,31 @@
 # Bitácora · El Metro
 
+## 1-dic-2026 · v3.13.0 (versionCode 45) · El mundo jugable vuelve a ser la ciudad semi‑3D (Claude)
+- **De dónde sale:** el autor jugó El Metro el 1‑dic: «el otro mundo, el cual ya estaba bien, y medianamente en 3D, quedó en el mapa, pero no en el mundo jugable», y el 3D cenital de la cámara única (3.11.0) se veía mal. Lo comprobé con capturas a 412 × 860:
+  - en el 3D, el tramado de oclusión (4 × 4) cubría medio cuadro y los edificios cercanos salían gigantes y lavados;
+  - la ciudad semi‑3D, la del mapa (`VC.drawTop` de `11-ciudad2.js` con los edificios de `11-edificios.js`), se ve bien: techos de teja, terrazas, viaducto, estaciones, árboles y nombres de calles.
+- **Qué cambió:**
+  - `36-libre.js`: Ciudad Libre arranca en la ciudad semi‑3D (`st.vista3 = null`). El 3D queda en pruebas: Ajustes → «El mundo de Ciudad Libre» → «🛰 3D (en pruebas)», o `?vista3d` en la dirección.
+  - El 👁 recorre cuatro acercamientos propios de la ciudad semi‑3D (de lejos, normal, de cerca y muy de cerca, hasta 2,3). Antes el paso suave solo corría en el 3D.
+  - `65-menu.js`: el ajuste nuevo `settings.mundoL` (`ciudad` o `3d`) reemplaza la «Vista principal» de cinco cámaras. Un guardado viejo con `vistaL = 'cen3d'` ya no fuerza el 3D. El guardado `elmetro.v1` no cambia de forma.
+  - `96d-rendimiento.js`: «📏 Medir mi celular» deja la ciudad semi‑3D, salvo que se haya elegido el 3D.
+- **Qué se probó:** `node tools/test.mjs 100` (0 errores) y capturas propias de Ciudad Libre antes y después.
+
+### Lo que falta en la ciudad semi‑3D (las notas del autor, para la próxima sesión)
+1. **Las casas, bien hechas y fieles a Medellín** (`11-edificios.js`: `estilo`, `dibEd`, `fachada` y `dibTanque`):
+   - el ladrillo a la vista con su junta;
+   - una fila de ventanas por piso de 3 m, con rejas en el primer piso;
+   - los balcones;
+   - los techos de teja de barro con alero, y las terrazas planas con tanque de agua y ropa colgada.
+   Además, que la arquitectura varíe por zona:
+   - en las laderas, casas de 2 o 3 pisos sin revocar y techos de zinc;
+   - en el Centro, edificios comerciales de 4 a 8 pisos con avisos sin marcas;
+   - en El Poblado y Laureles, torres de ladrillo con balcones de vidrio.
+2. **Muy de cerca se ve borroso:** los mosaicos se pintan a 4 px por metro (`VC.L[0]`). Falta un nivel de detalle más fino para el acercamiento «muy de cerca».
+3. **El 3D en pruebas:** arreglar el tramado de oclusión, que tapa medio cuadro, y la escala de lo cercano, o retirarlo si no alcanza a la ciudad semi‑3D.
+4. **Los lugares reconocibles** (las estaciones, el Parque de las Luces, la Plaza Botero, el Pueblito Paisa y la Biblioteca España) con su silueta real, dibujada a mano sobre la planta de OSM.
+5. **Más vida en la calle:** peatones y carros a la escala de la ciudad semi‑3D, que hoy se ven pequeños frente a los edificios.
+
 ## 29-nov-2026 · Motor del Valle 1.3.2: `sanear` funciona en un repositorio recién clonado (Claude A)
 - **Qué cambió:**
   - `geo/build.py` crea su carpeta de salida. Antes, `node motor-valle/motor.mjs sanear` fallaba en un repositorio recién clonado, porque `salida/sanear/mapa` no existía.
