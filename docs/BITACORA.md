@@ -1,5 +1,10 @@
 # Bitácora · El Metro
 
+## 1-dic-2026 · Motor del Valle 1.3.3 (la copia, sin cambio en el juego) (Claude)
+- Se sincronizó la copia de `motor-valle/` con la fuente de verdad (BicicletasUno, PR #16): `node motor-valle/sincronizar.mjs ../MetroZero` y `--verificar` dicen que las dos copias son iguales.
+- **Qué trae la 1.3.3:** `motor.mjs sanear --corredores` y `geo/corredores.json`. Las vías de un corredor no se descartan aunque caigan fuera de los 10 municipios. El primero lleva a Run City del Alto de Las Palmas a la terminal del aeropuerto José María Córdova.
+- **El mapa de El Metro no cambia:** sin `--corredores`, `build.py` hace lo mismo que la 1.3.2, y los datos del juego (`src/data`) no se tocaron.
+
 ## 1-dic-2026 · v3.13.0 (versionCode 45) · El mundo jugable vuelve a ser la ciudad semi‑3D (Claude)
 - **De dónde sale:** el autor jugó El Metro el 1‑dic: «el otro mundo, el cual ya estaba bien, y medianamente en 3D, quedó en el mapa, pero no en el mundo jugable», y el 3D cenital de la cámara única (3.11.0) se veía mal. Lo comprobé con capturas a 412 × 860:
   - en el 3D, el tramado de oclusión (4 × 4) cubría medio cuadro y los edificios cercanos salían gigantes y lavados;
