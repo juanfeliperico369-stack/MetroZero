@@ -149,6 +149,9 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
     - los sectores cercanos;
     - los edificios que le estorban a la cámara (solo los de 160 m alrededor);
   - **sin cadenas en las llaves que se consultan por cada vértice:** las llaves numéricas cuestan menos.
+  - **soltar lo lejano, con dos cuidados** (Run City 0.21.1): el juego guardaba los datos de todos los pedazos visitados, y tras 22 km de viaje sumaba 542 pedazos y 194 MB. Ahora suelta los que quedan a más de 1,5 km y no están armados. Los dos cuidados:
+    - proteger lo que se está cargando para un salto: el jugador sigue en el origen mientras se arma el destino, y sin la protección se soltaba por lejano;
+    - no detectar cambios contando cuántos pedazos hay (la cuenta ya no solo crece): usar una revisión que suba con cada pedazo que entra o sale.
 - **Las pruebas:** `Run-City/juego/pruebas/paseo-riel.mjs` (los tramos sin saltos, quietos con la pausa) y `metro.mjs` (en el navegador).
 
 ## 3. El orden para El Metro
