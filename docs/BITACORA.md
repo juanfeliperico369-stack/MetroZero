@@ -1,5 +1,11 @@
 # Bitácora · El Metro
 
+## 2-dic-2026 · La adenda de la noche para la IA de El Metro: los cables y el paseo en cable (el Claude central)
+- **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
+- **Lo nuevo para traer:** los cables con sus torres y cabinas en la ciudad semi‑3D (con `cables.json`, en el mismo marco) y el viaje en cable como la vista desde la cabina: lo más natural para un juego del sistema.
+- **Dónde está cada cosa** (en Run City): `herramientas/cables-valle.mjs` y `mundo/valle/ciudad/cables.json`; `juego/src/cabinas.js`, `juego/src/paseo-cable.js` y `juego/src/gps.js`; las pruebas, `pruebas/cables-valle.mjs` y `juego/pruebas/cable.mjs`.
+- **Qué falta:** que la IA de El Metro lo traiga, detrás de una bandera y con sus pruebas en verde.
+
 ## 2-dic-2026 · Las actualizaciones por escrito para la IA de El Metro (el Claude central)
 - **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla El Metro, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
   - § 0: lo que manda;

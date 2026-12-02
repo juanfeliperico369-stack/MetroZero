@@ -114,12 +114,34 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
   - Todo está en `motorcity/docs/CRAQUEADOR.md`.
 - **Los viajes que no dejan la partida a medias** (Run City, `juego/src/vuelo-persistente.js`): antes de cambiar de mundo o de modo, el viaje se guarda como pendiente y se confirma al llegar. Si aquí hay cambios de modo que cargan datos, la idea sirve igual.
 
+### 2.9 Adenda del 2‑dic por la noche: los cables y el paseo en cable (Run City 0.19.0 y 0.20.0)
+- **Run City va por la 0.20.0.** El valle suma Copacabana, La Estrella y el centro oriente (Villa Hermosa y Buenos Aires): 3 797 sectores y unos 556 000 edificios.
+- **Los cables, sobre el relieve y sin atravesar casas** (`Run-City/herramientas/cables-valle.mjs` → `mundo/valle/ciudad/cables.json`):
+  - toma de **este** repositorio (`src/data/red.js`) las líneas de cable y sus estaciones;
+  - pone una torre cada 200 m como mucho; si cae sobre una casa, la corre por el vano hasta un sitio libre;
+  - lleva el cable a 10 m del suelo y a 5 m de los techos como mínimo, subiendo torres donde hace falta (en las laderas hay torres de 50 m, como en el sistema de verdad);
+  - lo que ocupa cada estación y los primeros 30 m de su llegada va en `despejes`: el juego no lo dibuja.
+  - **El mismo marco que aquí:** x es igual y la y de El Metro es 49 205,43 − z.
+- **Las cabinas como un lazo** (`Run-City/juego/src/cabinas.js`): todas en una sola malla instanciada.
+  - Van por un cable y vuelven por el otro, a 5 m/s, despacio junto al andén, donde se juntan, y con la media vuelta en los extremos.
+  - Donde la línea gira, la esquina va en inglete: si no, dos cabinas se tocan.
+- **El paseo en cable** (`Run-City/juego/src/paseo-cable.js`): tomar el cable es ir en la cabina viendo la ciudad desde arriba, no un salto con pantalla de carga.
+  - Mientras dura, el horario de todas las cabinas corre más rápido, y por eso ninguna se adelanta.
+  - «⏭ Bajarse» lo termina antes.
+  - Al llegar se gana un Crédito y se oye el dato de la línea.
+- **El Transporte Público en el mapa** (`Run-City/juego/src/gps.js`): las líneas con su color (las de aquí), los cables a trazos y las estaciones con su nombre de cerca.
+- **Para El Metro, esto es lo más natural de traer:** el juego es del sistema y ya tiene las líneas.
+  - La ciudad semi‑3D puede dibujar las torres y las cabinas con `cables.json`, en el mismo marco.
+  - El viaje en cable puede ser la vista desde la cabina, con la ciudad abajo.
+- **Las pruebas** (en Run City): `pruebas/cables-valle.mjs` revisa los vanos, los techos, el lazo y los paseos, y `juego/pruebas/cable.mjs` hace el paseo en el navegador.
+
 ## 3. El orden para El Metro
 1. **Las vistas de cámara de Run City** en la ciudad semi‑3D (la nota 3 y el pedido del autor; § 2.1).
 2. **Las casas fieles a Medellín con las 20 tipologías** (la nota 1; § 2.2).
 3. **El detalle de muy de cerca** (la nota 2): un nivel de mosaicos más fino que `VC.L[0]` (4 px por metro).
 4. **La vida en la calle** con las 20 personalidades (la nota 5; § 2.3) y **el radar** (§ 2.4).
 5. **Los lugares reconocibles** con el Craqueador (la nota 4; § 2.6) y **el Olaya Herrera** (§ 2.5).
+6. **Los cables con sus torres y cabinas, y el paseo en cable** (§ 2.9).
 
 **Cómo se prueba:** `node tools/build.mjs` y `node tools/test.mjs 100`, con 0 errores. Al cambiar el protocolo: `node tools/todo.mjs` (rehace `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`). Para publicar: el `dist/` nuevo en `gh-pages`, comprobado con `node tools/verify-pages.mjs`; el APK sale con `apk.yml`.
 - Cada paso va detrás de una bandera hasta que pase las pruebas y se vea bien en el celular (412 × 860): captura antes y después.
