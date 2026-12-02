@@ -2,6 +2,8 @@
 
 > **Lo primero (pedido del autor, 1‑dic‑2026):** la ciudad semi‑3D es el mundo **definitivo** de Ciudad Libre desde la 3.13.0. El mundo 3D se eliminó para ahorrar memoria. Hay que terminarla y darle las vistas de cámara de Run City. Lo que falta para dejarla lista (las casas fieles a Medellín, el detalle de muy de cerca, el 3D en pruebas, los lugares reconocibles y la vida en la calle) está en `docs/BITACORA.md`, en la entrada del 1‑dic.
 
+> **Lo nuevo (2‑dic‑2026, el Claude central): lee `docs/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del motor, del mapa y de Run City para llevar a El Metro (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador). Dice en qué orden, cómo probarlo y trae el prompt listo para pegar.
+
 - **Pedido vigente del autor (25‑nov‑2026), manda sobre lo demás:** `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md` (la fuente es motorcity). Pide el mundo 3D cenital con **una sola cámara** que se acerca hasta casi tercera persona, y las demás cámaras se eliminaron. Pide también que **nada quede pintado en el suelo** y que el 2D y el pixel queden solo en los modos ya establecidos. Léelo antes de tocar cámaras, vistas o el arte del mundo.
 
 > **El Metro 3.0.0 (21‑nov‑2026, Claude, IA de El Metro):** se adaptó Motor City 4.5 sin migrar. Ya están:
