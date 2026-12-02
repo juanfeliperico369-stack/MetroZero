@@ -135,6 +135,22 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
   - El viaje en cable puede ser la vista desde la cabina, con la ciudad abajo.
 - **Las pruebas** (en Run City): `pruebas/cables-valle.mjs` revisa los vanos, los techos, el lazo y los paseos, y `juego/pruebas/cable.mjs` hace el paseo en el navegador.
 
+### 2.10 Adenda del 2‑dic, tarde noche: el valle fluido y el paseo en Metro (Run City 0.21.0)
+- **El paseo en Metro y en tranvía** (`Run-City/juego/src/paseo-riel.js`): tomar el Metro es ir en el tren por el eje de la línea, por la vía de su sentido, no saltar con una pantalla de carga.
+  - Arranca y frena con 2,5 m/s² y va a 30 m/s como mucho.
+  - La vista va en la cabina, a 10,5 m del suelo en el viaducto y a 2,5 m en la calle con el tranvía.
+  - «⏭ Bajarse» lo termina antes, y la pausa lo detiene.
+  - **Para El Metro es el corazón del juego:** las mismas líneas (`rieles.js`) y estaciones (`red.js`) que este repositorio ya tiene sirven para una vista desde la cabina que recorre la ciudad.
+- **Cómo se quitaron los tirones del mundo denso** (sirve para cualquier ciudad que se cargue por pedazos):
+  - **medir primero:** con la CPU 4× lenta (412 × 860), en la parte más densa de la ciudad y con un recorrido fijo. En Run City, armar un sector denso tardaba de 300 a 650 ms en un solo cuadro;
+  - **armar en varios cuadros:** el armado es un generador (`function*`) que se detiene cada ~6 ms, y el bucle lo sigue dentro de su presupuesto. El trabajo por cuadro bajó a 33 ms (p95);
+  - **buscar con rejillas, no recorriendo listas:**
+    - el barrio de un punto (una rejilla con la caja de cada polígono: de 135 a 163 veces más rápido, con el mismo resultado);
+    - los sectores cercanos;
+    - los edificios que le estorban a la cámara (solo los de 160 m alrededor);
+  - **sin cadenas en las llaves que se consultan por cada vértice:** las llaves numéricas cuestan menos.
+- **Las pruebas:** `Run-City/juego/pruebas/paseo-riel.mjs` (los tramos sin saltos, quietos con la pausa) y `metro.mjs` (en el navegador).
+
 ## 3. El orden para El Metro
 1. **Las vistas de cámara de Run City** en la ciudad semi‑3D (la nota 3 y el pedido del autor; § 2.1).
 2. **Las casas fieles a Medellín con las 20 tipologías** (la nota 1; § 2.2).
@@ -142,6 +158,7 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 4. **La vida en la calle** con las 20 personalidades (la nota 5; § 2.3) y **el radar** (§ 2.4).
 5. **Los lugares reconocibles** con el Craqueador (la nota 4; § 2.6) y **el Olaya Herrera** (§ 2.5).
 6. **Los cables con sus torres y cabinas, y el paseo en cable** (§ 2.9).
+7. **El paseo en Metro desde la cabina y el armado de la ciudad en varios cuadros** (§ 2.10).
 
 **Cómo se prueba:** `node tools/build.mjs` y `node tools/test.mjs 100`, con 0 errores. Al cambiar el protocolo: `node tools/todo.mjs` (rehace `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`). Para publicar: el `dist/` nuevo en `gh-pages`, comprobado con `node tools/verify-pages.mjs`; el APK sale con `apk.yml`.
 - Cada paso va detrás de una bandera hasta que pase las pruebas y se vea bien en el celular (412 × 860): captura antes y después.
