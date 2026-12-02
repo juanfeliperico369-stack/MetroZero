@@ -104,6 +104,16 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 - **El mundo redondeado** (un sombreador de Three.js): es solo para el 3D.
 - **La regla de Run City de cambiar los nombres de las organizaciones** («Las Bicis», «El Transporte Público»): aquí el juego se llama como se llama. Los logos oficiales van solo con licencia de sus dueños, y ninguna otra marca.
 
+### 2.8 Adenda del 2‑dic por la tarde: lo que avanzó después
+- **Run City va por la 0.17.0:** la 0.15.0 está publicada, la 0.16.0 se está publicando y la 0.17.0 está en su CI. El valle urbano queda entero en sus sectores: de Niquía a La Estrella, con el nororiente, el occidente, Belén, Itagüí, Envigado y Sabaneta, unos 476 000 edificios y las líneas A y B enteras.
+  - El río ahora se ve: se corta por sectores y lleva su cauce.
+  - El Estadio Atanasio Girardot tiene su modelo propio, y la Torre de la Aguja mide sus 175 m oficiales.
+- **El Craqueador trae la lámina** (`node motor.mjs craquear … --salidas lamina`): los seis planos de un lugar en una hoja (SVG y PNG).
+  - Son la figura‑fondo, las vías por jerarquía, las alturas por pisos, el verde y el agua, el relieve con sus curvas y el conjunto.
+  - **Para El Metro, es la mejor base para dibujar a mano un lugar reconocible:** la figura‑fondo da la silueta exacta y las alturas dicen qué edificio sobresale.
+  - Todo está en `motorcity/docs/CRAQUEADOR.md`.
+- **Los viajes que no dejan la partida a medias** (Run City, `juego/src/vuelo-persistente.js`): antes de cambiar de mundo o de modo, el viaje se guarda como pendiente y se confirma al llegar. Si aquí hay cambios de modo que cargan datos, la idea sirve igual.
+
 ## 3. El orden para El Metro
 1. **Las vistas de cámara de Run City** en la ciudad semi‑3D (la nota 3 y el pedido del autor; § 2.1).
 2. **Las casas fieles a Medellín con las 20 tipologías** (la nota 1; § 2.2).
