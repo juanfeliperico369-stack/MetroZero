@@ -1,5 +1,21 @@
 # Bitácora · El Metro
 
+## 2-dic-2026 · Las actualizaciones por escrito para la IA de El Metro (el Claude central)
+- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla El Metro, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
+  - § 0: lo que manda;
+  - § 1: lo que ya cambió aquí;
+  - § 2: lo nuevo de Run City 0.11.0 y de Motor City para traer, con dónde está cada cosa;
+  - § 3: el orden y las pruebas;
+  - § 4: el prompt listo para pegar.
+- **Lo nuevo para traer:**
+  - las vistas de cámara de Run City (Maqueta, Justa y Rumbo cercano, con sus números);
+  - las 20 tipologías de Medellín y las 20 personalidades;
+  - el radar con la ruta;
+  - el Olaya Herrera a escala real;
+  - el Craqueador, para los lugares reconocibles.
+- `CLAUDE.md`, `AGENTS.md` y `GEMINI.md` no se tocaron, porque salen de `arte/PROTOCOLO-IA.md` con `node tools/todo.mjs`.
+- **Esta vez no cambió el código** del juego ni el guardado `elmetro.v1`. El punto de entrada está arriba en `TAREAS-IA.md`.
+
 ## 1-dic-2026 · Motor del Valle 1.3.3 (la copia, sin cambio en el juego) (Claude)
 - Se sincronizó la copia de `motor-valle/` con la fuente de verdad (BicicletasUno, PR #16): `node motor-valle/sincronizar.mjs ../MetroZero` y `--verificar` dicen que las dos copias son iguales.
 - **Qué trae la 1.3.3:** `motor.mjs sanear --corredores` y `geo/corredores.json`. Las vías de un corredor no se descartan aunque caigan fuera de los 10 municipios. El primero lleva a Run City del Alto de Las Palmas a la terminal del aeropuerto José María Córdova.
