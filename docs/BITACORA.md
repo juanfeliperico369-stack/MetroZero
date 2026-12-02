@@ -1,5 +1,12 @@
 # Bitácora · El Metro
 
+## 2-dic-2026 · La adenda de la tarde noche para la IA de El Metro: el valle fluido y el paseo en Metro (el Claude central)
+- **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
+- **Lo nuevo para traer:**
+  - el paseo en Metro desde la cabina, con las líneas y estaciones de este repositorio;
+  - cómo se quitaron los tirones de una ciudad densa: medir con la CPU lenta, armar en varios cuadros y buscar con rejillas.
+- **Qué falta:** que la IA de El Metro lo traiga, detrás de una bandera y con sus pruebas en verde.
+
 ## 2-dic-2026 · La adenda de la noche para la IA de El Metro: los cables y el paseo en cable (el Claude central)
 - **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
 - **Lo nuevo para traer:** los cables con sus torres y cabinas en la ciudad semi‑3D (con `cables.json`, en el mismo marco) y el viaje en cable como la vista desde la cabina: lo más natural para un juego del sistema.
