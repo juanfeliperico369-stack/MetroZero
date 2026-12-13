@@ -1,0 +1,20 @@
+{
+ "version": "3.13.0",
+ "edicion": "El Metro 3D",
+ "app": false,
+ "cache": "el-metro-3d-v3.13.0-c7aa146f",
+ "runCity": {
+  "repo": "juanfeliperico369-stack/run-city",
+  "commit": "c8250c9d4bb5ca250cbb852b27df1b5b4cf823b0"
+ },
+ "capa3d": [
+  "actores.js",
+  "camara.js",
+  "fisica3d.js",
+  "metro3d.js",
+  "mundo3d.js"
+ ],
+ "modulosRunCity": 25,
+ "archivos": 5828,
+ "bytes": 180313248
+}
