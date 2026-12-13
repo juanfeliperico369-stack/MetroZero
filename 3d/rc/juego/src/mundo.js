@@ -19,7 +19,8 @@ import { armarEdificio } from '../../comun/modelos/arquitectura.js';
 import { indexarSectores } from './indice-sectores.js';
 import { decodificar, normalizarIndice } from '../../comun/sector-formato.js';   // el valle en formato 2 (2‑dic)
 import { RegistroSectorial, dependenciasDirectas, nodosDisponibles } from './registro-sectorial.js';
-import { bordesDeVia, rejillaPisable, enOtraPisable } from './bordes.js';   // las barandas y los muros de contención (8‑dic, § 3.1)
+import { bordesDeVia, rejillaPisable, enOtraPisable } from './bordes.js';
+import { referenciaCruce, ejeDe } from './trafico-principal.js';   // el eje de cada semáforo: la avenida o la calle que la cruza (13‑dic)   // las barandas y los muros de contención (8‑dic, § 3.1)
 
 const Zs = z => -z;
 /* el valle con la cara de Medellín (pedido del autor del 1‑dic): el ladrillo a la vista manda (casas de ladera, torres de El
@@ -443,7 +444,7 @@ export class MundoOrbe {
     this.rejBaranda = new Map();   // las barandas de los bordes con caída (bordes.js): chocan como una pared baja
     this._tapados = new Set(); this._tapaCuadro = 0; this._tapaSucio = false;   // los edificios que tapan la vista (tapar)
     this.faroles = new Map();   // los postes de luz puestos [x, altura del suelo, z, giro]: el ambiente enciende los más cercanos de noche
-    this.lucesSemaforo = new Map(); this.revisionSemaforos = 0;   // los semáforos puestos [x, suelo, z, giro, sector, posición del cruce]: semaforos.js los enciende (A‑4)
+    this.lucesSemaforo = new Map(); this.revisionSemaforos = 0;   // los semáforos puestos [x, suelo, z, giro, sector, posición del cruce, eje]: semaforos.js los enciende (A‑4)
     this.utileria = new Map(); this.revisionUtileria = 0;   // la utilería liviana de cada sector con decorado (0.28): utileria.js la hace volar
     this.stats = { construidos: 0, triangulos: 0, ms: 0 };
   }
@@ -1387,7 +1388,7 @@ export class MundoOrbe {
     /* 1. el relieve */
     {
       const r = s.relieve, paso = (s.tamano_m || this.idx?.tamano || 500) / Math.max(1, r.nx - 1), pos = new Float32Array(r.nx * r.nz * 3), col = new Float32Array(r.nx * r.nz * 3), idx = [];
-      const arena = rgb('#f0d9a0'), fondo = rgb('#c8b68a'), roca = rgb('#8a8f96'), nieve = rgb('#f4f7fa');
+      const arena = rgb('#f0d9a0'), fondo = rgb('#c8b68a'), roca = rgb('#8a8f96'), nieve = rgb('#f4f7fa'), monte = rgb('#4f6f42');
       const parquesS = this.denso ? (s.hitos || []).filter(h => h.tipo === 'parque' && h.poligono && !/luces/i.test(h.id)).map(h => h.poligono) : [];   /* el Parque de las Luces es plaza dura */
       for (let j = 0; j < r.nz; j++) for (let i = 0; i < r.nx; i++) {
         const k = j * r.nx + i, x = s.origen[0] + i * paso, zs = s.origen[1] + j * paso, h = r.alturas_m[k];
@@ -1396,8 +1397,12 @@ export class MundoOrbe {
         let c = this.denso && parquesS.some(pol => dentroXZ(x, zs, pol)) ? mezclar(rgb(zona.escenario[0]), [0.36, 0.55, 0.3], 0.35) : this._colorSuelo(zona, b);
         if (this.denso) { const v = verdeEn(s, x, zs); if (v) c = mezclar(rgb(zona.escenario[0]), v.V.suelo, 0.45); }   /* el verde del valle, con el tono de su clase */
         if (this.denso && this.enRecintoAeropuerto(x, zs)) c = mezclar(rgb(zona.escenario[0]), [0.42, 0.58, 0.32], 0.55);   /* el pasto del aeropuerto */
-        const hx = r.alturas_m[Math.min(k + 1, r.alturas_m.length - 1)] - h, hz = r.alturas_m[Math.min(k + r.nx, r.alturas_m.length - 1)] - h, pend = Math.hypot(hx, hz) / paso;
-        if (pend > 0.35) c = mezclar(c, roca, Math.min(1, (pend - 0.35) * 2));
+        /* la pendiente, con el vecino de adentro en los bordes (13‑dic): antes el del borde oriental era el primero de la fila siguiente
+           (al otro lado del sector) y el del norte, el último punto del sector, y cada borde de sector salía con una pendiente falsa: una
+           rejilla gris cada 250 m en los cerros, que se veía desde arriba y en las fotos de lo lejano. En el valle, la ladera empinada
+           con pasto es monte (verde oscuro, como las quebradas con su bosque); la de ciudad sigue gris, como el concreto */
+        const hx = r.alturas_m[i < r.nx - 1 ? k + 1 : k - 1] - h, hz = r.alturas_m[j < r.nz - 1 ? k + r.nx : k - r.nx] - h, pend = Math.hypot(hx, hz) / paso;
+        if (pend > 0.35) c = mezclar(c, this.denso && c[1] > c[0] + 0.03 && c[1] > c[2] + 0.03 ? monte : roca, Math.min(1, (pend - 0.35) * 2));
         if (zona.id === 'zona_14' && h > 55) c = mezclar(c, nieve, Math.min(1, (h - 55) / 15));
         if (h < 1.6) c = mezclar(c, arena, Math.min(1, (1.6 - h) / 1.2));
         if (h < 0) c = mezclar(arena, fondo, Math.min(1, -h / 4));
@@ -2290,15 +2295,17 @@ export class MundoOrbe {
         }
       }
     }
-    /* los semáforos de los cruces: uno por esquina, mirando al que llega */
+    /* los semáforos de los cruces: uno por esquina, mirando al que llega. Cada uno lleva el eje de su vía (13‑dic): la avenida (0) o
+       la calle que la cruza (1), que se turnan el verde (faseEje de trafico-principal.js) */
     for (const n of s.nodos) {
       if (n.cruce !== 'semaforo') continue;
-      const ts = this._tramosDeNodo(n.id).filter(t => t.red === 'vial'), zona = this.zonaEn(...n.posicion);
+      const ts = this._tramosDeNodo(n.id).filter(t => t.red === 'vial'), zona = this.zonaEn(...n.posicion), ref = referenciaCruce(n, ts);
       for (const t of ts.slice(0, 4)) {
         const pts = t.hasta === n.id ? [...t.puntos].reverse() : t.puntos, a = pts[0], b = pts[1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, d0 = t.calzada_m / 2 + 1.0, w = t.calzada_m / 2 + 0.8;
         const x = a[0] + dx * (d0 + 3.5) - dz * w, zs = a[1] + dz * (d0 + 3.5) + dx * w;
         poner('semaforo', x, zs, Math.atan2(dx, dz) + Math.PI, zona);
-        this.lucesSemaforo.set(Math.round(x) + ',' + Math.round(zs), [x, this.alturaCalle(x, zs), zs, Math.atan2(dx, dz) + Math.PI, s.id, n.posicion]); this.revisionSemaforos++;
+        const u = salidaDe(t, n.id);
+        this.lucesSemaforo.set(Math.round(x) + ',' + Math.round(zs), [x, this.alturaCalle(x, zs), zs, Math.atan2(dx, dz) + Math.PI, s.id, n.posicion, ejeDe(ref, u[0], u[1])]); this.revisionSemaforos++;
       }
     }
     /* parques y plazas: árboles, bancas y la fuente */

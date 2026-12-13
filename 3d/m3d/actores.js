@@ -18,6 +18,7 @@ import { THREE, Z_NORTE, aValle } from './mundo3d.js';
 import { crearPersonaje, VESTUARIO_BASE } from '../rc/comun/modelos/personaje.js';
 import { vehiculo, motoTrafico, ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
 import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
+import { Multitud } from '../rc/comun/modelos/cuerpo.js';
 import { busAlimentador } from '../rc/comun/modelos/bus-alimentador.js';
 import { paraderoAlimentador, estacionCorredor } from '../rc/comun/modelos/paradero-bus.js';
 import { Malla, materialPlano, mallaRueda, unir } from '../rc/comun/modelos/malla.js';
@@ -137,7 +138,9 @@ export class Actores {
     this.patines = R(g(vehiculo('inline', '#ff8fc7')), 30, { nombre: 'patines' });
     this.motosP = R(conRuedas(vehiculo('moto', '#EC343A')), 30, { nombre: 'motos-parqueadas' });
     /* la gente, sus perros y sus paraguas; los vendedores con su carrito */
-    this.gente = [0, 1, 2, 3].map(v => R(g(CIUDAD.persona(v)), 90, { nombre: 'gente' + v }));
+    /* (13‑dic, B5) la gente de los andenes con el cuerpo con huesos de Run City: camina con su paso, espera con el celular o se queda
+       quieta, con su camisa y su piel; toda en una malla instanciada. Lo que hace es lo de El Metro */
+    this.gente = new Multitud(escena, 360, { emision: 0.35, nombre: 'm3d-gente' }); this.pasoPed = new WeakMap();
     this.perros = R(g(perro()), 40, { color: true, nombre: 'perros' });
     this.paraguas = R(g(paraguas()), 90, { color: true, sombra: false, nombre: 'paraguas' });
     this.carritos = R(g(carrito()), 30, { nombre: 'carritos' }); this.toldos = R(g(carritoColor()), 30, { color: true, sombra: false, nombre: 'toldos' });
@@ -158,8 +161,8 @@ export class Actores {
     this.columnas = new Rebano(escena, columnaLuz(), this.matColumna, 8, { color: true, sombra: false, nombre: 'metas' }); this.columnas.m.renderOrder = 5;
     this.flechas = R(g(flecha()), 4, { color: true, sombra: false, brillo: true, nombre: 'flecha-destino' });
     this.todos = [this.carros, this.taxis, this.motos, this.camionetas, this.busesRuta, this.alimentadores, this.articulados, this.bicis, this.patinetas, this.monopatines, this.skates, this.patines, this.motosP,
-      ...this.gente, this.perros, this.paraguas, this.carritos, this.toldos, this.postes, this.lamparas, this.halos, this.anclajes, this.corredor, this.paraderos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.columnas, this.flechas];
-    this.varPed = new WeakMap(); this.postesDe = new Map(); this.parada = new Map(); this.andenes = [];
+      this.gente, this.perros, this.paraguas, this.carritos, this.toldos, this.postes, this.lamparas, this.halos, this.anclajes, this.corredor, this.paraderos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.columnas, this.flechas];
+    this.postesDe = new Map(); this.parada = new Map(); this.andenes = [];
     this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
        vistos desde arriba): tú 1,3 veces de lejos y 1 bien de cerca; la gente de los andenes, 1,15 a 1. Lo ajusta _escalas */
@@ -228,7 +231,7 @@ export class Actores {
   /* ---------- cada cuadro ---------- */
   /* st: el estado de Ciudad Libre o de Bus; modo: 'libre' o 'bus'; yj: la altura a la que vas */
   actualizar(st, modo, dt, yj) {
-    this.t += dt; this.matColumna.uniforms.uT.value = this.t; this._escalas(st.zoomU);
+    this.t += dt; this._dt = dt; this.matColumna.uniforms.uT.value = this.t; this.gente.uT.value = this.t; this._escalas(st.zoomU);
     for (const r of this.todos) r.empezar();
     this.jugY = yj;
     try { if (modo === 'libre') this._jugadorLibre(st, dt, yj); else { if (this.jug) this.jug.modelo.raiz.visible = false; this._bus(st.kind === 'metroplus' ? 'metroplus' : 'alimentador', st.x + Math.cos(st.h) * 2.4, st.y + Math.sin(st.h) * 2.4, st.h, st.h2 == null ? st.h : st.h2, yj); } } catch (e) { this._err('el jugador', e); }
@@ -267,16 +270,19 @@ export class Actores {
       if (!cerca(q.x, q.y, alc * 0.7) || q.client && st.job && st.job.client === q && st.job.stage === 1 && st.mode === 'veh' && Math.hypot(q.x - st.x, q.y - st.y) < 2) continue; i++;
       const y = this.alturaEn(q.x, q.y) + (this.andenes.length ? this.sobreAnden(q.x, q.y) : 0), z = zs(q.y), ry = giroDe(q.a || 0);
       if (q.dog) { this.perros.poner(q.x, y, z, ry, 1.1, q.col || '#8a5a32'); continue; }
-      let vi = this.varPed.get(q); if (vi == null) { vi = hashTxt((q.col || '') + (q.skin || '') + (q.seed || i)) & 3; this.varPed.set(q, vi); }
-      const paso = (q.v || 0) > 0.5 && !q.wait ? Math.abs(Math.sin(this.t * 7 + (q.seed || i))) * 0.05 : 0, k = (q.kid ? 0.72 : 1) * this.escalaGente;
-      this.gente[vi].poner(q.x, y + paso, z, ry, k);
-      if (q.umb) this.paraguas.poner(q.x, y + paso, z, ry, k, q.col || '#1C5C9C');
+      /* el paso sigue a lo que de verdad avanzó (una zancada de 1,4 m), y se suaviza la rapidez */
+      let w = this.pasoPed.get(q); if (!w) { w = { x: q.x, y: q.y, v: 0, fase: (i * 1.7) % 6.28, s: hashTxt((q.col || '') + (q.skin || '') + (q.seed || i)) }; this.pasoPed.set(q, w); }
+      const d = Math.hypot(q.x - w.x, q.y - w.y), dtp = Math.max(1e-3, this._dt || 1 / 60); w.x = q.x; w.y = q.y;
+      if (d < 3) { w.v += (d / dtp - w.v) * Math.min(1, dtp * 6); w.fase += d * 4.4; } else w.v = 0;
+      const anda = w.v > 0.15 && !q.wait, k = (q.kid ? 0.72 : 1) * this.escalaGente;
+      this.gente.poner(q.x, y, z, ry, k, { semilla: w.s, clip: anda ? 'caminar' : q.wait && !q.umb && (w.s & 3) ? 'espera' : 'quieto', fase: w.fase, cantidad: anda ? Math.min(1.15, Math.max(0.3, w.v / 1.35)) : 0, camisa: q.col, piel: q.skin });
+      if (q.umb) this.paraguas.poner(q.x, y, z, ry, k, q.col || '#1C5C9C');
     }
     /* los vendedores de las estaciones, con su carrito del color de lo que venden */
     for (const v of Ciudad.vendors || []) {
       if (!cerca(v.x, v.y, alc * 0.6)) continue; const y = this.alturaEn(v.x, v.y), z = zs(v.y), ry = giroDe(v.a || 0);
       this.carritos.poner(v.x, y, z, ry, 1); this.toldos.poner(v.x, y, z, ry, 1, v.col || '#F6C538');
-      this.gente[(v.seed || 0) & 3].poner(v.x + Math.cos(v.a || 0) * 1.1, y, zs(v.y + Math.sin(v.a || 0) * 1.1), ry + Math.PI, this.escalaGente);
+      this.gente.poner(v.x + Math.cos(v.a || 0) * 1.1, y, zs(v.y + Math.sin(v.a || 0) * 1.1), ry + Math.PI, this.escalaGente, { semilla: (v.seed || 0) + 7, clip: 'conversa', cantidad: 1, fase: this.t });   // ofrece lo que vende
     }
     /* la gente con nombre (Ciudad Libre): las 8 más cercanas, con cuerpo */
     if (typeof Gente !== 'undefined' && Gente.todos) {
