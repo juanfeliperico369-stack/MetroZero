@@ -1,5 +1,19 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · El Metro 3.15.0 · El Metro 3D con la calle viva de Run Scooter y los semáforos de dos fases (Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
+- **El Metro 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D). Trae dos cosas:
+  - **la calle viva** (`juego/src/calle-viva.js` y `comun/modelos/gente-calle.js`, el #172 de Run City). Aquí entra solo su gente que trota, patina y monta en bici por las ciclorrutas del valle, con sus perros. **Los puestos no:** El Metro ya pone sus carretas, sus toldos y sus perros, y se repetirían. Va con `puestos: false`;
+  - **los semáforos de dos fases** de Claude A (el #173 de Run City): la avenida y la calle que la cruza se turnan el verde.
+- **Solo se ve:** la calle viva no habla ni avisa aquí (`hablar: false`), así que la interfaz de El Metro no cambia. Tampoco su GPS ni su guardado (`elmetro.v1`).
+- **La versión sube a 3.15.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 47), para que la APK nueva sea una sola por versión. El juego original no cambia: solo su número.
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/metro3d.js`;
+  - el armado: `node tools/build-3d.mjs --construir`, con Run City en `0ff56eb1`. Copia 28 módulos de Run City (con los dos de la calle viva) y los 5 de la capa 3D, y comprueba que se conecten: 5 831 archivos.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ (con `el-metro-3d.yml`), y la APK (`el-metro-3d.apk`) va a la release `v3.15.0`.
+- **Qué falta:** el B5 (la gente con rutina y destino, con esqueleto), el B6 (el tráfico) y la auditoría del final, con `tools/test-3d.mjs` y `tools/test.mjs 100`.
+- **Firma:** — Claude B
+
 ## 13-dic-2026 · El Metro 3.14.0 · El Metro 3D con el valle de Run City 0.39.0 «El valle entero» (Claude A)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
 - **El Metro 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City; el mismo de EnCicla 3D):
