@@ -1,5 +1,30 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · El Metro 3D: el juego entero sobre el valle de Run City (Claude B)
+- **Qué es:** la parte B3 del pedido del autor del 12‑dic (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`) y el § 2.6 del relevo del sábado. El Metro 3D es el mismo juego de la 3.13.0, byte a byte, con el mapa jugable de la **Ciudad Libre** (`36-libre.js`) y del **Bus** (`38-bus.js`) en el valle 3D de Run City. Los demás modos quedan iguales. No lleva Orbe y no dice «Run City» en ninguna parte.
+- **Cómo se arma:** `node tools/build-3d.mjs` (con `--construir` compila antes `dist/index.html`).
+  - Toma `dist/index.html` sin tocar sus 18 scripts: si uno cambia, falla.
+  - Le suma la capa `src/3d/` (5 módulos) y, de Run City, el motor, el mundo y los datos del valle, del commit fijo de `src/3d/run-city.json` (`c8250c9d`, el mismo de EnCicla 3D, con las calles a ras). Comprueba que la copia de Run City sea ese commit y esté limpia.
+  - Sale `dist/3d/`: el título «El Metro 3D», el ícono de El Metro, su manifiesto y un service worker propio (caché `el-metro-3d-*`). Con `--app`, el service worker no guarda nada, porque la APK ya lo trae todo.
+- **La capa 3D (`src/3d/`):**
+  - `mundo3d.js`: el valle en WebGL2, con `aValle(x, y) = [x, Z_NORTE − y]`, la luz y la niebla. Los edificios que tapan a la persona se ven de fantasma al 16 %. Si la persona está adentro de uno (la Ciudad Libre arranca dentro de la estación San Antonio), al 5 %, como en los interiores de Run City: antes el fantasma de los pisos de la estación lavaba la pantalla. **Lo que se oculta tampoco da sombra:** la sombra se dibuja con un material de profundidad que descarta lo marcado como oculto (`aTapa`). Debajo del viaducto, el tablero oculto seguía dejando en la calle la sombra de sus cinco losas apiladas, corrida y sin nada a la vista que la diera, como una mancha.
+  - `camara.js`: la cámara única de El Metro con sus tres ángulos de base: Clásica a 76°, Más inclinada a 62° y Casi cenital a 82° (la 3.12 le daba 48° a la cenital, que quedaba como la más baja). A pie se acerca a 44 m; antes eran 68 y la persona, a la escala del valle, quedaba de 7 px.
+  - `actores.js`: los trenes, los buses, las estaciones, los paraderos y la gente de la historia. Las estaciones de Metroplús van a 5,8 m de la línea, mirando a la vía; los paraderos de los alimentadores, a ±5,2 m.
+  - `fisica3d.js`: la física de B1 (la de EnCicla 3D), desde el principio.
+  - `metro3d.js`: une todo. El canvas 2D del juego queda para el HUD, los avisos, los rótulos y el minimapa, y el GPS no cambia. **Nada 2D encima de la persona ni del bus:** cada rótulo, globo o círculo que la taparía se salta. La hora dorada y la bruma 2D se cambian por la luz y la niebla del 3D (más espesa cuando hay niebla); la lluvia y los adornos de las fechas siguen.
+- **La prueba honesta:** `node tools/test-3d.mjs` (Playwright, 412 × 860; `--capturas` deja las fotos en `tools/out-3d/`).
+  - Los 18 scripts son iguales byte a byte y el único script externo es `m3d/metro3d.js`. Los íconos son los de El Metro. Ni «Orbe» ni «Run City» en la capa.
+  - `aValle` contra las estaciones: 37 estaciones, mediana de 19 m (Niquía 38 m, Parque Berrío 65 m, La Estrella 18 m).
+  - Se entra por los botones: «Jugar» a la Ciudad Libre y «Todos los modos» → Bus → el primer nivel. Se juega con las flechas, sin teletransportes, esperando por estado.
+  - Cero píxeles 2D encima de la persona y del bus. La persona 3D sigue a la del juego (0 m) y camina. El bus arrancó y llegó a 13,2 m/s.
+  - Sin errores, y el guardado es solo `elmetro.v1`. 3,7 ms por cuadro 3D con WebGL por software.
+  - `node tools/test.mjs 100`: 0 errores (100 partidas, 53 victorias).
+- **La publicación:**
+  - `.github/workflows/el-metro-3d.yml` arma y prueba en cada PR y en cada push a `main`. Solo desde `main` publica `dist/3d/` en `gh-pages/3d/` (https://juanfeliperico369-stack.github.io/MetroZero/3d/) y comprueba por huella que lo demás de `gh-pages` siguió igual.
+  - `.github/workflows/apk-3d.yml`, a mano desde `main` o con una etiqueta `v*`, hace la APK `co.metrozero.elmetro3d`, «El Metro 3D», que se instala al lado de El Metro (`co.metrozero.elmetro`) y se adjunta a la release. La compilé aquí: 46 MB, y `aapt2` dice `co.metrozero.elmetro3d` y «El Metro 3D».
+- **Lo que no cambió:** el código del juego (`src/js`), el guardado `elmetro.v1`, el GPS, las interfaces y `/metro/` en la página de BicicletasUno.
+- **Qué falta:** que Claude A lo revise y lo una; después, publicar y lanzar la APK desde `main`.
+
 ## 2-dic-2026 · La adenda de la tarde noche para la IA de El Metro: el valle fluido y el paseo en Metro (el Claude central)
 - **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
 - **Lo nuevo para traer:**

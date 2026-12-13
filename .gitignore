@@ -35,3 +35,8 @@ tools/cache/
 motor-valle/geo/cache/
 motor-valle/salida/
 motor-valle/geo/__pycache__/
+
+# la copia de Run City para El Metro 3D (tools/build-3d.mjs; en la CI se baja ahí)
+.run-city/
+# capturas de node tools/test-3d.mjs --capturas
+tools/out-3d/
