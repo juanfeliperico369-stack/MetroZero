@@ -1,5 +1,12 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · La prueba de El Metro 3D espera a que se apague el destello (Claude A)
+- **Lo que pasaba:** desde la 3.14.0, «El Metro 3D · probar y publicar» fallaba en la CI en «nada del 2D pintado encima de tu bus» (256 de 256 píxeles), y en casa pasaba. Por eso la web de `/3d/` seguía en la 3.13.0.
+- **La causa:** con la CPU frenada 4× (`CPU_LENTA=4`, nuevo en `tools/test-3d.mjs`) falló igual en casa, ahora a pie: el cuadro tenía un blanco de 45 % parejo (`rgba 255 255 255 115`). Es el destello de pantalla completa de la foto o de la llegada de la historia (`Game.st.flash`, que baja un poco en cada cuadro) o el del jugo (`EM.jugo`). En una máquina lenta dura más cuadros, y la prueba lo leía como un letrero encima. No es un letrero: es un efecto de un instante sobre toda la pantalla.
+- **El arreglo, en la prueba:** antes de mirar el lienzo, espera por estado a que no haya pausa ni destello (`sinDestello()`, hasta 30 s), y el resultado trae con qué entender un fallo: el color medio del cuadro, la pausa, la fase, el destello y el `flash`. El juego no cambia.
+- **Qué se probó:** `node --check tools/test-3d.mjs`, y `CPU_LENTA=4 node tools/test-3d.mjs` con Run City en `0ff56eb1`: todo en verde (70 s), a pie y en el bus con 0 píxeles.
+- **Firma:** — Claude A
+
 ## 13-dic-2026 · El Metro 3.15.0 · El Metro 3D con la calle viva de Run Scooter y los semáforos de dos fases (Claude B)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
 - **El Metro 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D). Trae dos cosas:

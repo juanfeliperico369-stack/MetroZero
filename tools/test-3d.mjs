@@ -51,6 +51,8 @@ const URL0 = 'http://127.0.0.1:' + srv.address().port + '/';
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(), errores = [];
+/* CPU_LENTA=4: la CPU frenada (como un celular modesto o la máquina de la CI), para reproducir en casa lo que solo falla allá */
+if (Number(process.env.CPU_LENTA) > 1) await (await ctx.newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.CPU_LENTA) });
 p.on('pageerror', e => errores.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error') errores.push('console: ' + m.text().slice(0, 300)); });
 const foto = async n => { if (CAPTURAS) await p.screenshot({ path: path.join(OUT, 'metro3d-' + n + '.png') }); };
 const espera = (fn, arg, ms = 240000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 250 }).then(() => true, () => false);
@@ -66,15 +68,21 @@ const salir = async () => {
 };
 /* ¿hay algo 2D pintado encima de ti? Lee el lienzo del juego (#gcv) en un cuadro de 16 px CSS alrededor de tu cuerpo o del centro
    de tu bus. La lluvia (sus rayas, rgb 210 228 240) cae sobre todo y no cuenta */
-const encima = () => p.evaluate(Z_NORTE => {
+/* los destellos de pantalla completa (la foto o la llegada de la historia: Game.st.flash; un acierto o un choque: EM.jugo) duran unos
+   cuadros y no son un letrero encima de ti: antes de mirar se espera a que se apaguen, por estado (en una CPU lenta duran más) */
+const sinDestello = () => espera(() => !Game.paused && !(Game.st && Game.st.flash > 0) && !(EM.jugo && EM.jugo.flashC && performance.now() / 1000 - EM.jugo.flashT < EM.jugo.flashD), null, 30000);
+const encima = () => sinDestello().then(() => p.evaluate(Z_NORTE => {
   const st = Game.st, bus = Game.mode === EM.modes.bus, c = Math.cos(st.h || 0), s = Math.sin(st.h || 0);
   const x = bus ? st.x + c * 2.4 : st.x, y = bus ? st.y + s * 2.4 : st.y, q = METRO3D.camara.pantalla(x, METRO3D.yj + (bus ? 1.6 : 0.9), y - Z_NORTE);
   const cv = document.getElementById('gcv'), k = cv.width / cv.clientWidth, r = Math.round(8 * k);
   if (!q) return { px: -1 };
   const d = cv.getContext('2d').getImageData(Math.round(q.x * k) - r, Math.round(q.y * k) - r, 2 * r, 2 * r).data; let n = 0;
   for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 8 && !(Math.abs(d[i] - 210) < 10 && Math.abs(d[i + 1] - 228) < 10 && Math.abs(d[i + 2] - 240) < 10)) n++;
-  return { px: n, x: Math.round(q.x), y: Math.round(q.y), llamadas: METRO3D.mundo.render.info.render.calls };
-}, Z_NORTE);
+  /* para entender un fallo: el color medio del cuadro, la pausa, si el valle de aquí está armado, el destello del jugo y la fase */
+  let R = 0, G = 0, B = 0, A = 0; for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; A += d[i + 3]; } const m = d.length / 4, J = EM.jugo || {};
+  return { px: n, x: Math.round(q.x), y: Math.round(q.y), llamadas: METRO3D.mundo.render.info.render.calls, rgba: [R, G, B, A].map(v => Math.round(v / m)), pausa: !!Game.paused, fase: st.ph || st.mode,
+    destello: !!(J.flashC && performance.now() / 1000 - (J.flashT || 0) < (J.flashD || 0)), flash: +(st.flash || 0).toFixed(2), cuadros: METRO3D.cuadros };
+}, Z_NORTE));
 
 try {
   console.log('2) La portada de siempre, con «El Metro 3D»');
