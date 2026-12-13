@@ -15,6 +15,7 @@ import { Mundo3D, Z_NORTE, aValle } from './mundo3d.js';
 import { CamaraM3D } from './camara.js';
 import { Actores } from './actores.js';
 import { instalarFisica } from './fisica3d.js';
+import { CalleViva } from '../rc/juego/src/calle-viva.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle (x y z del valle), por si no se encuentra San Antonio
 const TANF = Math.tan(0.44);      // la mitad del campo de visión de la cámara (0,88 rad, el de El Metro)
@@ -46,7 +47,12 @@ function instalar() {
   let ultimoT = performance.now(), esperando = false, pausaMia = false, yUlt = 0;
   /* el valle empieza a cargar en San Antonio (donde arranca Ciudad Libre) mientras se está en la portada */
   const inicio = (() => { try { const h = (NET.stations || []).find(s => s.name === 'San Antonio'); if (h) return aValle(h.x, h.y); } catch { } return BERRIO; })();
-  const abierto = M3.abrir(...inicio, p => carga.avance(p)).then(() => { M3D.listo = M3.listo; M3D.error = M3.error && String(M3.error.message || M3.error); });
+  const abierto = M3.abrir(...inicio, p => carga.avance(p)).then(() => {
+    M3D.listo = M3.listo; M3D.error = M3.error && String(M3.error.message || M3.error);
+    /* (13‑dic, B4) de la calle viva de Run Scooter, la gente que trota, patina y monta en bici por las ciclorrutas, con sus perros.
+       Los puestos no: El Metro ya pone sus carretas, sus toldos y sus perros. Solo se ve: la interfaz de El Metro no cambia */
+    if (M3.listo && M3.mundo) try { M3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, puestos: false }); } catch (e) { console.warn('El Metro 3D, la calle viva:', e); }
+  });
 
   /* ¿va el valle en este modo? No en el duelo de mesa, ni sin pantalla, ni si el valle no pudo abrir */
   const usable = M => Game.mode === M && !Game.duel && !M3.error && !EM.headless;
@@ -98,6 +104,7 @@ function instalar() {
       let yj = Number.isFinite(h) ? h : yUlt;
       if (!bus && st.mode === 'walk' && !arriba) yj += act.sobreAnden(st.x, st.y);
       act.actualizar(st, bus ? 'bus' : 'libre', Game.paused ? 0 : dt, yj);
+      if (M3D.calle) { let hora = 12, lluvia = 0; try { hora = Mundo.hour(); lluvia = Mundo.weather(hora).rain ? 1 : 0; } catch { } M3D.calle.paso(Game.paused ? 0 : dt, { x: X, z: Z, velocidad: 0, enSuelo: true }, { hora, lluvia }, { hablar: false }); }
       if (!bus && st.mode === 'ride' && Number.isFinite(act.yRide)) yj = act.yRide;   // de pasajero: el piso del tren, del bus o de la cabina
       yUlt = yj; M3D.yj = yj;
       M3.tam(ancho, alto);
