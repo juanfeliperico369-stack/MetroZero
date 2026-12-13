@@ -1,5 +1,18 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D cenital en los cuatro acercamientos (Claude B)
+Es el N3 del pedido del autor del 13‑dic: «la cámara de El Metro debe seguir siendo naturalmente y definitivamente cenital». Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3.
+- **`src/3d/camara.js`:**
+  - La «3D Cenital» queda cenital, con el norte arriba, en los cuatro acercamientos del 👁 y con el pellizco. Antes, desde el acercamiento 2 bajaba sola hasta unos 40° y se iba detrás de tu rumbo. Ahora de cerca solo se acerca.
+  - La palanca ya no gira con la cámara: arriba es el norte, como de lejos.
+  - Inclinarla con el arrastre o con el 📐 sigue siendo elección del jugador (M‑26 de Run City).
+- **El juego original no cambia**, y Run City sigue fijo en `c0631ba8`.
+- **El tráfico vivo de Run City (B6) no se suma:** los buses y el tráfico de El Metro 3D son los del juego original, que es su jugabilidad. Queda como la pregunta M‑27 de Run City.
+- **Qué se probó:**
+  - `node --check`;
+  - `node tools/build.mjs` y `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs`;
+  - la prueba en el navegador la corre la CI, y la auditoría va al final (pedido del autor del 13‑dic).
+
 ## 13-dic-2026 · La prueba de El Metro 3D espera el relámpago de la tormenta (Claude A)
 - **El fallo:** desde la 3.14, «El Metro 3D · probar y publicar» fallaba en `main` a ratos, en «nada del 2D pintado encima de tu bus», y la web de El Metro 3D no salía.
   - La CI veía en el lienzo un blanco uniforme al 45 % (`rgba 255,255,255,115`).
