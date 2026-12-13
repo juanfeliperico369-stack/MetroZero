@@ -28,6 +28,21 @@ MundoOrbe.prototype._indexar = function (s, agregar) {
   return indexar0.call(this, s, agregar);
 };
 
+/* (13‑dic) lo que se oculta porque te tapa (tapar) tampoco da sombra. Debajo del viaducto, su tablero oculto seguía dejando en la
+   calle la sombra de sus cinco losas apiladas, cada una corrida por el sol y sin nada a la vista que la diera: una mancha. La sombra
+   se dibuja con este material de profundidad, que descarta lo marcado como oculto (aTapa > 0,75), igual que el material del edificio */
+let PROF_SIN_TAPA = null;
+function profundidadSinTapa() {
+  if (PROF_SIN_TAPA) return PROF_SIN_TAPA;
+  const m = PROF_SIN_TAPA = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = 'attribute float aTapa;\nvarying float vTapa;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n\tvTapa = aTapa;');
+    sh.fragmentShader = 'varying float vTapa;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n\tif (vTapa > 0.75) discard;');
+  };
+  m.customProgramCacheKey = () => 'm3d-sombra-sin-tapa';
+  return m;
+}
+
 export class Mundo3D {
   constructor({ calidad = 'media' } = {}) {
     this.calidad = calidad; this.listo = false; this.error = null; this.cuadros = 0;
@@ -110,8 +125,18 @@ export class Mundo3D {
       CORTE.uFantasma.value = dentro ? 0.05 : 0.16;
     }
     this.mundo.actualizar(x, zv, presupuestoMs);
+    this._sombraSinTapa();
     if (this.mundo.animar) this.mundo.animar(1 / 60);
     s.target.position.set(x, y, -zv); s.position.set(x - 150, y + 320, -zv - 110); s.target.updateMatrixWorld();
     this.acabado.dibujar(this.escena, this.camara); this.cuadros++;
+  }
+  /* a cada malla de los sectores que lleva la marca de lo oculto (aTapa), su sombra sin lo oculto. Un sector se arma por partes:
+     se vuelve a mirar solo cuando cambia cuántas mallas tiene */
+  _sombraSinTapa() {
+    for (const g of this.mundo.sectores.values()) {
+      if (!g || g.userData.m3dSombra === g.children.length) continue;
+      g.userData.m3dSombra = g.children.length;
+      for (const o of g.children) if (o.isMesh && o.geometry && o.geometry.attributes.aTapa && !o.customDepthMaterial) o.customDepthMaterial = profundidadSinTapa();
+    }
   }
 }
