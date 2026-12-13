@@ -16,6 +16,7 @@ import { CamaraM3D } from './camara.js';
 import { Actores } from './actores.js';
 import { instalarFisica } from './fisica3d.js';
 import { CalleViva } from '../rc/juego/src/calle-viva.js';
+import { Personas } from '../rc/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle (x y z del valle), por si no se encuentra San Antonio
 const TANF = Math.tan(0.44);      // la mitad del campo de visión de la cámara (0,88 rad, el de El Metro)
@@ -52,6 +53,12 @@ function instalar() {
     /* (13‑dic, B4) de la calle viva de Run Scooter, la gente que trota, patina y monta en bici por las ciclorrutas, con sus perros.
        Los puestos no: El Metro ya pone sus carretas, sus toldos y sus perros. Solo se ve: la interfaz de El Metro no cambia */
     if (M3.listo && M3.mundo) try { M3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, puestos: false }); } catch (e) { console.warn('El Metro 3D, la calle viva:', e); }
+    /* (13‑dic, B5) la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, conversa en
+       las esquinas y ve el partido en las canchas. La que camina, espera el bus y cruza sigue siendo la de El Metro, con sus semáforos
+       y sus paraderos (andan: false, paraderos: false). Solo se ve: la interfaz no cambia */
+    if (M3.listo && M3.mundo) fetch('rc/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
+      if (P) try { M3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, andan: false, paraderos: false }); } catch (e) { console.warn('El Metro 3D, la gente:', e); }
+    });
   });
 
   /* ¿va el valle en este modo? No en el duelo de mesa, ni sin pantalla, ni si el valle no pudo abrir */
@@ -105,6 +112,7 @@ function instalar() {
       if (!bus && st.mode === 'walk' && !arriba) yj += act.sobreAnden(st.x, st.y);
       act.actualizar(st, bus ? 'bus' : 'libre', Game.paused ? 0 : dt, yj);
       if (M3D.calle) { let hora = 12, lluvia = 0; try { hora = Mundo.hour(); lluvia = Mundo.weather(hora).rain ? 1 : 0; } catch { } M3D.calle.paso(Game.paused ? 0 : dt, { x: X, z: Z, velocidad: 0, enSuelo: true }, { hora, lluvia }, { hablar: false }); }
+      if (M3D.personas) { let hora = 12, lluvia = 0; try { hora = Mundo.hour(); lluvia = Mundo.weather(hora).rain ? 1 : 0; } catch { } M3D.personas.paso(Game.paused ? 0 : dt, { x: X, z: Z, velocidad: 0 }, { hora, lluvia }); }
       if (!bus && st.mode === 'ride' && Number.isFinite(act.yRide)) yj = act.yRide;   // de pasajero: el piso del tren, del bus o de la cabina
       yUlt = yj; M3D.yj = yj;
       M3.tam(ancho, alto);
