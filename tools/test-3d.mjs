@@ -68,9 +68,16 @@ const salir = async () => {
 };
 /* ¿hay algo 2D pintado encima de ti? Lee el lienzo del juego (#gcv) en un cuadro de 16 px CSS alrededor de tu cuerpo o del centro
    de tu bus. La lluvia (sus rayas, rgb 210 228 240) cae sobre todo y no cuenta */
-/* los destellos de pantalla completa (la foto o la llegada de la historia: Game.st.flash; un acierto o un choque: EM.jugo) duran unos
-   cuadros y no son un letrero encima de ti: antes de mirar se espera a que se apaguen, por estado (en una CPU lenta duran más) */
-const sinDestello = () => espera(() => !Game.paused && !(Game.st && Game.st.flash > 0) && !(EM.jugo && EM.jugo.flashC && performance.now() / 1000 - EM.jugo.flashT < EM.jugo.flashD), null, 30000);
+/* los destellos de pantalla completa (la foto o la llegada de la historia: Game.st.flash; un acierto o un choque: EM.jugo; el relámpago
+   de la tormenta: Mundo.overlay pinta blanco al 45 % cada 9 s de Game.st.t durante 0,12 s) duran unos cuadros y no son un letrero
+   encima de ti: antes de mirar se espera a que se apaguen, por estado (en una CPU lenta duran más). El clima sigue el reloj de verdad,
+   así que la tormenta sale solo a ciertas horas: por eso esta prueba fallaba en la CI unas veces sí y otras no. Para el relámpago se
+   deja un margen de 0,3 s a cada lado, porque el lienzo que se lee es el del último cuadro dibujado */
+const sinDestello = () => espera(() => {
+  const st = Game.st || {}; let tormenta = false; try { tormenta = !!Mundo.weather().storm; } catch { /* sin clima */ }
+  const f = ((st.t || 0) % 9 + 9) % 9, relampago = tormenta && (f < 0.42 || f > 8.7);
+  return !Game.paused && !(st.flash > 0) && !relampago && !(EM.jugo && EM.jugo.flashC && performance.now() / 1000 - EM.jugo.flashT < EM.jugo.flashD);
+}, null, 30000);
 const encima = () => sinDestello().then(() => p.evaluate(Z_NORTE => {
   const st = Game.st, bus = Game.mode === EM.modes.bus, c = Math.cos(st.h || 0), s = Math.sin(st.h || 0);
   const x = bus ? st.x + c * 2.4 : st.x, y = bus ? st.y + s * 2.4 : st.y, q = METRO3D.camara.pantalla(x, METRO3D.yj + (bus ? 1.6 : 0.9), y - Z_NORTE);

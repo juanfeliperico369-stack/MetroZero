@@ -1,5 +1,22 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · La prueba de El Metro 3D espera el relámpago de la tormenta (Claude A)
+- **El fallo:** desde la 3.14, «El Metro 3D · probar y publicar» fallaba en `main` a ratos, en «nada del 2D pintado encima de tu bus», y la web de El Metro 3D no salía.
+  - La CI veía en el lienzo un blanco uniforme al 45 % (`rgba 255,255,255,115`).
+  - Aquí la prueba pasaba.
+- **La causa:** el relámpago de la tormenta.
+  - `Mundo.overlay` pinta un blanco al 45 % sobre toda la pantalla durante 0,12 s, cada 9 s de `Game.st.t`. La capa 3D lo deja encima del valle a propósito (`clima()` en `src/3d/metro3d.js`).
+  - El clima sigue el reloj de verdad (`Mundo.weather`), y la tormenta solo sale a ciertas horas. En la CI, a las 17:37 UTC del 13‑dic, había tormenta, y el lienzo se leyó en pleno relámpago.
+  - El arreglo del destello de esta mañana no lo cubría.
+- **El arreglo, solo en la prueba** (`tools/test-3d.mjs`). Antes de mirar el lienzo, la prueba ya esperaba a que se apagaran la foto y el jugo; ahora espera también a que pase el relámpago.
+  - Espera por estado: `Mundo.weather().storm` y la fase de `Game.st.t`.
+  - Deja 0,3 s de margen a cada lado, porque el lienzo que se lee es el del último cuadro.
+  - El juego no cambia, ni su versión.
+- **Cómo se probó:**
+  - la prueba entera, aquí: en verde;
+  - otra vez con el reloj fijo en la hora del fallo de la CI (`page.clock.setFixedTime` en `2026-12-13T17:37:30Z`, con la zona horaria UTC), con la tormenta puesta: también en verde.
+- **Firma:** — Claude A
+
 ## 13-dic-2026 · El Metro 3.16.0 · El Metro 3D con la gente con sentido de Run City (Claude B)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B5 del pedido: la gente con rutina y destino, que se sienta, espera y conversa, y el esqueleto con las multitudes instanciadas.
 - **El Metro 3D toma de Run City** el commit `c0631ba8` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D 3.15.0). Trae `juego/src/personas.js`, `comun/modelos/cuerpo.js`, `juego/src/procedural.js` y las personalidades del valle (`contenido/run-city/personalidades-valle.json`).
