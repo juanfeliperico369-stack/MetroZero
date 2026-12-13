@@ -1,5 +1,19 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · El Metro 3.16.0 · El Metro 3D con la gente con sentido de Run City (Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B5 del pedido: la gente con rutina y destino, que se sienta, espera y conversa, y el esqueleto con las multitudes instanciadas.
+- **El Metro 3D toma de Run City** el commit `c0631ba8` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D 3.15.0). Trae `juego/src/personas.js`, `comun/modelos/cuerpo.js`, `juego/src/procedural.js` y las personalidades del valle (`contenido/run-city/personalidades-valle.json`).
+- **Los peatones de El Metro, con esqueleto:** los de la ciudad (`Ciudad.peds`) y los vendedores ya no son un muñeco que se mece. Son un cuerpo de 11 huesos que camina al paso real (la zancada sigue lo que se movió, no el reloj), se queda quieto, espera el bus y despacha con gestos. Siguen con su ropa, su piel, su sombrilla y su perro. Van en una sola malla instanciada (`Multitud`, hasta 360), que se dibuja de una vez.
+- **La gente con sentido, quieta:** el valle de Run City pone gente que hace algo según la hora y su personalidad: se sienta en las bancas, conversa en grupos mirándose, compra en los puestos y mira los partidos. Aquí va con `andan: false` (los que caminan son los de El Metro, como antes) y `paraderos: false` (El Metro ya pone sus paraderos de alimentador). No habla ni avisa: la interfaz de El Metro no cambia.
+- **La versión sube a 3.16.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 48). El juego original no cambia: solo su número. Tampoco su GPS ni su guardado (`elmetro.v1`).
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/metro3d.js src/3d/actores.js`;
+  - el armado: `node tools/build-3d.mjs --construir`, con Run City en `c0631ba8`: 30 módulos de Run City y los 5 de la capa 3D, 5 834 archivos; las importaciones de los módulos nuevos existen;
+  - en Run City, el sombreador del cuerpo compila en Chromium (15 atributos de vértice, por debajo del límite de 16 de WebGL).
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ y la APK (`el-metro-3d.apk`) va a la release `v3.16.0`.
+- **Qué falta:** el B6 (el tráfico: los buses que paran en los paraderos y los carros que ceden a la gente), y la auditoría del final, con `tools/test-3d.mjs` y `tools/test.mjs 100`.
+- **Firma:** — Claude B
+
 ## 13-dic-2026 · La prueba de El Metro 3D espera a que se apague el destello (Claude A)
 - **Lo que pasaba:** desde la 3.14.0, «El Metro 3D · probar y publicar» fallaba en la CI en «nada del 2D pintado encima de tu bus» (256 de 256 píxeles), y en casa pasaba. Por eso la web de `/3d/` seguía en la 3.13.0.
 - **La causa:** con la CPU frenada 4× (`CPU_LENTA=4`, nuevo en `tools/test-3d.mjs`) falló igual en casa, ahora a pie: el cuadro tenía un blanco de 45 % parejo (`rgba 255 255 255 115`). Es el destello de pantalla completa de la foto o de la llegada de la historia (`Game.st.flash`, que baja un poco en cada cuadro) o el del jugo (`EM.jugo`). En una máquina lenta dura más cuadros, y la prueba lo leía como un letrero encima. No es un letrero: es un efecto de un instante sobre toda la pantalla.
