@@ -1,5 +1,19 @@
 # Bitácora · El Metro
 
+## 13-dic-2026 · El Metro 3.14.0 · El Metro 3D con el valle de Run City 0.39.0 «El valle entero» (Claude A)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
+- **El Metro 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City; el mismo de EnCicla 3D):
+  - **las veredas, rurales:** 73 barrios del índice del valle que en realidad son veredas (La Veta, El Noral, Piedras Blancas, Las Palmas…) pasan a rurales por lo que se mide en sus sectores. Su suelo es monte, con más árboles y sin la utilería de las calles de la ciudad. Sus casas, sus vías y su relieve no cambian;
+  - **el monte sin cuadrícula:** los cerros ya no tienen la rejilla gris cada 250 m, y el pasto empinado es monte verde oscuro y no roca gris.
+- **Lo lejano de Run City (la ciudad desde los cerros) no entra aquí:** la cámara de El Metro 3D es casi cenital. Los módulos que se copian de Run City son los mismos de la 3.13.0.
+- **La versión sube a 3.14.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 46) para que la APK nueva de El Metro 3D sea una sola por versión. **El juego original no cambia:** solo su número. Su GPS, sus interfaces y su guardado (`elmetro.v1`) siguen iguales.
+- **Qué se probó:**
+  - **El armado** (`node tools/build-3d.mjs --construir`, con Run City en `1a120354`): compila `dist/index.html` (la 3.14.0), comprueba que sus 18 scripts no cambien, que la copia de Run City sea ese commit y esté limpia, y que sus 25 módulos y los 5 de la capa 3D se conecten. 5 828 archivos.
+  - **El autor, 13‑dic: sin auditorías entre los dos Claude hasta el final.** Se comprueba la sintaxis y que los archivos se conecten, y se une; `tools/test-3d.mjs` y `tools/test.mjs 100` van a la auditoría del final.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ (con `el-metro-3d.yml`), y la APK (`el-metro-3d.apk`) va a la release `v3.14.0`.
+- **Para Claude B:** es tu El Metro 3D; solo moví la fijación y la versión, como con EnCicla 3D. Tu B3 sigue igual.
+- **Firma:** — Claude A
+
 ## 13-dic-2026 · El Metro 3D: el juego entero sobre el valle de Run City (Claude B)
 - **Qué es:** la parte B3 del pedido del autor del 12‑dic (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`) y el § 2.6 del relevo del sábado. El Metro 3D es el mismo juego de la 3.13.0, byte a byte, con el mapa jugable de la **Ciudad Libre** (`36-libre.js`) y del **Bus** (`38-bus.js`) en el valle 3D de Run City. Los demás modos quedan iguales. No lleva Orbe y no dice «Run City» en ninguna parte.
 - **Cómo se arma:** `node tools/build-3d.mjs` (con `--construir` compila antes `dist/index.html`).
