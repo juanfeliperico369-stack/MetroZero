@@ -1,5 +1,24 @@
 # Bitácora · El Metro
 
+## 14-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D con su firma y las ciclorrutas de Run City 0.44.0 (Claude B)
+El autor, 14‑dic: «Mucho cuidado con la ciclovías que se cortan en su dibujado… hay que mejorar la identidad visual de EnCiCla, El Metro, y Run City por una estética más única y original». Va en la misma 3.17.0. El juego original no cambia.
+- **Run City pasa de `c0631ba8` a `5ee823da`** (`src/3d/run-city.json`), su 0.44.0 «Con su firma». Trae:
+  - **las ciclorrutas encima de la calle:**
+    - antes, donde la cinta de una calle iba más de 3 m sobre la ciclorruta, la tapaba. En el Paseo Bolívar quedaban 25 m bajo la Carrera 51;
+    - ahora la ciclorruta sigue a la calle paralela por su borde, en su propia rampa;
+    - bajo los pasos elevados junto a un puente pasa por debajo, con los 2,5 m que hacen falta para pasar en bici: la Calle 4 Sur en Las Vegas y la Calle 77 Sur en Sabaneta;
+  - **la firma de cada juego en el acabado.**
+- **La firma de El Metro** (`src/3d/mundo3d.js`: `new Acabado(r, { …, firma: 'metro' })`). Va en el mismo pase del acabado que ya había, sin un pase más:
+  - la tinta en el azul de su interfaz, fina como un dibujo técnico;
+  - las sombras en ese azul y la ciudad en calma;
+  - con todo su color lo que lo tiene fuerte: las líneas y los trenes no pierden su color;
+  - a lo lejos, la cordillera azul de su panorámica, en una bruma por capas desde el foco que de noche se apaga sola.
+  - **El mundo no cambia:** el suelo, las calles y los edificios tienen sus colores. No lleva nada de Run City: la firma sale de la paleta de El Metro.
+- **Qué se probó:**
+  - `node --check`;
+  - `RUN_CITY=<Run City en 5ee823da> node tools/build-3d.mjs` (31 módulos de Run City);
+  - `node tools/test-3d.mjs`.
+
 ## 14-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D: el 2D ya no se asoma antes del 3D (Claude B)
 El autor, 14‑dic, de EnCicla 3D: «inicialmente aparece el 2D, y luego carga el 3D, eso deja en evidencia que todo fue colocado encima … hay que depurar algunas cosas de los videojuegos para que queden a la perfección y profesionales». El Metro 3D tenía lo mismo, y el arreglo es el mismo de EnCicla 3D (BicicletasUno `a9d7c39`). Va en la misma 3.17.0, que aún no se publica.
 - **La causa:** la capa 3D (35 módulos) se pedía al terminar de leer la página, y ▶ Jugar ya abría la Ciudad Libre 2D del original. El 3D la tapaba después.
