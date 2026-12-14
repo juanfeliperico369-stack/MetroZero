@@ -85,6 +85,15 @@ export class Mundo3D {
   }
   /* ¿está armado el sector de este punto? */
   armado(x, zv) { const m = this.mundo; return !!(this.listo && m && m.sectores.get(m.idSector(x, zv))); }
+  /* (14‑dic; el autor: «inicialmente aparece el 2D, y luego carga el 3D … hay que depurar algunas cosas de los videojuegos para que
+     queden a la perfección y profesionales») ¿está vestido lo que se ve alrededor de [x, zv]? Su sector y los que tienen el centro a
+     menos de r metros, armados y con su detalle (fachadas, decorado, árboles y postes). Al entrar, la espera dura hasta esto */
+  vestido(x, zv, r = 240) {
+    const m = this.mundo; if (!this.armado(x, zv)) return false;
+    let hechos = 0, total = 0;
+    for (const s of m.idx.cerca(x, zv, r)) { if (Math.hypot(s.x - x, s.z - zv) > r) continue; total++; if (m.sectores.get(s.id)?.decorado) hechos++; }
+    this.vestidos = total ? hechos / total : 1; return hechos === total;
+  }
   asegurar(x, zv, progreso) { return this.mundo ? this.mundo.asegurar(x, zv, progreso) : Promise.resolve(); }
   /* la altura del suelo donde se anda: la calle (o el puente, si se va por uno). Sin su sector, NaN (quien pregunta decide) */
   suelo(x, zv, arriba = false) {

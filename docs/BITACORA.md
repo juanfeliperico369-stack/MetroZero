@@ -1,5 +1,14 @@
 # Bitácora · El Metro
 
+## 14-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D: el 2D ya no se asoma antes del 3D (Claude B)
+El autor, 14‑dic, de EnCicla 3D: «inicialmente aparece el 2D, y luego carga el 3D, eso deja en evidencia que todo fue colocado encima … hay que depurar algunas cosas de los videojuegos para que queden a la perfección y profesionales». El Metro 3D tenía lo mismo, y el arreglo es el mismo de EnCicla 3D (BicicletasUno `a9d7c39`). Va en la misma 3.17.0, que aún no se publica.
+- **La causa:** la capa 3D (35 módulos) se pedía al terminar de leer la página, y ▶ Jugar ya abría la Ciudad Libre 2D del original. El 3D la tapaba después.
+- **El arreglo:**
+  - **la puerta** (`tools/build-3d.mjs`): los 35 módulos se piden desde el `<head>` (`modulepreload`). Mientras la capa no se instala, una capa transparente no deja tocar nada, y un aviso dice «Preparando el valle 3D…». La capa marca `<html data-m3d>` al instalarse o al no poder; si nunca la marca, la puerta se abre sola a los 30 s. Es solo CSS, y los `<script>` del juego siguen byte a byte;
+  - **la espera hasta que el valle esté vestido** (`src/3d/mundo3d.js`, `vestido`): al entrar a la Ciudad Libre o al Bus, la espera dura hasta que el sector donde estás y los que tienen el centro a menos de 240 m tengan sus fachadas y su decorado, con un tope de 7 s. Mientras tanto el valle se viste con todo el tiempo del cuadro, y debajo el 3D ya se dibuja;
+  - **la espera se va con un fundido** de un cuarto de segundo.
+- **Qué se probó:** `node --check`, `node tools/build.mjs`, `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs` y `node tools/test-3d.mjs`: todo en verde (50 s).
+
 ## 13-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D cenital en los cuatro acercamientos (Claude B)
 Es el N3 del pedido del autor del 13‑dic: «la cámara de El Metro debe seguir siendo naturalmente y definitivamente cenital». Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3.
 - **`src/3d/camara.js`:**
