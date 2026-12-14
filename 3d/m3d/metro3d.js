@@ -30,9 +30,13 @@ const calidad = (() => {
 })();
 
 const M3D = window.METRO3D = { activo: false, listo: false, error: null, cuadros: 0, ms: 0, calidad, version: 1 };
-if (typeof Libre === 'undefined' || typeof Bus === 'undefined' || typeof Game === 'undefined') console.warn('El Metro 3D: no encontré el juego');
-else if (!hayWebGL) sinWebGL();
-else instalar();
+/* (14‑dic) la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
+try {
+  if (typeof Libre === 'undefined' || typeof Bus === 'undefined' || typeof Game === 'undefined') console.warn('El Metro 3D: no encontré el juego');
+  else if (!hayWebGL) sinWebGL();
+  else instalar();
+} catch (e) { M3D.error = String((e && e.message) || e); console.error('El Metro 3D:', e); }
+finally { document.documentElement.setAttribute('data-m3d', M3D.error ? 'no' : 'si'); }
 
 /* sin WebGL el juego sigue entero con su mapa de siempre; se avisa una vez, al entrar a la ciudad */
 function sinWebGL() {
@@ -88,9 +92,17 @@ function instalar() {
     carga.mostrar();
     if (esperando) return; esperando = true;
     if (!Game.paused) { Game.paused = true; pausaMia = true; }
-    abierto.then(() => M3.asegurar(X, Z, p => carga.avance(p))).catch(e => { M3.error = M3.error || e; M3D.error = String(e && e.message || e); }).finally(() => { esperando = false; });
+    abierto.then(() => M3.asegurar(X, Z, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; M3D.error = String(e && e.message || e); }).finally(() => { esperando = false; });
   }
   function soltarPausa() { if (pausaMia && !esperando) { pausaMia = false; Game.paused = false; Game.last = now(); } if (!esperando) carga.ocultar(); }
+  /* (14‑dic) armado pero aún sin vestir (las fachadas y el decorado se hacen por partes): la espera sigue, ahora con todo el tiempo
+     del cuadro para vestirlo, y debajo el 3D ya se dibuja (así sus sombreadores están listos cuando la espera se va). Tope: 7 s */
+  let entrada = 0;
+  function vestir(X, Z) {
+    carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
+    if (!Game.paused) { Game.paused = true; pausaMia = true; }
+    try { M3.mundo.actualizar(X, Z, 34); } catch (e) { console.warn('El Metro 3D, vestir el valle:', e); entrada = 0; }
+  }
 
   /* la física del valle (B1): mientras te mueves en el 3D, VC.solid y VC.agarre contestan con el valle */
   const fis = instalarFisica({ M3D, M3, en3D: (M, st) => estado.capa === M && !M3.error && M3.armado(...aValle(st.x, st.y)) });
@@ -99,11 +111,14 @@ function instalar() {
   function cuadro(M, g, st, vp) {
     const t0 = performance.now(), dt = Math.min(0.1, Math.max(0.001, (t0 - ultimoT) / 1000)); ultimoT = t0;
     const cv = g.canvas, W = vp.w, H = vp.h, dpr = W / Math.max(1, cv.clientWidth || W), ancho = W / dpr, alto = H / dpr, bus = M === B;
+    const llega = !M3D.activo;   // el primer cuadro de la partida (o el primero de vuelta a la ciudad)
     estado.capa = M; M3D.activo = true; document.body.classList.add('m3d-on');
     M3.montar(cv);
     const [X, Z] = aValle(st.x, st.y);
-    if (!M3.listo || !M3.armado(X, Z)) { esperar(X, Z); M3.mostrar(false); return; }
-    soltarPausa();
+    if (llega) entrada = performance.now();
+    if (!M3.listo || !M3.armado(X, Z)) { entrada = performance.now(); esperar(X, Z); M3.mostrar(false); return; }
+    if (entrada && performance.now() - entrada < 7000 && !M3.vestido(X, Z)) vestir(X, Z);
+    else { entrada = 0; soltarPausa(); }
     try {
       if (!bus && fis) fis.liberar(L, st);
       /* la altura a la que vas: la calle, el tablero del puente (si El Metro dice que vas por uno) o el andén del Metroplús a pie */
@@ -307,7 +322,7 @@ function instalar() {
 /* los estilos de la capa 3D: la espera, el lienzo de El Metro sin pixelar encima del valle y sin la bruma del mapa cenital 2D */
 function estilos() {
   const st = document.createElement('style'); st.id = 'm3dEstilos';
-  st.textContent = '#m3dCarga{position:absolute;inset:0;display:none;place-items:center;background:#0f2a45e6;z-index:30;pointer-events:auto}#m3dCarga .m3d-c{display:grid;gap:10px;justify-items:center;padding:22px 26px;border-radius:18px;background:#163a5c;border:2px solid #F6C538;color:#fdfbf5;font:600 16px Cuerpo,system-ui,sans-serif;min-width:220px}#m3dCarga b{font:700 22px Titulos,system-ui,sans-serif;color:#F6C538}#m3dCarga i{display:block;width:180px;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden}#m3dCarga u{display:block;height:100%;width:8%;background:#F6C538;transition:width .2s}body.m3d-on #gcv{image-rendering:auto}body.m3d-on #cenBruma{display:none!important}@media (prefers-reduced-motion:reduce){#m3dCarga u{transition:none}}';
+  st.textContent = '#m3dCarga{position:absolute;inset:0;display:none;place-items:center;background:#0f2a45e6;z-index:30;pointer-events:auto;transition:opacity .25s ease-out}#m3dCarga.m3d-sale{opacity:0;pointer-events:none}#m3dCarga .m3d-c{display:grid;gap:10px;justify-items:center;padding:22px 26px;border-radius:18px;background:#163a5c;border:2px solid #F6C538;color:#fdfbf5;font:600 16px Cuerpo,system-ui,sans-serif;min-width:220px}#m3dCarga b{font:700 22px Titulos,system-ui,sans-serif;color:#F6C538}#m3dCarga i{display:block;width:180px;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden}#m3dCarga u{display:block;height:100%;width:8%;background:#F6C538;transition:width .2s}body.m3d-on #gcv{image-rendering:auto}body.m3d-on #cenBruma{display:none!important}@media (prefers-reduced-motion:reduce){#m3dCarga u{transition:none}}';
   document.head.appendChild(st);
 }
 /* la espera, con la cara de El Metro (azul de noche y mostaza), solo si al entrar a la ciudad el valle de ese punto aún no está */
@@ -318,9 +333,11 @@ function cargador() {
     caja.innerHTML = '<div class="m3d-c"><b>El Metro 3D</b><span>Preparando el valle…</span><i><u></u></i></div>';
     barra = caja.querySelector('u'); (document.getElementById('game') || document.body).appendChild(caja);
   };
+  /* (14‑dic) la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */
+  let fundido = 0;
   return {
-    mostrar() { armar(); if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },
-    ocultar() { if (caja && caja.style.display !== 'none') caja.style.display = 'none'; },
+    mostrar() { armar(); if (fundido) { clearTimeout(fundido); fundido = 0; caja.classList.remove('m3d-sale'); } if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },
+    ocultar() { if (!caja || caja.style.display === 'none' || fundido) return; caja.classList.add('m3d-sale'); fundido = setTimeout(() => { fundido = 0; caja.classList.remove('m3d-sale'); caja.style.display = 'none'; }, 260); },
     avance(p) { if (!barra) return; n = Math.max(n, typeof p === 'number' ? p : (p && (p.hechos / Math.max(1, p.total))) || 0); barra.style.width = Math.round(8 + 92 * Math.min(1, n)) + '%'; }
   };
 }

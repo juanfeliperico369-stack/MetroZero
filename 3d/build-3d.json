@@ -1,8 +1,8 @@
 {
- "version": "3.16.0",
+ "version": "3.17.0",
  "edicion": "El Metro 3D",
  "app": false,
- "cache": "el-metro-3d-v3.16.0-02e1b40f",
+ "cache": "el-metro-3d-v3.17.0-b08f0c8a",
  "runCity": {
   "repo": "juanfeliperico369-stack/run-city",
   "commit": "c0631ba849ef833a84618d3aeaba6f715d1cad21"
@@ -16,5 +16,5 @@
  ],
  "modulosRunCity": 30,
  "archivos": 5834,
- "bytes": 180477948
+ "bytes": 180483424
 }

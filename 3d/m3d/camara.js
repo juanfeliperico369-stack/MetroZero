@@ -1,9 +1,11 @@
 /* El Metro 3D · la cámara: la «3D Cenital» de El Metro (la cámara única del pedido del autor del 25‑nov, la que tenía la Ciudad
    Libre hasta la 3.12: Libre.draw3D), puesta sobre el valle de Run City. Se maneja con los mismos botones y gestos de siempre:
-   - El 👁 pasa por los cuatro acercamientos de Libre.ZOOMS (de lejos, cenital, de cerca y casi tercera persona); pellizcar acerca
-     y aleja; arrastrar inclina (st.cpo); 📐 cambia el ángulo de base (76°, 62° u 82°); 🎥 suelta la cámara para mirar la ciudad.
-   - De lejos mira con el norte arriba. Desde el acercamiento 2 baja (hasta unos 40°) y se va detrás de tu rumbo, y la palanca
-     gira con ella (st.fangC, que lee Libre.joyMundo): arriba es hacia donde mira la cámara.
+   - El 👁 pasa por los cuatro acercamientos de Libre.ZOOMS; pellizcar acerca y aleja; arrastrar inclina (st.cpo); 📐 cambia el
+     ángulo de base (76°, 62° u 82°); 🎥 suelta la cámara para mirar la ciudad.
+   - Cenital en los cuatro acercamientos, con el norte arriba (el pedido del autor del 13‑dic: «la cámara de El Metro debe seguir
+     siendo naturalmente y definitivamente cenital»). Ya no baja sola ni se va detrás de tu rumbo al acercarse: de cerca solo se
+     acerca. Inclinarla con el arrastre o el 📐 sigue siendo elección del jugador (M‑26 de las preguntas pendientes). La palanca
+     no gira (st.fangC queda en el norte, y Libre.joyMundo deja arriba como arriba).
    - Mira un poco adelante de ti (4 m a pie, hasta 18 m manejando) y se aleja con la velocidad.
    Lo único nuevo: las alturas son las del valle (la calle, el tablero del viaducto o el cable), no las del mapa 2D, y la cámara no
    baja de 8 a 14 m sobre el suelo del valle que tiene debajo. Lo que el juego pone encima (la flecha del destino, los globos de
@@ -17,7 +19,6 @@ const FOV = 0.88 * 180 / Math.PI;   // la de Libre.draw3D (0,88 rad)
 const ANG = [1.32, 1.08, 1.44];
 const v3 = new THREE.Vector3(), ray = new THREE.Raycaster(), plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), ndc = new THREE.Vector2();
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
-const giro = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 export class CamaraM3D {
   /* foco: lo que mira, en la escena [x, y, z]; focoValle: lo mismo en el valle [x, y, zValle] (el que pide Mundo3D.dibujar) */
@@ -28,10 +29,9 @@ export class CamaraM3D {
   poner(st, { zj, alturaEn, vmax = 20, ancho, alto, angI = 1, lejos = null }) {
     const zu = clamp(st.zoomU || 1, 0.35, 4);
     if (st.zoomObj) { st.zoomU = st.zoomObj + ((st.zoomU || 1) - st.zoomObj) * 0.82; if (Math.abs(st.zoomU - st.zoomObj) < 0.004) { st.zoomU = st.zoomObj; st.zoomObj = 0; } }
-    const zw = clamp((zu - 2) / 1.6, 0, 1), w = zw * zw * (3 - 2 * zw);   // 0 hasta el zoom 2; 1 en el 3,6: casi tercera persona
-    const pitch = lerp(clamp((ANG[angI] || 1.08) + (st.cpo || 0) * 0.75, 0.52, 1.44), 0.7, w);
-    if (st.camLibre || w <= 0) st.cyC = st.h; else st.cyC = (st.cyC == null ? st.h : st.cyC) + giro(st.h, st.cyC) * 0.06;
-    const F = st.camLibre ? -Math.PI / 2 : -Math.PI / 2 + Math.atan2(Math.sin(st.cyC + Math.PI / 2), Math.cos(st.cyC + Math.PI / 2)) * w; st.fangC = F;
+    const zw = clamp((zu - 2) / 1.6, 0, 1), w = zw * zw * (3 - 2 * zw);   // 0 hasta el zoom 2; 1 en el 3,6: de cerca (solo baja la altura mínima)
+    const pitch = clamp((ANG[angI] || 1.08) + (st.cpo || 0) * 0.75, 0.52, 1.44);   // (13‑dic, N3) cenital en los cuatro: ya no baja a 40° de cerca
+    st.cyC = st.h; const F = -Math.PI / 2; st.fangC = F;   // el norte arriba, también de cerca
     const lead = st.mode === 'walk' ? 4 : Math.min(18, Math.abs(st.vf || 0) * 0.9);
     const tx = st.camLibre ? st.cam.x : st.x + Math.cos(st.h) * lead, ty = st.camLibre ? st.cam.y : st.y + Math.sin(st.h) * lead;
     const tz = st.camLibre ? alturaEn(tx, ty) : zj;
