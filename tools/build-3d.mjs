@@ -76,7 +76,21 @@ html = html.replace(/<meta property="og:title" content="[^"]*">/, '<meta propert
 /* la capa 3D: un módulo después de los scripts del juego (sus objetos ya existen cuando corre); el lienzo 3D va debajo del
    lienzo del juego, que queda para la interfaz. Mientras el valle no está listo, la portada y los menús siguen como siempre */
 const fin = html.lastIndexOf('</body>'); if (fin < 0) falla('la página no tiene </body>');
-html = html.slice(0, fin) + `<script type="module" src="m3d/metro3d.js"></script>\n` + html.slice(fin);
+html = html.slice(0, fin) + `<script type="module" src="m3d/metro3d.js" onerror="document.documentElement.setAttribute('data-m3d','no')"></script>\n` + html.slice(fin);
+/* (14‑dic; el autor: «inicialmente aparece el 2D, y luego carga el 3D») la puerta. La capa 3D es un módulo con decenas de importaciones
+   que el navegador pedía solo al terminar de leer la página: en un celular ▶ Jugar ya abría la ciudad 2D y el 3D llegaba después.
+   Ahora (1) los módulos se piden desde el <head>, en paralelo con la página (modulepreload), y (2) mientras la capa no se instala, una
+   capa transparente no deja tocar nada y un aviso dice que se prepara el valle. La capa marca <html data-m3d> al instalarse (o al no
+   poder: sin WebGL, o si el módulo no llega); si nunca la marca, la puerta se abre sola a los 30 s. Sin scripts nuevos: es solo CSS */
+const cab2 = html.indexOf('</head>');
+const precarga = [...propios.map(f => 'm3d/' + f), ...[...rcVistos].sort().map(r => 'rc/' + r)].map(u => `<link rel="modulepreload" href="${u}">`).join('\n');
+const puerta = '<style id="m3dPuerta">'
+  + 'html:not([data-m3d]) body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:transparent;animation:m3dAbre 0s linear 30s forwards}'
+  + 'html:not([data-m3d]) body::before{content:"Preparando el valle 3D…";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483001;padding:10px 18px;border-radius:999px;background:#163a5c;border:2px solid #F6C538;color:#fff;font:600 14px/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:m3dLate 1.1s ease-in-out infinite alternate,m3dAbre 0s linear 30s forwards}'
+  + '@keyframes m3dAbre{to{visibility:hidden}}@keyframes m3dLate{from{opacity:1}to{opacity:.62}}'
+  + '@media (prefers-reduced-motion:reduce){html:not([data-m3d]) body::before{animation:m3dAbre 0s linear 30s forwards}}'
+  + '</style>';
+html = html.slice(0, cab2) + precarga + '\n' + puerta + '\n' + html.slice(cab2);
 const guiones = h => [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const g0 = guiones(original), g1 = guiones(html);
 if (!g0.length || g0.length !== g1.length || g0.some((s, i) => s !== g1[i])) falla('los <script> del juego cambiaron al armar El Metro 3D: solo se cambian el título y la capa 3D');
