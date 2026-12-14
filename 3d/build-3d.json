@@ -2,10 +2,10 @@
  "version": "3.17.0",
  "edicion": "El Metro 3D",
  "app": false,
- "cache": "el-metro-3d-v3.17.0-b08f0c8a",
+ "cache": "el-metro-3d-v3.17.0-0c4d9d07",
  "runCity": {
   "repo": "juanfeliperico369-stack/run-city",
-  "commit": "c0631ba849ef833a84618d3aeaba6f715d1cad21"
+  "commit": "5ee823da29617594ce452cc1670bd44e6e546fe7"
  },
  "capa3d": [
   "actores.js",
@@ -14,7 +14,7 @@
   "metro3d.js",
   "mundo3d.js"
  ],
- "modulosRunCity": 30,
- "archivos": 5834,
- "bytes": 180483424
+ "modulosRunCity": 31,
+ "archivos": 5927,
+ "bytes": 182361998
 }
