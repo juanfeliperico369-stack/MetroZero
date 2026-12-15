@@ -1,0 +1,59 @@
+# Relevo · El Metro → siguiente sesión de Claude (15‑dic‑2026)
+
+> Lee esto completo antes de tocar nada. Lo deja la sesión de Claude que hizo la 3.2.0 a la 3.9.0 (rama `ccr-2a67f935-oat714`).
+
+## 1. Repositorios
+| Repo | Para qué | Ramas |
+|---|---|---|
+| `juanfeliperico369-stack/MetroZero` | El Metro (juego web de un solo HTML + APK Android) y `motor-city/` (copia del motor, solo lectura) | `ccr-2a67f935-oat714` (Claude), `main` (unión), `gh-pages` (web publicada), `ia/codex/*`, `ia/antigravity/*` |
+| `juanfeliperico369-stack/Run-City` | Juego/motor 3D que el autor quiere unir en una **versión 3D aparte** | revisar ramas al empezar |
+| Repo de **Juega EnCicla** | Juego hermano (bici pública del Valle de Aburrá) | buscarlo con `list_repos` / `add_repo` (consulta «EnCicla»); nunca tocar la rama `ccr-bed2d98a-uho2kr` |
+
+## 2. Estado (lo último publicado)
+- **El Metro 3.9.0 «Unido y medido»**, verificada el 24‑nov‑2026: https://juanfeliperico369-stack.github.io/MetroZero/ (caché `el-metro-v3.9.0-ff021b2a`).
+- **APK 37** (`co.metrozero.elmetro`, 3.9.0): `…/MetroZero/el-metro.apk`, igual byte a byte a la construida.
+- Pruebas: autotest 0 errores; 100 partidas (292 873 pasos, 60 victorias, 0 errores); pruebas de GPT‑6/Codex y GA‑36 en PASS.
+- Pendiente conocido: la captura automática `05-red` de `tools/test.mjs` falla dentro de la secuencia larga (también en 3.8.0); sola sale bien.
+- Detalle completo: `docs/BITACORA.md` (arriba), `docs/SUGERENCIAS-CLAUDE.md` § 5 (qué sigue para cada IA), `docs/EVOLUCION-EL-METRO-CLAUDE.md`, `TAREAS-IA.md`, `.ai-coord/`.
+
+## 3. Comandos
+```bash
+node tools/build.mjs            # dist/index.html (un solo HTML, sin internet)
+node tools/test.mjs 100         # autotest + 100 partidas + pantallas (0 errores); no recompilar mientras corre
+node tools/todo.mjs             # documento único + AGENTS/CLAUDE/GEMINI.md (comitear lo generado)
+node tools/medir-3d.mjs         # costo 3D por vista y escalón
+node tools/auditoria-jugabilidad.mjs   # todos los modos con entradas reales
+bash tools/apk.sh -Pelmetro.versionName=X -Pelmetro.versionCode=N --max-workers=1 -Dorg.gradle.internal.repository.max.retries=10
+node tools/verify-pages.mjs     # tras publicar en gh-pages (worktree aparte: copiar dist/ + arte/CONTEXTO-IA.md, SKILLS-IA.md, index.html)
+```
+Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (versionName/versionCode). Anunciar el número en `.ai-coord/buzon/` antes de publicar.
+
+## 4. Reglas del autor (obligatorias)
+- Responder en español. Commits **sin rastro de IA** (sin trailers). No poner el correo del autor en nada externo.
+- Un solo HTML, sin librerías ni internet en el juego; celulares modestos; todo público.
+- No romper el guardado `elmetro.v1` (campos nuevos con valor por defecto en `newSave()`); datos grandes en clave aparte.
+- Arte nuevo siempre con respaldo procedural. Nada de imágenes de Google Maps/Earth; mantener la cita de licencia del Catastro.
+- Entregas de otras IAs = no confiables: revisar, medir y probar antes de unir. Python sobre ellas con `-I`.
+- Actualizar `docs/BITACORA.md` al cerrar. Skills propias en `.agents/skills/` → `node tools/skills.mjs`.
+
+## 5. Lo que pidió el autor el 15‑dic‑2026 (hacerlo en este orden)
+1. **Entregar la última versión** (3.9.0 web + APK) — ya está arriba.
+2. **Seguridad sin fugas** (MetroZero y los demás repos):
+   - buscar secretos en todo el historial (`git log -p` / gitleaks si se puede); nada de llaves, keystores ni `.env` en el repo; `.gitignore` al día;
+   - revisar la CSP de `src/head.html`, `Save.sanitize` (ya filtra `__proto__`), importación de partidas, multijugador (`src/js/80-multi.js`: validar todo mensaje entrante), `server.mjs` (solo local), service worker (mismo origen);
+   - Android: `minify=true`, `webviewDebug=false`, sin permisos de más, firma con keystore fuera del repo (documentar cómo guardarla);
+   - pedir al autor activar en GitHub: secret scanning, push protection, Dependabot y protección de `main`/`gh-pages`;
+   - dejar `SECURITY.md` (cómo reportar) y un informe en `docs/auditorias/`.
+3. **Mejoras, errores y actualizaciones** (ver `docs/SUGERENCIAS-CLAUDE.md` § 5): calendario real (ciclovía del domingo, Feria de las Flores, Alumbrados), menos fichas arriba, calidad por defecto con `?medir` del celular del autor, el pendiente `05-red`.
+4. **Dos ediciones del mismo juego**:
+   - **«Original»**: la dirección del autor tal como está (applicationId actual `co.metrozero.elmetro`).
+   - **«Edición Claude»**: mismo juego y mismo guardado compartido en lo posible, con otra firma/applicationId (p. ej. `co.metrozero.elmetro.plus`), otro nombre e ícono, y las mejoras que la IA crea mejores. Publicar como subcarpeta web (`/plus/`) y APK aparte.
+5. **Versión 3D aparte**: unir lo actualizado de **Run‑City** con El Metro y adaptarla/optimizarla para **Juega EnCicla** sin perder su identidad (bici pública, anclajes, horarios reales, ciclorrutas). Confirmar con el autor si se publica (antes la regla era no publicar EnCicla).
+6. **Documentos** (en `docs/legal/` y `docs/biblia/`):
+   - **Biblia del proyecto** (visión, mundo, personajes como Rosalba, mecánicas, modos, arte y paleta, tecnología, historial de versiones; fuentes: `arte/06-guia-unica-ia.md`, `docs/PLAN.md`, `docs/EVOLUCION-…`, bitácora).
+   - **Derechos de autor**: el software y el arte se protegen por derecho de autor desde su creación (Colombia: Ley 23 de 1982 y Decisión Andina 351 de 1993); el registro ante la **Dirección Nacional de Derecho de Autor (DNDA)** es en línea, gratuito y sirve como prueba. Preparar: obra (software y obra audiovisual/artística), autor y titular, fecha, descripción, código y capturas; constancia de cada versión (hash del commit). Aclarar el papel de las IAs (el autor dirige; revisar con abogado cómo declara la autoría de lo generado con IA).
+   - **Patentes posibles**: en la CAN el software «como tal» no es invención (Decisión 486, art. 15); las mecánicas de juego tampoco. Sólo algo técnico nuevo y con aplicación industrial podría intentarse (p. ej. el recorte/regulador 3D para celulares modestos), con búsqueda de antecedentes ante la **SIC**. Lo realista: derecho de autor + **registro de marca** ante la SIC del nombre propio del juego.
+   - **Riesgo de marcas**: «Metro de Medellín», «Metroplús» y «EnCicla» son nombres de entidades públicas; para vender o hacer publicidad hace falta licencia o un nombre propio. Documentarlo y proponer alternativas.
+7. **Investigación y simulación del futuro**: mercado (juegos de transporte y ciudad, turismo, educación vial), competidores, qué cambiar, plan de lanzamiento (Medellín primero: colegios, Cultura Metro, ferias, creadores de contenido), monetización (pago único sin anuncios para niños, edición escolar/institucional, patrocinios con licencia), cifras simuladas con supuestos explícitos.
+8. **Publicar todo** en los repos (ramas propias, sin PR salvo que el autor lo pida) y **dejar relevo** (este archivo, bitácora, buzón).
+9. Al final: contar en el chat qué se hizo y entregar APK + web de cada edición.
