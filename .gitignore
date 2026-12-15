@@ -40,3 +40,18 @@ motor-valle/geo/__pycache__/
 .run-city/
 # capturas de node tools/test-3d.mjs --capturas
 tools/out-3d/
+
+# (15-dic-2026, seguridad) llaves, contraseñas y configuraciones locales: nunca entran al repositorio (SECURITY.md)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+local.properties
+google-services.json
+.env
+.env.*
+!.env.example
+!android/keystore/elmetro-dev.jks
