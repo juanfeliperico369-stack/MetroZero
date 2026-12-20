@@ -57,3 +57,15 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
 7. **Investigación y simulación del futuro**: mercado (juegos de transporte y ciudad, turismo, educación vial), competidores, qué cambiar, plan de lanzamiento (Medellín primero: colegios, Cultura Metro, ferias, creadores de contenido), monetización (pago único sin anuncios para niños, edición escolar/institucional, patrocinios con licencia), cifras simuladas con supuestos explícitos.
 8. **Publicar todo** en los repos (ramas propias, sin PR salvo que el autor lo pida) y **dejar relevo** (este archivo, bitácora, buzón).
 9. Al final: contar en el chat qué se hizo y entregar APK + web de cada edición.
+
+## 6. Actualización del 20‑dic‑2026 (manda sobre lo anterior)
+- **Estado:** la rama trae `main` (3.17.0, El Metro 3D). Hechos: seguridad (`SECURITY.md`; falta lo del titular), dos ediciones (`--edicion claude`), biblia (`docs/BIBLIA-EL-METRO.md`). Lo legal y el mercado viven en `motorcity/docs/`.
+- **El plan vivo y sus estados:** `docs/PLAN-FASES.md` (empieza por ahí).
+- **Reglas del autor del 20‑dic** (resumidas en el plan):
+  - quirúrgico y sin gastar de más;
+  - pruebas largas solo si las pide o al cerrar;
+  - versiones profesionales, diseño original, juego divertido y profundo;
+  - las IAs no se auditan entre sí;
+  - registro breve con estado;
+  - inspirarse en proyectos parecidos, nunca copiar.
+- **Prompt corto para quien siga:** «Eres una de las cuatro IAs de El Metro. Clona MetroZero, rama `ccr-2a67f935-oat714`, lee `docs/PLAN-FASES.md` y `docs/BIBLIA-EL-METRO.md`, toma la primera fila En proceso o Idea de la fase B, hazla completa, márcala y deja una línea en la bitácora.»

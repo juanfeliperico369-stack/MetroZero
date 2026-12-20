@@ -33,7 +33,8 @@ android {
     buildToolsVersion = prop("elmetro.buildTools", "35.0.0")
 
     defaultConfig {
-        applicationId = "co.metrozero.elmetro"
+        applicationId = prop("elmetro.applicationId", "co.metrozero.elmetro")   // ediciones: .claude (Edición Claude), elmetro3d (El Metro 3D)
+        manifestPlaceholders["appLabel"] = prop("elmetro.appName", "El Metro")
         minSdk = 24
         targetSdk = prop("elmetro.targetSdk", "36").toInt()
         versionCode = prop("elmetro.versionCode", "1").toInt()

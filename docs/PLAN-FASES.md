@@ -1,0 +1,38 @@
+# Plan por fases · El Metro y El Metro 3D (vivo, no estricto)
+
+> Lo usan las cuatro IAs que se relevan en este proyecto como si fueran una. Cada fila: lo pedido, lo que se hará y su estado.
+> Estados: **Completado** · **En proceso** · **No completado** · **Idea**. Las fases se pueden reabrir: lo que quede atrás se pule
+> antes de seguir. La prueba completa (`node tools/test.mjs 100`, APK, links) solo al cerrar una versión grande o cuando el autor lo pida.
+
+## Reglas de trabajo del autor (20‑dic‑2026)
+- Trabajo quirúrgico y sin gastar de más: revisar sintaxis y conexiones para jugar y ver rápido si sirve; pruebas largas solo si el autor las pide o al cerrar.
+- Tres propósitos de cada versión: **profesional y completa** (nada de demos), **diseño original** (inspiración, nunca copia ni material ajeno dentro del juego), **divertida, atractiva, intuitiva y profunda**.
+- Sin auditarse entre IAs: lo nuevo se suma de inmediato; las fallas las avisa el autor y se corrigen.
+- Registrar todo de forma breve con estado; actualizar el relevo y compartir skills/plugins con instrucciones por IA.
+- Investigar proyectos parecidos para inspirarse (nunca copiar).
+
+## Fase A · Estabilizar (20‑dic‑2026)
+| Pedido | Qué se hace | Estado |
+|---|---|---|
+| Unir lo de las otras secciones | La rama `ccr-2a67f935-oat714` trae `main` (3.17.0, El Metro 3D, seguridad del 15‑dic) | Completado |
+| Seguridad sin fugas | `SECURITY.md` (15‑dic). Falta lo del titular: llave privada nueva, secretos en GitHub, secret scanning, Dependabot, ramas protegidas | En proceso (necesita al autor) |
+| Dos ediciones del mismo juego | `node tools/build.mjs --edicion claude` → `dist/edicion-claude/` (comparte el guardado en la web); APK `co.metrozero.elmetro.claude` «El Metro EC» (`-Pelmetro.applicationId`/`appName`, también en `apk.yml`); `src/js/98z-edicion.js`: sello, acento verde y barra más limpia | Completado (base) |
+| Edición Claude con mejoras propias | Ver fase B | En proceso |
+| Biblia del proyecto | `docs/BIBLIA-EL-METRO.md` | Completado |
+| Derechos de autor, patentes y marcas | En `motorcity/docs/propiedad-intelectual/` (07 patentes, 08 cómo reclamar; El Metro es obra del inventario). Riesgo de marcas: resumido en la biblia § 9 | Completado (en motorcity) |
+| Mercado, futuro y lanzamiento | `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`; lo propio de El Metro en la biblia § 10 | Completado (en motorcity) |
+| Versión 3D con Run City y EnCicla | El Metro 3D 3.17.0 (Run City `5ee823da`) ya está; la adaptación de EnCicla la lleva su repositorio (`bicicletasuno`) | En proceso |
+
+## Fase B · Edición Claude con su forma de jugar (siguiente)
+| Pedido | Qué se hará | Estado |
+|---|---|---|
+| Calendario real en la ciudad | Ciclovía del domingo, Feria de las Flores y Alumbrados con su gente y su música | Idea |
+| Calidad por defecto con el celular del autor | `?medir` en su teléfono y fijar la calidad inicial | No completado (esperando cifras) |
+| Prueba `05-red` | La captura de La Red falla dentro de la prueba larga (desde 3.8.0) | No completado |
+| Pulir la portada y el primer minuto de la Edición Claude | Tutorial de 30 s jugando, sin ventanas | Idea |
+
+## Fase C · Cierre y publicación (cuando el autor diga)
+| Pedido | Qué se hará | Estado |
+|---|---|---|
+| Prueba completa | `node tools/test.mjs 100`, auditoría de jugabilidad, medición 3D | No completado |
+| Publicar | `gh-pages`: raíz (Original), `/edicion-claude/` y `/3d/`; APK de cada edición; anuncio en `.ai-coord/buzon/` antes | No completado |

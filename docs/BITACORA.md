@@ -1,5 +1,17 @@
 # Bitácora · El Metro
 
+## 20-dic-2026 · sin versión nueva · estabilizar y dos ediciones (Claude, sección de El Metro)
+- **Pedido del autor (20‑dic):** estabilizar el proyecto y retomar lo que faltaba del relevo; trabajo quirúrgico; plan por fases con estados.
+- **Hecho:**
+  - la rama `ccr-2a67f935-oat714` trae `main` (3.17.0);
+  - **dos ediciones:** `node tools/build.mjs --edicion claude` → `dist/edicion-claude/` («El Metro · Edición Claude»):
+    - comparte el guardado en la web; su caché `el-metro-ec-` no borra la de la Original;
+    - `src/js/98z-edicion.js` pone el sello, el acento verde, la barra limpia y el reto primero;
+  - **Android:** `-Pelmetro.applicationId` y `-Pelmetro.appName` (manifiesto con `${appLabel}`). `apk.yml` arma también `el-metro-edicion-claude.apk` (`co.metrozero.elmetro.claude`) y `apk-3d.yml` usa las mismas propiedades;
+  - `docs/BIBLIA-EL-METRO.md` y `docs/PLAN-FASES.md` (estados).
+- **Probado:** las dos ediciones compilan y cargan sin errores (Original sin sello, Edición Claude con sello). La prueba larga queda para el cierre.
+- **Estado:** fase A completada salvo lo que necesita al titular en GitHub (ver `SECURITY.md`).
+
 ## 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
 - **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de El Metro sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
 - **Qué se agregó:**
