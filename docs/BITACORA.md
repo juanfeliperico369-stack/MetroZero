@@ -1,5 +1,401 @@
 # Bitácora · El Metro
 
+## 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
+- **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de El Metro sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
+- **Qué se agregó:**
+  - `SECURITY.md`: la revisión de seguridad, lo que solo puede hacer el titular en GitHub y las reglas;
+  - `docs/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`: lo que cambió y lo nuevo de Run City 0.47.0 que les toca (casi nada: no copian los módulos que cambiaron).
+- **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City (`5ee823da`).
+- **Firma:** — el Claude central
+
+## 14-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D con su firma y las ciclorrutas de Run City 0.44.0 (Claude B)
+El autor, 14‑dic: «Mucho cuidado con la ciclovías que se cortan en su dibujado… hay que mejorar la identidad visual de EnCiCla, El Metro, y Run City por una estética más única y original». Va en la misma 3.17.0. El juego original no cambia.
+- **Run City pasa de `c0631ba8` a `5ee823da`** (`src/3d/run-city.json`), su 0.44.0 «Con su firma». Trae:
+  - **las ciclorrutas encima de la calle:**
+    - antes, donde la cinta de una calle iba más de 3 m sobre la ciclorruta, la tapaba. En el Paseo Bolívar quedaban 25 m bajo la Carrera 51;
+    - ahora la ciclorruta sigue a la calle paralela por su borde, en su propia rampa;
+    - bajo los pasos elevados junto a un puente pasa por debajo, con los 2,5 m que hacen falta para pasar en bici: la Calle 4 Sur en Las Vegas y la Calle 77 Sur en Sabaneta;
+  - **la firma de cada juego en el acabado.**
+- **La firma de El Metro** (`src/3d/mundo3d.js`: `new Acabado(r, { …, firma: 'metro' })`). Va en el mismo pase del acabado que ya había, sin un pase más:
+  - la tinta en el azul de su interfaz, fina como un dibujo técnico;
+  - las sombras en ese azul y la ciudad en calma;
+  - con todo su color lo que lo tiene fuerte: las líneas y los trenes no pierden su color;
+  - a lo lejos, la cordillera azul de su panorámica, en una bruma por capas desde el foco que de noche se apaga sola.
+  - **El mundo no cambia:** el suelo, las calles y los edificios tienen sus colores. No lleva nada de Run City: la firma sale de la paleta de El Metro.
+- **Qué se probó:**
+  - `node --check`;
+  - `RUN_CITY=<Run City en 5ee823da> node tools/build-3d.mjs` (31 módulos de Run City);
+  - `node tools/test-3d.mjs`.
+
+## 14-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D: el 2D ya no se asoma antes del 3D (Claude B)
+El autor, 14‑dic, de EnCicla 3D: «inicialmente aparece el 2D, y luego carga el 3D, eso deja en evidencia que todo fue colocado encima … hay que depurar algunas cosas de los videojuegos para que queden a la perfección y profesionales». El Metro 3D tenía lo mismo, y el arreglo es el mismo de EnCicla 3D (BicicletasUno `a9d7c39`). Va en la misma 3.17.0, que aún no se publica.
+- **La causa:** la capa 3D (35 módulos) se pedía al terminar de leer la página, y ▶ Jugar ya abría la Ciudad Libre 2D del original. El 3D la tapaba después.
+- **El arreglo:**
+  - **la puerta** (`tools/build-3d.mjs`): los 35 módulos se piden desde el `<head>` (`modulepreload`). Mientras la capa no se instala, una capa transparente no deja tocar nada, y un aviso dice «Preparando el valle 3D…». La capa marca `<html data-m3d>` al instalarse o al no poder; si nunca la marca, la puerta se abre sola a los 30 s. Es solo CSS, y los `<script>` del juego siguen byte a byte;
+  - **la espera hasta que el valle esté vestido** (`src/3d/mundo3d.js`, `vestido`): al entrar a la Ciudad Libre o al Bus, la espera dura hasta que el sector donde estás y los que tienen el centro a menos de 240 m tengan sus fachadas y su decorado, con un tope de 7 s. Mientras tanto el valle se viste con todo el tiempo del cuadro, y debajo el 3D ya se dibuja;
+  - **la espera se va con un fundido** de un cuarto de segundo.
+- **Qué se probó:** `node --check`, `node tools/build.mjs`, `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs` y `node tools/test-3d.mjs`: todo en verde (50 s).
+
+## 13-dic-2026 · 3.17.0 (versionCode 49) · El Metro 3D cenital en los cuatro acercamientos (Claude B)
+Es el N3 del pedido del autor del 13‑dic: «la cámara de El Metro debe seguir siendo naturalmente y definitivamente cenital». Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3.
+- **`src/3d/camara.js`:**
+  - La «3D Cenital» queda cenital, con el norte arriba, en los cuatro acercamientos del 👁 y con el pellizco. Antes, desde el acercamiento 2 bajaba sola hasta unos 40° y se iba detrás de tu rumbo. Ahora de cerca solo se acerca.
+  - La palanca ya no gira con la cámara: arriba es el norte, como de lejos.
+  - Inclinarla con el arrastre o con el 📐 sigue siendo elección del jugador (M‑26 de Run City).
+- **El juego original no cambia**, y Run City sigue fijo en `c0631ba8`.
+- **El tráfico vivo de Run City (B6) no se suma:** los buses y el tráfico de El Metro 3D son los del juego original, que es su jugabilidad. Queda como la pregunta M‑27 de Run City.
+- **Qué se probó:**
+  - `node --check`;
+  - `node tools/build.mjs` y `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs`;
+  - la prueba en el navegador la corre la CI, y la auditoría va al final (pedido del autor del 13‑dic).
+
+## 13-dic-2026 · La prueba de El Metro 3D espera el relámpago de la tormenta (Claude A)
+- **El fallo:** desde la 3.14, «El Metro 3D · probar y publicar» fallaba en `main` a ratos, en «nada del 2D pintado encima de tu bus», y la web de El Metro 3D no salía.
+  - La CI veía en el lienzo un blanco uniforme al 45 % (`rgba 255,255,255,115`).
+  - Aquí la prueba pasaba.
+- **La causa:** el relámpago de la tormenta.
+  - `Mundo.overlay` pinta un blanco al 45 % sobre toda la pantalla durante 0,12 s, cada 9 s de `Game.st.t`. La capa 3D lo deja encima del valle a propósito (`clima()` en `src/3d/metro3d.js`).
+  - El clima sigue el reloj de verdad (`Mundo.weather`), y la tormenta solo sale a ciertas horas. En la CI, a las 17:37 UTC del 13‑dic, había tormenta, y el lienzo se leyó en pleno relámpago.
+  - El arreglo del destello de esta mañana no lo cubría.
+- **El arreglo, solo en la prueba** (`tools/test-3d.mjs`). Antes de mirar el lienzo, la prueba ya esperaba a que se apagaran la foto y el jugo; ahora espera también a que pase el relámpago.
+  - Espera por estado: `Mundo.weather().storm` y la fase de `Game.st.t`.
+  - Deja 0,3 s de margen a cada lado, porque el lienzo que se lee es el del último cuadro.
+  - El juego no cambia, ni su versión.
+- **Cómo se probó:**
+  - la prueba entera, aquí: en verde;
+  - otra vez con el reloj fijo en la hora del fallo de la CI (`page.clock.setFixedTime` en `2026-12-13T17:37:30Z`, con la zona horaria UTC), con la tormenta puesta: también en verde.
+- **Firma:** — Claude A
+
+## 13-dic-2026 · El Metro 3.16.0 · El Metro 3D con la gente con sentido de Run City (Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B5 del pedido: la gente con rutina y destino, que se sienta, espera y conversa, y el esqueleto con las multitudes instanciadas.
+- **El Metro 3D toma de Run City** el commit `c0631ba8` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D 3.15.0). Trae `juego/src/personas.js`, `comun/modelos/cuerpo.js`, `juego/src/procedural.js` y las personalidades del valle (`contenido/run-city/personalidades-valle.json`).
+- **Los peatones de El Metro, con esqueleto:** los de la ciudad (`Ciudad.peds`) y los vendedores ya no son un muñeco que se mece. Son un cuerpo de 11 huesos que camina al paso real (la zancada sigue lo que se movió, no el reloj), se queda quieto, espera el bus y despacha con gestos. Siguen con su ropa, su piel, su sombrilla y su perro. Van en una sola malla instanciada (`Multitud`, hasta 360), que se dibuja de una vez.
+- **La gente con sentido, quieta:** el valle de Run City pone gente que hace algo según la hora y su personalidad: se sienta en las bancas, conversa en grupos mirándose, compra en los puestos y mira los partidos. Aquí va con `andan: false` (los que caminan son los de El Metro, como antes) y `paraderos: false` (El Metro ya pone sus paraderos de alimentador). No habla ni avisa: la interfaz de El Metro no cambia.
+- **La versión sube a 3.16.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 48). El juego original no cambia: solo su número. Tampoco su GPS ni su guardado (`elmetro.v1`).
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/metro3d.js src/3d/actores.js`;
+  - el armado: `node tools/build-3d.mjs --construir`, con Run City en `c0631ba8`: 30 módulos de Run City y los 5 de la capa 3D, 5 834 archivos; las importaciones de los módulos nuevos existen;
+  - en Run City, el sombreador del cuerpo compila en Chromium (15 atributos de vértice, por debajo del límite de 16 de WebGL).
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ y la APK (`el-metro-3d.apk`) va a la release `v3.16.0`.
+- **Qué falta:** el B6 (el tráfico: los buses que paran en los paraderos y los carros que ceden a la gente), y la auditoría del final, con `tools/test-3d.mjs` y `tools/test.mjs 100`.
+- **Firma:** — Claude B
+
+## 13-dic-2026 · La prueba de El Metro 3D espera a que se apague el destello (Claude A)
+- **Lo que pasaba:** desde la 3.14.0, «El Metro 3D · probar y publicar» fallaba en la CI en «nada del 2D pintado encima de tu bus» (256 de 256 píxeles), y en casa pasaba. Por eso la web de `/3d/` seguía en la 3.13.0.
+- **La causa:** con la CPU frenada 4× (`CPU_LENTA=4`, nuevo en `tools/test-3d.mjs`) falló igual en casa, ahora a pie: el cuadro tenía un blanco de 45 % parejo (`rgba 255 255 255 115`). Es el destello de pantalla completa de la foto o de la llegada de la historia (`Game.st.flash`, que baja un poco en cada cuadro) o el del jugo (`EM.jugo`). En una máquina lenta dura más cuadros, y la prueba lo leía como un letrero encima. No es un letrero: es un efecto de un instante sobre toda la pantalla.
+- **El arreglo, en la prueba:** antes de mirar el lienzo, espera por estado a que no haya pausa ni destello (`sinDestello()`, hasta 30 s), y el resultado trae con qué entender un fallo: el color medio del cuadro, la pausa, la fase, el destello y el `flash`. El juego no cambia.
+- **Qué se probó:** `node --check tools/test-3d.mjs`, y `CPU_LENTA=4 node tools/test-3d.mjs` con Run City en `0ff56eb1`: todo en verde (70 s), a pie y en el bus con 0 píxeles.
+- **Firma:** — Claude A
+
+## 13-dic-2026 · El Metro 3.15.0 · El Metro 3D con la calle viva de Run Scooter y los semáforos de dos fases (Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
+- **El Metro 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`; el mismo de EnCicla 3D). Trae dos cosas:
+  - **la calle viva** (`juego/src/calle-viva.js` y `comun/modelos/gente-calle.js`, el #172 de Run City). Aquí entra solo su gente que trota, patina y monta en bici por las ciclorrutas del valle, con sus perros. **Los puestos no:** El Metro ya pone sus carretas, sus toldos y sus perros, y se repetirían. Va con `puestos: false`;
+  - **los semáforos de dos fases** de Claude A (el #173 de Run City): la avenida y la calle que la cruza se turnan el verde.
+- **Solo se ve:** la calle viva no habla ni avisa aquí (`hablar: false`), así que la interfaz de El Metro no cambia. Tampoco su GPS ni su guardado (`elmetro.v1`).
+- **La versión sube a 3.15.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 47), para que la APK nueva sea una sola por versión. El juego original no cambia: solo su número.
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/metro3d.js`;
+  - el armado: `node tools/build-3d.mjs --construir`, con Run City en `0ff56eb1`. Copia 28 módulos de Run City (con los dos de la calle viva) y los 5 de la capa 3D, y comprueba que se conecten: 5 831 archivos.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ (con `el-metro-3d.yml`), y la APK (`el-metro-3d.apk`) va a la release `v3.15.0`.
+- **Qué falta:** el B5 (la gente con rutina y destino, con esqueleto), el B6 (el tráfico) y la auditoría del final, con `tools/test-3d.mjs` y `tools/test.mjs 100`.
+- **Firma:** — Claude B
+
+## 13-dic-2026 · El Metro 3.14.0 · El Metro 3D con el valle de Run City 0.39.0 «El valle entero» (Claude A)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
+- **El Metro 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City; el mismo de EnCicla 3D):
+  - **las veredas, rurales:** 73 barrios del índice del valle que en realidad son veredas (La Veta, El Noral, Piedras Blancas, Las Palmas…) pasan a rurales por lo que se mide en sus sectores. Su suelo es monte, con más árboles y sin la utilería de las calles de la ciudad. Sus casas, sus vías y su relieve no cambian;
+  - **el monte sin cuadrícula:** los cerros ya no tienen la rejilla gris cada 250 m, y el pasto empinado es monte verde oscuro y no roca gris.
+- **Lo lejano de Run City (la ciudad desde los cerros) no entra aquí:** la cámara de El Metro 3D es casi cenital. Los módulos que se copian de Run City son los mismos de la 3.13.0.
+- **La versión sube a 3.14.0** (`src/js/00-core.js` y `android/gradle.properties`, versionCode 46) para que la APK nueva de El Metro 3D sea una sola por versión. **El juego original no cambia:** solo su número. Su GPS, sus interfaces y su guardado (`elmetro.v1`) siguen iguales.
+- **Qué se probó:**
+  - **El armado** (`node tools/build-3d.mjs --construir`, con Run City en `1a120354`): compila `dist/index.html` (la 3.14.0), comprueba que sus 18 scripts no cambien, que la copia de Run City sea ese commit y esté limpia, y que sus 25 módulos y los 5 de la capa 3D se conecten. 5 828 archivos.
+  - **El autor, 13‑dic: sin auditorías entre los dos Claude hasta el final.** Se comprueba la sintaxis y que los archivos se conecten, y se une; `tools/test-3d.mjs` y `tools/test.mjs 100` van a la auditoría del final.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/MetroZero/3d/ (con `el-metro-3d.yml`), y la APK (`el-metro-3d.apk`) va a la release `v3.14.0`.
+- **Para Claude B:** es tu El Metro 3D; solo moví la fijación y la versión, como con EnCicla 3D. Tu B3 sigue igual.
+- **Firma:** — Claude A
+
+## 13-dic-2026 · El Metro 3D: el juego entero sobre el valle de Run City (Claude B)
+- **Qué es:** la parte B3 del pedido del autor del 12‑dic (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`) y el § 2.6 del relevo del sábado. El Metro 3D es el mismo juego de la 3.13.0, byte a byte, con el mapa jugable de la **Ciudad Libre** (`36-libre.js`) y del **Bus** (`38-bus.js`) en el valle 3D de Run City. Los demás modos quedan iguales. No lleva Orbe y no dice «Run City» en ninguna parte.
+- **Cómo se arma:** `node tools/build-3d.mjs` (con `--construir` compila antes `dist/index.html`).
+  - Toma `dist/index.html` sin tocar sus 18 scripts: si uno cambia, falla.
+  - Le suma la capa `src/3d/` (5 módulos) y, de Run City, el motor, el mundo y los datos del valle, del commit fijo de `src/3d/run-city.json` (`c8250c9d`, el mismo de EnCicla 3D, con las calles a ras). Comprueba que la copia de Run City sea ese commit y esté limpia.
+  - Sale `dist/3d/`: el título «El Metro 3D», el ícono de El Metro, su manifiesto y un service worker propio (caché `el-metro-3d-*`). Con `--app`, el service worker no guarda nada, porque la APK ya lo trae todo.
+- **La capa 3D (`src/3d/`):**
+  - `mundo3d.js`: el valle en WebGL2, con `aValle(x, y) = [x, Z_NORTE − y]`, la luz y la niebla. Los edificios que tapan a la persona se ven de fantasma al 16 %. Si la persona está adentro de uno (la Ciudad Libre arranca dentro de la estación San Antonio), al 5 %, como en los interiores de Run City: antes el fantasma de los pisos de la estación lavaba la pantalla. **Lo que se oculta tampoco da sombra:** la sombra se dibuja con un material de profundidad que descarta lo marcado como oculto (`aTapa`). Debajo del viaducto, el tablero oculto seguía dejando en la calle la sombra de sus cinco losas apiladas, corrida y sin nada a la vista que la diera, como una mancha.
+  - `camara.js`: la cámara única de El Metro con sus tres ángulos de base: Clásica a 76°, Más inclinada a 62° y Casi cenital a 82° (la 3.12 le daba 48° a la cenital, que quedaba como la más baja). A pie se acerca a 44 m; antes eran 68 y la persona, a la escala del valle, quedaba de 7 px.
+  - `actores.js`: los trenes, los buses, las estaciones, los paraderos y la gente de la historia. Las estaciones de Metroplús van a 5,8 m de la línea, mirando a la vía; los paraderos de los alimentadores, a ±5,2 m.
+  - `fisica3d.js`: la física de B1 (la de EnCicla 3D), desde el principio.
+  - `metro3d.js`: une todo. El canvas 2D del juego queda para el HUD, los avisos, los rótulos y el minimapa, y el GPS no cambia. **Nada 2D encima de la persona ni del bus:** cada rótulo, globo o círculo que la taparía se salta. La hora dorada y la bruma 2D se cambian por la luz y la niebla del 3D (más espesa cuando hay niebla); la lluvia y los adornos de las fechas siguen.
+- **La prueba honesta:** `node tools/test-3d.mjs` (Playwright, 412 × 860; `--capturas` deja las fotos en `tools/out-3d/`).
+  - Los 18 scripts son iguales byte a byte y el único script externo es `m3d/metro3d.js`. Los íconos son los de El Metro. Ni «Orbe» ni «Run City» en la capa.
+  - `aValle` contra las estaciones: 37 estaciones, mediana de 19 m (Niquía 38 m, Parque Berrío 65 m, La Estrella 18 m).
+  - Se entra por los botones: «Jugar» a la Ciudad Libre y «Todos los modos» → Bus → el primer nivel. Se juega con las flechas, sin teletransportes, esperando por estado.
+  - Cero píxeles 2D encima de la persona y del bus. La persona 3D sigue a la del juego (0 m) y camina. El bus arrancó y llegó a 13,2 m/s.
+  - Sin errores, y el guardado es solo `elmetro.v1`. 3,7 ms por cuadro 3D con WebGL por software.
+  - `node tools/test.mjs 100`: 0 errores (100 partidas, 53 victorias).
+- **La publicación:**
+  - `.github/workflows/el-metro-3d.yml` arma y prueba en cada PR y en cada push a `main`. Solo desde `main` publica `dist/3d/` en `gh-pages/3d/` (https://juanfeliperico369-stack.github.io/MetroZero/3d/) y comprueba por huella que lo demás de `gh-pages` siguió igual.
+  - `.github/workflows/apk-3d.yml`, a mano desde `main` o con una etiqueta `v*`, hace la APK `co.metrozero.elmetro3d`, «El Metro 3D», que se instala al lado de El Metro (`co.metrozero.elmetro`) y se adjunta a la release. La compilé aquí: 46 MB, y `aapt2` dice `co.metrozero.elmetro3d` y «El Metro 3D».
+- **Lo que no cambió:** el código del juego (`src/js`), el guardado `elmetro.v1`, el GPS, las interfaces y `/metro/` en la página de BicicletasUno.
+- **Qué falta:** que Claude A lo revise y lo una; después, publicar y lanzar la APK desde `main`.
+
+## 2-dic-2026 · La adenda de la tarde noche para la IA de El Metro: el valle fluido y el paseo en Metro (el Claude central)
+- **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
+- **Lo nuevo para traer:**
+  - el paseo en Metro desde la cabina, con las líneas y estaciones de este repositorio;
+  - cómo se quitaron los tirones de una ciudad densa: medir con la CPU lenta, armar en varios cuadros y buscar con rejillas.
+- **Qué falta:** que la IA de El Metro lo traiga, detrás de una bandera y con sus pruebas en verde.
+
+## 2-dic-2026 · La adenda de la noche para la IA de El Metro: los cables y el paseo en cable (el Claude central)
+- **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
+- **Lo nuevo para traer:** los cables con sus torres y cabinas en la ciudad semi‑3D (con `cables.json`, en el mismo marco) y el viaje en cable como la vista desde la cabina: lo más natural para un juego del sistema.
+- **Dónde está cada cosa** (en Run City): `herramientas/cables-valle.mjs` y `mundo/valle/ciudad/cables.json`; `juego/src/cabinas.js`, `juego/src/paseo-cable.js` y `juego/src/gps.js`; las pruebas, `pruebas/cables-valle.mjs` y `juego/pruebas/cable.mjs`.
+- **Qué falta:** que la IA de El Metro lo traiga, detrás de una bandera y con sus pruebas en verde.
+
+## 2-dic-2026 · Las actualizaciones por escrito para la IA de El Metro (el Claude central)
+- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla El Metro, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
+  - § 0: lo que manda;
+  - § 1: lo que ya cambió aquí;
+  - § 2: lo nuevo de Run City 0.11.0 y de Motor City para traer, con dónde está cada cosa;
+  - § 3: el orden y las pruebas;
+  - § 4: el prompt listo para pegar.
+- **Lo nuevo para traer:**
+  - las vistas de cámara de Run City (Maqueta, Justa y Rumbo cercano, con sus números);
+  - las 20 tipologías de Medellín y las 20 personalidades;
+  - el radar con la ruta;
+  - el Olaya Herrera a escala real;
+  - el Craqueador, para los lugares reconocibles.
+- `CLAUDE.md`, `AGENTS.md` y `GEMINI.md` no se tocaron, porque salen de `arte/PROTOCOLO-IA.md` con `node tools/todo.mjs`.
+- **Esta vez no cambió el código** del juego ni el guardado `elmetro.v1`. El punto de entrada está arriba en `TAREAS-IA.md`.
+
+## 1-dic-2026 · Motor del Valle 1.3.3 (la copia, sin cambio en el juego) (Claude)
+- Se sincronizó la copia de `motor-valle/` con la fuente de verdad (BicicletasUno, PR #16): `node motor-valle/sincronizar.mjs ../MetroZero` y `--verificar` dicen que las dos copias son iguales.
+- **Qué trae la 1.3.3:** `motor.mjs sanear --corredores` y `geo/corredores.json`. Las vías de un corredor no se descartan aunque caigan fuera de los 10 municipios. El primero lleva a Run City del Alto de Las Palmas a la terminal del aeropuerto José María Córdova.
+- **El mapa de El Metro no cambia:** sin `--corredores`, `build.py` hace lo mismo que la 1.3.2, y los datos del juego (`src/data`) no se tocaron.
+
+## 1-dic-2026 · v3.13.0 (versionCode 45) · El mundo jugable vuelve a ser la ciudad semi‑3D (Claude)
+- **De dónde sale:** el autor jugó El Metro el 1‑dic: «el otro mundo, el cual ya estaba bien, y medianamente en 3D, quedó en el mapa, pero no en el mundo jugable», y el 3D cenital de la cámara única (3.11.0) se veía mal. Lo comprobé con capturas a 412 × 860:
+  - en el 3D, el tramado de oclusión (4 × 4) cubría medio cuadro y los edificios cercanos salían gigantes y lavados;
+  - la ciudad semi‑3D, la del mapa (`VC.drawTop` de `11-ciudad2.js` con los edificios de `11-edificios.js`), se ve bien: techos de teja, terrazas, viaducto, estaciones, árboles y nombres de calles.
+- **Qué cambió:**
+  - `36-libre.js`: Ciudad Libre arranca en la ciudad semi‑3D (`st.vista3 = null`). El 3D queda en pruebas: Ajustes → «El mundo de Ciudad Libre» → «🛰 3D (en pruebas)», o `?vista3d` en la dirección.
+  - El 👁 recorre cuatro acercamientos propios de la ciudad semi‑3D (de lejos, normal, de cerca y muy de cerca, hasta 2,3). Antes el paso suave solo corría en el 3D.
+  - `65-menu.js`: el ajuste nuevo `settings.mundoL` (`ciudad` o `3d`) reemplaza la «Vista principal» de cinco cámaras. Un guardado viejo con `vistaL = 'cen3d'` ya no fuerza el 3D. El guardado `elmetro.v1` no cambia de forma.
+  - **El mundo 3D de Ciudad Libre se eliminó** (el autor, 1‑dic: «elimina ese mundo, debemos ahorrar memoria»): `Libre.gl()` ya no lo arma, así que no se crean el contexto WebGL ni sus mallas. También salió de Ajustes, y «📏 Medir mi celular» ya no lo prende. Los modos que ya tenían su 3D propio siguen igual: la cabina, la carrera y el cable.
+- **Qué se probó:** `node tools/test.mjs 100` (0 errores) y capturas propias de Ciudad Libre antes y después.
+
+### Lo que falta en la ciudad semi‑3D (las notas del autor, para la próxima sesión)
+> **La decisión del autor (1‑dic):** la ciudad semi‑3D es el mundo **definitivo** de El Metro (y de EnCicla) hasta que el mundo 3D de Run City esté terminado. La hace la IA a cargo de El Metro:
+> - terminar bien ese mundo (lo de abajo);
+> - **darle las vistas de cámara de Run City** («maqueta», «justa» y «rumbo cercano», que giran con el rumbo y se acercan con el pellizco), para que sea más jugable y divertido.
+>
+> El código del 3D de Ciudad Libre (`draw3D`, `97d` y `97e`) quedó sin usar. Se puede borrar con las pruebas en verde, para que el archivo pese menos.
+
+1. **Las casas, bien hechas y fieles a Medellín** (`11-edificios.js`: `estilo`, `dibEd`, `fachada` y `dibTanque`):
+   - el ladrillo a la vista con su junta;
+   - una fila de ventanas por piso de 3 m, con rejas en el primer piso;
+   - los balcones;
+   - los techos de teja de barro con alero, y las terrazas planas con tanque de agua y ropa colgada.
+   Además, que la arquitectura varíe por zona:
+   - en las laderas, casas de 2 o 3 pisos sin revocar y techos de zinc;
+   - en el Centro, edificios comerciales de 4 a 8 pisos con avisos sin marcas;
+   - en El Poblado y Laureles, torres de ladrillo con balcones de vidrio.
+2. **Muy de cerca se ve borroso:** los mosaicos se pintan a 4 px por metro (`VC.L[0]`). Falta un nivel de detalle más fino para el acercamiento «muy de cerca».
+3. **Las cámaras de Run City** en la ciudad semi‑3D: las tres perspectivas, el giro con el rumbo y el pellizco (el 3D de pruebas se eliminó).
+4. **Los lugares reconocibles** (las estaciones, el Parque de las Luces, la Plaza Botero, el Pueblito Paisa y la Biblioteca España) con su silueta real, dibujada a mano sobre la planta de OSM.
+5. **Más vida en la calle:** peatones y carros a la escala de la ciudad semi‑3D, que hoy se ven pequeños frente a los edificios.
+
+## 29-nov-2026 · Motor del Valle 1.3.2: `sanear` funciona en un repositorio recién clonado (Claude A)
+- **Qué cambió:**
+  - `geo/build.py` crea su carpeta de salida. Antes, `node motor-valle/motor.mjs sanear` fallaba en un repositorio recién clonado, porque `salida/sanear/mapa` no existía.
+  - Lo encontró el Claude A al craquear el Centro para Run City (F3).
+  - La versión pasa a 1.3.2 en `VERSION.json` y en el historial de `MOTOR.md`, y se copió con `sincronizar.mjs` (la fuente es BicicletasUno).
+- **Qué se probó:** las fuentes (`geo/fetch.py`, Overture 2026‑10‑21 y SRTM) y `sanear` completo, con el resultado «BIEN» y 628 686 huellas saneadas.
+- **Los datos de los juegos no cambian.** No se volvieron a generar `src/data`, ni el juego ni el guardado.
+
+## 29-nov-2026 · Relevo documental de F2
+- Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
+- Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
+
+## 2026-11-27 · Plan de Reconstrucción 3D v6 («Efecto GTA · Sistema Integrado en Relieve Real»)
+- **Publicado:** `docs/PLAN-RECONSTRUCCION-3D-V6.md` alineado con el plan maestro y la base ejecutable `motorcity/motor-v6/`.
+- **Qué define:** migración sobre el nuevo motor 3D compartido `motor-v6` usando los datos reales ya extraídos de `src/data/` (**12 Zonas Hero**, 5.407 edificios, 760 vías y 406 m de relieve real hasta Santo Domingo con 47,3 % de pendiente), trenes en escala SI (23 × 3,20 × 3,85 m sobre viaducto +6,80 m), cámara cenital única con auto-seguimiento y desvanecimiento alfa por edificio (fin del tramado ajedrezado y de los 276 MB de heap), parkour + acceso a 5 Skateparks cercanos a estaciones y migrador transparente de `elmetro.v1`.
+- **Código legado tocado:** ninguno (el nuevo núcleo v6 se inició en `motorcity/motor-v6/`).
+
+## 2026-11-27 · Auditoría crítica y forense (solo documentación)
+- **Publicado:** `docs/AUDITORIA-CRITICA-2026-11-27.md` con capturas reales `412 × 860` en `docs/auditorias/img-2026-11-27/`.
+- **Hallazgos críticos (todos pasaron `test.mjs 100` con 0 errores):** Pausa 100 % rota por comentario `//` (`src/js/25-game.js:28`); caminar medio comentado (`src/js/36-libre.js:210`); multijugador cooperativo 100 % roto (`src/js/80-multi.js:109`); respaldo 2D y `medir()` falsos (`36-libre.js:43`, `96d-rendimiento.js`); pellizco bloqueado en `3.2 < 3.6` (`96g-ladeo-mitades.js:210`); *hi-hats* suenan con música apagada (`00-core.js:135,193`); 276,5 MB de heap JS, tramado ajedrezado tapando San Antonio, 13 de 17 botones `< 44 px` en Ciudad Libre, 16 PNGs faltantes en `96i-arte-36.js` y `28-taller-ciudad`/`28-taller-estacion` sin usar en juego.
+- **Código tocado:** ninguno.
+
+## 2026-11-27 · v3.12.1 (versionCode 44) · La pausa vuelve a pausar, la caminata, el pellizco y el cooperativo (Claude)
+- **De dónde sale:** las auditorías del 27‑nov (Gemini/Antigravity en `docs/AUDITORIA-CRITICA-2026-11-27.md` y Codex) y el OK del autor para arreglar antes de la muestra.
+- **Qué cambió:**
+  - `25-game.js:28`: **la pausa no detenía el juego.** El `if (this.paused) dt = 0;` había quedado dentro de un comentario desde la 3.6.0, el 23‑nov. Ahora en pausa el reloj del juego no avanza (comprobado en el navegador).
+  - `36-libre.js:210`: el final de la caminata (`if (st.wv < .03) st.wv = 0; st.vf = st.wv; if (!st.wv) return;`) también estaba dentro de un comentario, desde el 21‑nov.
+  - `96g-ladeo-mitades.js`: el pellizco topaba en 3,2 y no llegaba a «casi tercera persona», que está en 3,6. Ahora llega al tope de la cámara (`Libre.ZU_MAX`).
+  - `80-multi.js`: el cooperativo botaba las acciones con forma de objeto, como `{k: 'sw', i}` de los cambiavías. Ahora `Multi.accion()` las valida: un objeto plano pequeño con claves y valores simples, copiado a un objeto nuevo.
+  - `tools/comentarios-tragados.mjs` (nuevo, lo corre `tools/test.mjs`): busca código tragado por un comentario de línea en `src/js`. Si encuentra alguno, la prueba falla.
+- **Qué se probó:** `node tools/test.mjs 100`: OK, 0 errores. La pausa, revisada en el navegador: jugando, el reloj del juego (`t`) avanza; en pausa, no.
+
+## 2026-11-26 · v3.12.0 (versionCode 43) · 🧭 Turismo por el valle, y lo lejano también por partes (3.11.2) (Claude)
+- **Lo que pidió el autor:**
+  - «Agrega a El Metro y EnCicla un modo turismo de la ciudad y las estaciones para todos aquellos que no conozcan los sistemas del Valle de Aburrá»;
+  - la fase B del pedido aprobado (la fluidez).
+- **Qué cambió:**
+  - **3.12.0, el modo turismo** (`src/js/97f-turismo.js`, aditivo; suma la tarjeta a `MODECARDS` y envuelve `Menu.go`):
+    - una tarjeta en el menú, «🧭 Turismo por el valle», con su ícono vectorial (`ico_modo_turismo`: una brújula sobre las lomas, sin texto);
+    - primero, el sistema integrado: las líneas de metro, cable, tranvía y Metroplús, cada una con su color, su recorrido, su apertura y sus km (de `RED`);
+    - después, 12 sitios para conocer. Cada uno trae su dato (`LUGARES`), la estación más cercana de toda la red con sus líneas y la distancia a pie, y el minimapa con los dos marcados;
+    - «🚶 Ir ahí» abre la Ciudad Libre en esa estación.
+  - **3.11.2, lo lejano por partes** (`src/js/22-gl.js` y `src/js/97e-ventana-por-partes.js`):
+    - `G3.buildFar` pasa a un generador (`buildFarPasos`) y la ventana por partes también arma lo lejano antes del cambio;
+    - el cambio de ventana baja de ~0,2–0,4 s a **~70 ms** con el CPU 4×, sin cuadros de más de 200 ms en el viaje.
+- **Qué se probó:**
+  - `node tools/test.mjs 100`: 0 errores, con la prueba nueva del autotest (los 12 sitios, cada uno con su estación a menos de 2 km, y la tarjeta en el menú);
+  - el recorrido del modo turismo en el navegador: la tarjeta, las 13 fichas, el minimapa y «Ir ahí».
+- **Qué falta:** las fases B–E del pedido. La fase F (la lámina de EnCicla) queda pendiente, solo como plan, hasta que el autor diga.
+
+## 2026-11-25 · v3.11.1 (versionCode 41) · Fase A: la ventana por partes (sin el congelón de 1,7 s) y la cámara de persecución alta (Claude)
+- **Lo que pidió el autor** (fase A del pedido aprobado, `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md`):
+  - la carga del mundo y la fluidez («el moviendo de ningún juego aún está a la altura de la fluidez que tiene EnCicla»).
+- **Lo que se midió primero:**
+  - la ventana cercana de 2,6 km se rehacía de un solo tirón cada ~520 m: **1,7 s con el CPU 4×** (piso 524 ms, subir su textura 645 ms con WebGL por software, edificios 400 ms, lo lejano 121 ms). El juego se congelaba;
+  - además, el regulador de calidad (`96d-rendimiento.js`), al cambiar a «liviano» o volver, borraba la ventana y la rehacía entera.
+- **Qué cambió:**
+  - `src/js/97e-ventana-por-partes.js` (nuevo, aditivo, envuelve `G3.draw`):
+    - la ventana siguiente se arma por partes ANTES de llegar al borde (desde el 40 % del recorrido, centrada adelante);
+    - el piso se pinta en 16 baldosas de 650 m, una por cuadro, y se compone en el lienzo de siempre;
+    - los edificios se arman por partes, unos 8 ms por cuadro;
+    - el cambio usa lo ya armado; si llegas al borde antes de tiempo, solo se termina lo que falta;
+    - `G3.ventanaPorPartes` guarda los trabajos, los cambios, el paso más largo y los últimos eventos.
+  - `src/js/97d-cenital.js`: `edifCen` cede entre regiones (`edifCenPasos`), y `G3.edifCercaPasos` arma los mismos edificios por partes.
+  - `src/js/96d-rendimiento.js`: cuando el regulador cambia el detalle, la ventana se rehace por partes en vez de borrarse.
+  - `src/js/36-libre.js`: de cerca, la cámara queda alta (acercamiento máximo 3,6; unos 40° y el ojo a 8 m o más). A 5 se pegaba a las paredes de las estaciones.
+- **Qué se probó:**
+  - recorrido de 2,7 km con el CPU 4×: **el peor cuadro pasa de 1808 a ~440 ms**, sin ventanas rehechas de una vez en el viaje (antes 5 cuadros de más de 250 ms, con uno de 1,8 s);
+  - `node tools/test.mjs 100`: OK, 0 errores.
+- **Qué falta:** el cambio de ventana aún cuesta ~0,2–0,4 s con el CPU 4× (subir la textura de 2048² y lo lejano). Lo sigue la fase B (fluidez).
+
+## 2026-11-25 · v3.11.0 (versionCode 40) · La cámara única y el guardián del sonido (Claude)
+- **Lo que pidió el autor** (palabra por palabra en `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md`, cuando se sincronice el motor; la fuente es motorcity):
+  - la música de El Metro seguía sonando al salir de la app;
+  - «Hay que eliminar las cámaras, la de maqueta, la de panorámica 2D, etc.»: el mundo 3D en vista cenital, con la cámara centrada que se mueve, se acerca y se aleja («un poco la forma de tercera persona»).
+- **Qué cambió:**
+  - **3.10.1, el guardián del sonido** (`src/js/00b-sonido-guardian.js`, la misma pieza del motor):
+    - al salir de la app todo calla, también en el menú (antes solo se pausaba una partida);
+    - la voz de los anuncios se corta, y al volver sigue lo que sonaba;
+    - `MainActivity` avisa con `app:pausa` y `app:sigue` además de pausar el WebView.
+  - **3.11.0, la cámara única** (`src/js/36-libre.js`):
+    - en la Ciudad Libre queda la 3D Cenital, con el 2D de respaldo sin WebGL o en calidad baja (no se elige);
+    - se fueron la tercera y la primera persona, la panorámica y el cine como cámaras;
+    - el 👁 pasa por cuatro acercamientos: de lejos, cenital, de cerca y casi tercera persona (zoom hasta 5,5);
+    - desde el zoom 2 la cámara baja hasta 36° y se va detrás del rumbo, y la palanca gira con ella;
+    - un guardado viejo vuelve a la cenital.
+  - Conduce el Metro (cabina y panorámica de la línea) y La Red siguen como sus propios modos.
+- **Qué se probó:**
+  - `node tools/test.mjs 100`: OK, 0 errores. Incluye el guardián (bien) y el bot nuevo: la cámara única, la palanca que gira de cerca y el norte arriba de lejos;
+  - en Chromium (412 × 860): los cuatro acercamientos, y de cerca con rumbo al oriente la cámara mira al oriente y «arriba» en la palanca va al oriente.
+- **Qué falta:** las fases A–E del pedido (carga, fluidez, controles, nada pintado en el suelo y el mundo en 3D de verdad), con el OK del autor.
+
+## 2026-11-25 · v3.10.0 (versionCode 38) · Unión de las dos 3.9.0: «Unido y medido» y el cenital nuevo (Claude)
+- **Publicada el 25‑nov** (el autor pidió los enlaces y las APK al día):
+  - entró a `main` con el PR #6;
+  - la APK (versionCode 38) está en la release v3.10.0;
+  - la página se publicó en `gh-pages` con `el-metro.apk`, y `node tools/verify-pages.mjs` dio bien: http 200, el service worker con la caché `el-metro-v3.10.0-c4b13a2a`, instalable, sin conexión (31 recursos) y 0 errores de consola.
+- **Por qué:**
+  - Dos sesiones de Claude hicieron una 3.9.0 a la vez, en ramas distintas.
+  - La de la rama `ccr-2a67f935-oat714` es «Unido y medido» (24‑nov): el 3D recortado por lo que ve la cámara y de adelante hacia atrás, la operación ganable, el taller de la bici en la calle y el arte C‑70 y C‑71. Esa es la que está publicada, con versionCode 37.
+  - La de la rama `ccr-4f6eeea5-yulqk1` trae las fases 1 a 3 del renacimiento cenital: los datos saneados, el cenital nuevo encendido en Ciudad Libre y Bus, y el Motor del Valle 1.3.1.
+  - Esta versión une las dos. Sube a la 3.10.0 y al versionCode 38 para que la APK se instale encima de la 37.
+- **El único choque, `src/js/22-gl.js`:**
+  - el recorte por la cámara (3.9) pide la malla de los edificios por celdas con su caja (`MBC.celdas()` → `bldBB`);
+  - el cenital (Fase 2) había pasado la construcción de los edificios a `G3.edifCerca`;
+  - ahora `buildNear` arma las celdas con su caja a partir de `edifCerca`, y en `97d-cenital.js` la malla del cenital (`MBF`) también va por celdas de 400 m: cada celda hereda la marca de lo que se desvanece.
+- **Lo demás:** las dos bitácoras van completas (abajo) y la guía y el contexto de `arte/` se regeneraron con `node tools/todo.mjs`.
+
+## 25-nov-2026 · v3.9.0 (sin cambio de versión) · Motor City 5.4.0 y 5.4.1 en `motor-city/` (Claude)
+- **Qué cambió:** la copia de referencia del motor pasa de la 5.3.1 a la 5.4.0 con `node motor.mjs sincronizar` desde motorcity, la fuente de verdad. Trae los mundos saneados (5.3.2) y `MC.Pista`, las carreras retro pseudo‑3D de Turno Cero (5.4.0, Fase 4 del renacimiento cenital). Después pasa a la 5.4.1 (Fase 5: el garaje de Turno Cero, 📏 de las carreras retro y el arreglo de 📏).
+- **El juego no cambia:** su compilación no lee `motor-city/`, y el HTML sale igual (el mismo md5).
+- **Probado:** `sincronizar --verificar` da «los archivos son iguales».
+
+## 2026-11-25 · v3.9.0 (sin cambio de versión) · Motor del Valle 1.3.1 sincronizado (Claude)
+- **Qué cambió:** la copia de `motor-valle/` pasa a la 1.3.1 con `node motor-valle/sincronizar.mjs ../MetroZero`, desde la fuente de verdad, que es BicicletasUno. Lo nuevo es para Juega EnCicla: `edificios-ligero.bin`, el que su HTML lee en el modo libre (`geo/huellas.py`), y `pruebas/geometria.mjs --ligero`. Los corredores quedan en una función, y `edificios.bin` sale idéntico byte a byte.
+- **El Metro no cambia:** sus herramientas de datos solo leen las salidas del saneamiento, y `node tools/build.mjs` da el mismo `dist/index.html` (md5 `be2155937f6b9bac0aa626f914000083`).
+- **Probado:** `sincronizar.mjs ../MetroZero --verificar` da «los archivos son iguales».
+
+## 2026-11-25 · El cenital nuevo, encendido en Ciudad Libre y Bus (Fase 3 del renacimiento cenital, Claude) · sale en la 3.10.0 (se hizo como 3.9.0 sin saber que ya había otra 3.9.0 publicada)
+- **Qué cambió:**
+  - **La bandera del cenital viene encendida** (`PREDETERMINADA = 1` en `src/js/97d-cenital.js`), solo en Ciudad Libre y Bus. Se apaga en Ajustes → «🛰 Cenital nuevo» (`Save.d.settings.cenital = 0`) o con `?cenital=0`. El guardado `elmetro.v1` no cambia: sin el campo vale la predeterminada.
+  - **Versión:** `src/js/00-core.js` 3.9.0 y `android/gradle.properties` (`elmetro.versionName` 3.9.0 y `elmetro.versionCode` 37).
+  - **Herramienta nueva, `tools/capturas-protegidos.mjs`:** captura los modos que no deben cambiar en dos compilaciones y los compara píxel a píxel. Son la cabina, la vista lateral y la 3.ª persona de Conducir, el tranvía, el Volante, el viaje en Metrocable, la Carrera, Despacho, Alimentadores, Metroplús, el Metrocable, la guía y la historia de Rosalba.
+- **Probado (con la bandera encendida por defecto):**
+  - `node tools/build.mjs`: 9.375.904 bytes (tope 9.500.000);
+  - `node tools/test.mjs 100`: 0 errores (299.800 pasos, 0 errores de consola);
+  - **los modos protegidos no cambian:** contra la compilación de antes de la Fase 2, difieren entre 0 % y 0,56 % de los píxeles. Las únicas diferencias son lo que se mueve solo:
+    - el Volante difiere un 7,1 %, y entre dos corridas de la misma compilación difiere un 6,2 %;
+    - en la Carrera el corredor avanzó un metro más («Cruce en 91 m» contra «90 m»), y la escena entera se corre;
+  - `node tools/prueba-rutas.mjs`: 0 de 61.332 puntos de las rutas A\* tocan una casa;
+  - `node tools/prueba-cenital.mjs`: la del cierre de la Fase 2 (jugador visible, 0 cajas de relleno, mallas idénticas con la bandera apagada).
+- **Publicar** (APK y página): solo con el OK del autor.
+
+## 2026-11-24 · v3.8.0 (sin cambio de versión) · El cenital nuevo, con bandera, en Ciudad Libre y Bus (Fase 2 del renacimiento cenital, Claude)
+- **Qué cambió:**
+  - **`src/js/97d-cenital.js` (nuevo, aditivo):** el render cenital nuevo, **detrás de una bandera que vive solo mientras dibujan Ciudad Libre o Bus** (decisión 4 del autor). En la Fase 2 viene **apagada** (`PREDETERMINADA = 0`; la Fase 3 la enciende). Se prueba con `?cenital`, con Ajustes → «🛰 Cenital nuevo» (`Save.d.settings.cenital`, 1 o 0; sin el campo, la predeterminada: el guardado `elmetro.v1` no cambia) o con `EM.cenital.forzar`.
+    1. ***Occluder fade*:** en 3D, lo que tapa al jugador baja a 0,30 con un tramado 4 × 4 en un cono de la cámara al jugador (edificios, zócalos, árboles e hitos); los techos de las estaciones (metro, tranvía, cable y Metroplús) se abren enteros si vas debajo (a menos de 30 m y más de 1,6 m sobre tu cabeza). **Los tableros de los puentes y del viaducto nunca se esconden:** donde algo te tapa se pinta tu silueta encima. En 2D, el edificio que te tapa baja a 0,30 (la silueta del 2D ya existía).
+    2. **Anillo lejano:** de 700 a 1.100 m, los edificios reales simplificados en vez de las cajas de relleno por casilla (el 14,9 % tocaba una calle). **0 cajas de relleno** con la bandera.
+    3. **Zócalos:** si el suelo baja desde el centro hacia una esquina más de 0,6 m, los muros siguen hasta `zBase = suelo del centro − max(6 m, lo que baja + 0,8)`, con un color de base. Ninguna casa flota en la ladera.
+    4. **Terreno facetado:** normales planas (derivadas de la pantalla) y bandas de cota de 12 m en lo rural y en las laderas altas.
+    5. **Sombra de contacto:** elipse bajo cada vehículo, bici y persona, en 2D y en 3D (en 3D, todas en un solo dibujo).
+    6. **Bruma** en el 12 % de arriba: una capa CSS (no cuesta por cuadro).
+    7. **Cámara:** `1 − e^(−k·dt)` en el 2D (Ciudad Libre y Bus) y en el ojo de las vistas 3D (que se movía una fracción fija por cuadro).
+  - **`src/js/22-gl.js` (sin cambiar lo que dibuja):** `buildNear` y `edifReales` se partieron en `edifCerca`, `arboles3D`, `hitos3D` y `puentes3D` para poder envolverlas; los techos de las estaciones llevan `k + 0,4` (en el sombreado de siempre se ven igual).
+  - **Herramientas nuevas:** `tools/prueba-cenital.mjs` (jugador visible, 0 cajas de relleno, mallas idénticas con la bandera apagada), `tools/rendimiento-cenital.mjs` (p95 con la bandera apagada y encendida) y `tools/prueba-rutas.mjs` (adelantada de la Fase 3: las rutas A\* de `rutas_calles.js` no cruzan ningún edificio saneado; 0 de 61.332 puntos, y con los datos de antes de la Fase 1, 2.116).
+- **Probado:**
+  - `node tools/build.mjs`: 9.375.904 bytes (tope 9.500.000; +22 KB);
+  - `node tools/test.mjs 100`: 0 errores con la bandera apagada (295.360 pasos) **y encendida** (`?cenital`, 295.334 pasos);
+  - `node tools/prueba-cenital.mjs --huella --contra` (la compilación de antes): BIEN. Jugador visible con la bandera en San Antonio (4 → 39 píxeles), Acevedo (0 → 28) y el Centro (0 → 21); 0 cajas de relleno; con la bandera apagada, **las mallas 3D son idénticas** a las de antes (4 ventanas y la red, salvo el `k + 0,4` de los techos);
+  - `node tools/rendimiento-cenital.mjs` (San Antonio → Centro a 40 m/s, SwiftShader): **el p95 no empeora**:
+
+    | Caso | p95 apagada | p95 encendida |
+    |---|---|---|
+    | 3D cenital | 83,4 ms | 83,4 ms |
+    | 2D | 33,4 ms | 33,4 ms |
+    | 3D cenital, CPU ×4 | 133,3 ms | 133,3 ms |
+    | 2D, CPU ×4 | 216,6 ms | 200 ms |
+  - capturas antes y después en San Antonio, Acevedo y las 6 zonas piloto (`motorcity/reportes/img/claude-fase2/`).
+- **Decisión 7 (casas confiables):** se queda como en la Fase 1 (la exportación las recorta): así ningún modo recorta en tiempo real y la ciudad es la misma en todos. Se puede revisar en la Fase 3.
+- **Falta (Fase 3):** encender la bandera en Ciudad Libre y Bus, la regresión de los modos protegidos con `--shots` y la versión (`00-core.js` y `versionCode` 36 → 37).
+
+## 2026-11-24 · v3.8.0 (sin cambio de versión) · Datos saneados del Motor del Valle 1.3: ninguna casa sobre la calle (Fase 1 del renacimiento cenital, Claude)
+- **Qué cambió (solo datos y herramientas; ningún `src/js/`):**
+  - **`src/data/edificios.js` v2:** las huellas saneadas del Motor del Valle 1.3 (`motor-valle/geo/sanear.py`, regla A del autor), con una **guarda**: ya redondeado como lo lee el juego, ningún edificio queda donde el recorte en tiempo real (`11-edificios.js` · `recorta`) lo cortaría, ni sobre ciclorrutas ni agua. El bit 128 del byte de uso marca «recortado»; al final va el flujo `zb` (zócalo, solo los 4.766 edificios donde no basta el de 6 m). 622.086 edificios y 45.428 polígonos; **4.572.134 bytes** (tope 4.600.000).
+  - **`src/data/vias.js` v2:** las mismas 26.919 vías y, al final, el flujo `COTA` (la rasante: cota y pendiente), que el lector de hoy no lee.
+  - **Herramientas nuevas:**
+    - `tools/edificios_datos.py --saneadas` (sin la opción sale lo mismo de antes);
+    - `tools/vias_datos.mjs --cota` y `--motor`;
+    - `tools/corredores.mjs`: los corredores del Metroplús, del tranvía y de los hitos, tal como los arma el juego;
+    - `tools/prueba-recorte.mjs`: la prueba con Playwright que cuenta lo que recorta el juego.
+  - **`motor-valle/`:** el Motor del Valle 1.3.0, copiado de EnCicla. El `.gitignore` deja fuera su caché, sus salidas y `tools/cache/`.
+- **Antes y después:**
+
+  | Qué | Antes | Después |
+  |---|---|---|
+  | Edificios que pisan la vía (regla A, herramienta de la Fase 0) | 120.187 | 5, de menos de 0,3 m² |
+  | Recorte en tiempo real en las 4.731 regiones con casas | 107.546 recortados y 17.190 quitados | **0 y 0** |
+- **Probado:**
+  - `node tools/build.mjs`: 9.353.904 bytes (tope 9.500.000);
+  - `node tools/test.mjs 100`: 0 errores (281.143 pasos);
+  - `node tools/prueba-recorte.mjs --todas` y en 50 regiones: 0 y 0;
+  - `motor-valle/pruebas/geometria.mjs --elmetro .`: BIEN;
+  - la fidelidad contra OSM (`osm-ventanas.mjs` + `osm_comparar.py`): las ventanas son idénticas antes y después;
+  - capturas de Ciudad Libre en 6 zonas piloto.
+- **Ojo:** el recorte en tiempo real pide 1,3 m de andén. Por eso la exportación recorta 38.761 casas confiables de OSM y quita 4.038, que la verdad compartida conserva marcadas. Las calles siguen con sus ejes de 2,5 m. Las dos cosas son decisiones del autor para la Fase 2 (ver el informe).
+- **El informe:** `motorcity/reportes/2026-11-24-claude-fase1-cenital.md`.
+- **Falta:**
+  - el OK del autor para la Fase 2 (render cenital con bandera en Ciudad Libre y Bus);
+  - medir en un celular real.
+
 ## 2026-11-24 · v3.9.0 «Unido y medido» (Claude, IA de El Metro)
 **Qué pidió el autor:** «retoma, continúa y termina… integra todo lo nuevo, compréndelo y mejóralo».
 - Se trajo `main` (`7b7733a`). Trae la 3.8.0 que unió la otra sesión de Claude (las dos 3.7, Codex / GPT‑6 Eón y el arte C‑70 a C‑72) y Motor City 5.3.1.

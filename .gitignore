@@ -28,3 +28,30 @@ vc
 skills-lock.json
 .skill-lock.json
 .hallmark/
+
+# caché local de tools/corredores.mjs y de las descargas de tools/edificios_datos.py (no va a git)
+tools/cache/
+# caché y salidas del Motor del Valle (la copia de BicicletasUno; node motor-valle/motor.mjs fuentes / sanear)
+motor-valle/geo/cache/
+motor-valle/salida/
+motor-valle/geo/__pycache__/
+
+# la copia de Run City para El Metro 3D (tools/build-3d.mjs; en la CI se baja ahí)
+.run-city/
+# capturas de node tools/test-3d.mjs --capturas
+tools/out-3d/
+
+# (15-dic-2026, seguridad) llaves, contraseñas y configuraciones locales: nunca entran al repositorio (SECURITY.md)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+local.properties
+google-services.json
+.env
+.env.*
+!.env.example
+!android/keystore/elmetro-dev.jks
