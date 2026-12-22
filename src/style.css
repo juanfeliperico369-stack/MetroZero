@@ -468,4 +468,4 @@ body.pant-clasica .joyzone{top:24%}
 /* dic-2026 · Edición Claude: su firma (sello y acento verde tranvía) y una barra de arriba más limpia en Ciudad Libre */
 .ed-sello{display:inline-block;margin:2px 0 6px;padding:3px 10px;border-radius:999px;background:#59AB42;color:#0F2238;font:800 12px/1.2 var(--fb);letter-spacing:.04em;text-transform:uppercase}
 .ed-claude{--mostaza:#59AB42}
-.ed-claude #gChips .chip:nth-child(n+4){display:none}
+.ed-claude #gChips .chip:nth-child(n+3){display:none}

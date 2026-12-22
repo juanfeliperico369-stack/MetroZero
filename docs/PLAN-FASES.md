@@ -26,10 +26,14 @@
 ## Fase B · Edición Claude con su forma de jugar (siguiente)
 | Pedido | Qué se hará | Estado |
 |---|---|---|
-| Calendario real en la ciudad | Ciclovía del domingo, Feria de las Flores y Alumbrados con su gente y su música | Idea |
+| Skills y plugins en los otros repositorios | Ya existe: `node motor-city/motor.mjs skills --integrar --agente <ia>` (también en `bicicletasuno`) | Completado |
+| Calendario real en la ciudad | `src/js/96l-calendario.js`: Feria de las Flores, Velitas, Novena, Alumbrados y Ciclovía (domingos y festivos, 7–13 h, rodando) con 8 cosas para recoger, flecha, 100 🎫 y un dato conocido y uno poco conocido (`?fecha=` para probar) | Completado (3.18.0) |
 | Calidad por defecto con el celular del autor | `?medir` en su teléfono y fijar la calidad inicial | No completado (esperando cifras) |
-| Prueba `05-red` | La captura de La Red falla dentro de la prueba larga (desde 3.8.0) | No completado |
-| Pulir la portada y el primer minuto de la Edición Claude | Tutorial de 30 s jugando, sin ventanas | Idea |
+| Prueba `05-red` | La captura de La Red falla solo dentro de la prueba larga (desde 3.8.0); fuera de ella, con la misma secuencia de pantallas, sale bien | No completado (no se reproduce aparte) |
+| Primer minuto que enseña jugando | `src/js/96n-primer-viaje.js`: camina a la estación (flecha y aro), súbete a un vehículo, rueda 250 m; 30 🎫; para quien casi no ha jugado, en las dos ediciones | Completado (3.18.0) |
+| Barra de arriba con dos fichas (Edición Claude) | `src/style.css` `.ed-claude #gChips` | Completado (3.18.0) |
+| Música propia de cada fiesta | Melodías procedurales en `Snd` | Idea |
+| Marcas del calendario en el 3D con flecha | Hoy en 3D hay faros sin flecha | Idea |
 
 ## Fase C · Cierre y publicación (cuando el autor diga)
 | Pedido | Qué se hará | Estado |

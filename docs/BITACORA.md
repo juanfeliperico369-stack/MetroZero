@@ -1,5 +1,22 @@
 # Bitácora · El Metro
 
+## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
+- **Pedido (20‑dic):** estabilizar y mejorar; la fase B del plan.
+- **Hecho:**
+  - **calendario real en Ciudad Libre** (`src/js/96l-calendario.js`):
+    - las fiestas de `Mundo.fiestas()` (Feria, Velitas, Novena, Alumbrados) y la Ciclovía de domingos y festivos de 7 a 13 h, que se recorre rodando;
+    - cada una pone 8 cosas para recoger, con flecha en el borde;
+    - da 5 🎫 por cada una y 60 🎫 al completar, con un dato conocido y uno poco conocido;
+    - una vez al día (`Save.d.cal`);
+  - **primer viaje** (`src/js/96n-primer-viaje.js`):
+    - camina a la estación, súbete a un vehículo y rueda 250 m;
+    - da 30 🎫;
+    - solo para quien casi no ha jugado (`Save.d.primerViaje`);
+  - **Edición Claude:** la barra de arriba con dos fichas;
+  - **autotest:** calendario y primer viaje.
+- **Guardado:** `cal` y `primerViaje` en `newSave()`, con su valor por defecto.
+- **Probado:** el autotest con 0 errores; las dos ediciones compilan; los pasos del calendario y del primer viaje recorridos con un script. La prueba larga queda para el cierre (fase D).
+
 ## 20-dic-2026 · sin versión nueva · estabilizar y dos ediciones (Claude, sección de El Metro)
 - **Pedido del autor (20‑dic):** estabilizar el proyecto y retomar lo que faltaba del relevo; trabajo quirúrgico; plan por fases con estados.
 - **Hecho:**
