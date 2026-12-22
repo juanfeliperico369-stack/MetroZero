@@ -1637,3 +1637,8 @@ Base: HTML único, mapa real, red completa, puzles (Despacho, Alimentadores, Met
 4. **Ciudad Libre / historia:** sesión 2 de la historia (Alumbrados, cable Arví, línea J y Comuna 13, Metro de la 80), escenas de corte con los personajes, más NPC (policía de tránsito, ciclistas EnCicla), interiores de estación, retos de tiempo, cooperativo.
 5. **Datos:** alimentadores del sur (Itagüí, Envigado, Sabaneta, Bello) y paraderos exactos; estaciones de Metroplús en la mediana con sus accesos.
 6. **Técnico:** trozos del mapa en Web Worker (hoy ~50 ms por trozo de 640 m al entrar en zona nueva), probar en celulares reales (rendimiento 3D y cenital, WebRTC), modo Bluetooth/“Cerca” nativo en el APK, lector QR JS para iPhone, sonido de motor por vehículo, música por módulo.
+
+## 22‑dic‑2026 · Estabilizar
+- La rama `claude/dazzling-heisenberg-k1rjyd` une `main` y `ccr-2a67f935-oat714` (3.18.0). Las dos ediciones compilan; `node tools/test.mjs 10`: 0 errores.
+- Skill común `plan-vivo-y-relevo` en `.claude/skills/` y `.agents/skills/` (con `INSTALAR.md`), también en los repos hermanos.
+- Sigue: fase B de `docs/PLAN-FASES.md`.
