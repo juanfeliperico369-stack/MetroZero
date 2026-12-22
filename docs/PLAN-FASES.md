@@ -21,6 +21,7 @@
 | Biblia del proyecto | `docs/BIBLIA-EL-METRO.md` | Completado |
 | Derechos de autor, patentes y marcas | En `motorcity/docs/propiedad-intelectual/` (07 patentes, 08 cómo reclamar; El Metro es obra del inventario). Riesgo de marcas: resumido en la biblia § 9 | Completado (en motorcity) |
 | Mercado, futuro y lanzamiento | `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`; lo propio de El Metro en la biblia § 10 | Completado (en motorcity) |
+| Estabilizar el ecosistema (22‑dic) | Rama de trabajo `claude/dazzling-heisenberg-k1rjyd` = `main` + `ccr-2a67f935-oat714` (3.18.0); compila las dos ediciones; prueba corta 0 errores; CI verde en los 5 repos; skill `plan-vivo-y-relevo` repartida a motorcity, BicicletasUno, MetroZero y RunRunZero | Completado |
 | Versión 3D con Run City y EnCicla | El Metro 3D 3.17.0 (Run City `5ee823da`) ya está; la adaptación de EnCicla la lleva su repositorio (`bicicletasuno`) | En proceso |
 
 ## Fase B · Edición Claude con su forma de jugar (siguiente)

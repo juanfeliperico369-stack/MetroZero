@@ -68,4 +68,4 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
   - las IAs no se auditan entre sí;
   - registro breve con estado;
   - inspirarse en proyectos parecidos, nunca copiar.
-- **Prompt corto para quien siga:** «Eres una de las cuatro IAs de El Metro. Clona MetroZero, rama `ccr-2a67f935-oat714`, lee `docs/PLAN-FASES.md` y `docs/BIBLIA-EL-METRO.md`, toma la primera fila En proceso o Idea de la fase B, hazla completa, márcala y deja una línea en la bitácora.»
+- **Prompt corto para quien siga:** «Eres una de las cuatro IAs de El Metro. Clona MetroZero, rama `claude/dazzling-heisenberg-k1rjyd` (si no existe, `ccr-2a67f935-oat714`), lee `docs/PLAN-FASES.md` y `docs/BIBLIA-EL-METRO.md`, toma la primera fila En proceso o Idea de la fase B, hazla completa, márcala y deja una línea en la bitácora.»
