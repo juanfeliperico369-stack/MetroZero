@@ -1642,3 +1642,6 @@ Base: HTML único, mapa real, red completa, puzles (Despacho, Alimentadores, Met
 - La rama `claude/dazzling-heisenberg-k1rjyd` une `main` y `ccr-2a67f935-oat714` (3.18.0). Las dos ediciones compilan; `node tools/test.mjs 10`: 0 errores.
 - Skill común `plan-vivo-y-relevo` en `.claude/skills/` y `.agents/skills/` (con `INSTALAR.md`), también en los repos hermanos.
 - Sigue: fase B de `docs/PLAN-FASES.md`.
+
+## 22‑dic‑2026 · Fase 0 del ecosistema
+- La 3.18.0 (calendario real, primer viaje y Edición Claude) unida a `main` con los PR #32 a #36 y las skills compartidas. `node tools/test.mjs 100`: 0 errores. Relevo común: `motorcity/docs/RELEVO-ECOSISTEMA-22DIC.md`.

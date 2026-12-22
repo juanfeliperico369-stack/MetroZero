@@ -15,6 +15,7 @@
 | Pedido | Qué se hace | Estado |
 |---|---|---|
 | Unir lo de las otras secciones | La rama `ccr-2a67f935-oat714` trae `main` (3.17.0, El Metro 3D, seguridad del 15‑dic) | Completado |
+| Fase 0 del ecosistema (22‑dic) | La 3.18.0 unida a `main` con los PR #32 a #36 y las skills compartidas; 100 partidas con 0 errores. Relevo común: `motorcity/docs/RELEVO-ECOSISTEMA-22DIC.md` | Completado |
 | Seguridad sin fugas | `SECURITY.md` (15‑dic). Falta lo del titular: llave privada nueva, secretos en GitHub, secret scanning, Dependabot, ramas protegidas | En proceso (necesita al autor) |
 | Dos ediciones del mismo juego | `node tools/build.mjs --edicion claude` → `dist/edicion-claude/` (comparte el guardado en la web); APK `co.metrozero.elmetro.claude` «El Metro EC» (`-Pelmetro.applicationId`/`appName`, también en `apk.yml`); `src/js/98z-edicion.js`: sello, acento verde y barra más limpia | Completado (base) |
 | Edición Claude con mejoras propias | Ver fase B | En proceso |
