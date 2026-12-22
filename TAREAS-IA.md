@@ -1,5 +1,7 @@
 # Tareas de cada IA · El Metro
 
+> **20‑dic‑2026: El Metro tiene su propia sesión.** Lo que deja Run City (traer su 0.49.0 con todo el transporte y el Metrocable, las líneas L y P, y lo que llegará con cada commit nuevo) está en `docs/PLAN-DESDE-RUN-CITY.md`, con su estado. La forma de trabajar del autor, en la skill `plan-vivo-y-relevo`.
+
 > **Lo primero (pedido del autor, 1‑dic‑2026):** la ciudad semi‑3D es el mundo **definitivo** de Ciudad Libre desde la 3.13.0. El mundo 3D se eliminó para ahorrar memoria. Hay que terminarla y darle las vistas de cámara de Run City. Lo que falta para dejarla lista (las casas fieles a Medellín, el detalle de muy de cerca, el 3D en pruebas, los lugares reconocibles y la vida en la calle) está en `docs/BITACORA.md`, en la entrada del 1‑dic.
 
 > **Lo nuevo (2‑dic‑2026, el Claude central): lee `docs/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del motor, del mapa y de Run City para llevar a El Metro (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador). Dice en qué orden, cómo probarlo y trae el prompt listo para pegar.
