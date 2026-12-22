@@ -163,6 +163,9 @@ const BotT = EM.test = {
         if (EM.reto && !EM.reto.fantasma) E('reto: se perdió EM.reto.fantasma'); if (Save.d.best && Save.d.best._retoFantasma) E('fantasmas: siguen dentro de la partida');
         // 3.9 · taller de la bici: con la llanta pinchada rueda a media velocidad y al arreglarla vuelve a la de siempre
         if (EM.tallerBici) { const sb = { mode: 'veh', veh: { kind: 'bici' }, auto: true }, v0 = Libre.V(sb).vmax; EM.tallerBici.fallar(sb, 'llanta'); const v1 = Libre.V(sb).vmax; EM.tallerBici.reparar(sb); const v2 = Libre.V(sb).vmax; if (!(v1 < v0 * .6) || v2 !== v0) E('taller de la bici: la falla no cambia la velocidad o no se arregla (' + [v0, v1, v2].join(' ') + ')'); }
+        // 3.18 · calendario real y primer viaje
+        if (EM.calendario) { const h = k => (EM.calendario.hoy(new Date(k)) || {}).k; if (h('2026-08-09T10:00') !== 'feria' || h('2026-12-10T20:00') !== 'alumbrados' || h('2026-03-08T09:00') !== 'ciclovia' || h('2026-03-10T09:00')) E('calendario: fechas mal leídas'); }
+        if (EM.primerViaje && typeof EM.primerViaje.toca !== 'function') E('primer viaje: falta toca()');
         // 3.9 · recorte 3D: una caja delante de la cámara se dibuja y una detrás se descarta
         if (typeof G3 !== 'undefined' && G3.vis) { const VP = M4.mul(M4.persp(1.05, .5, 1.2, 26000), M4.look([0, 10, 0], [0, 10, 100])); if (!G3.vis(VP, [-5, 0, 40, 5, 20, 60])) E('recorte 3D: descarta lo que está delante'); if (G3.vis(VP, [-5, 0, -60, 5, 20, -40])) E('recorte 3D: dibuja lo que está detrás'); }
         { const c = VC.camaraLibre(14000, 23000, 14030, 23040, 1500); if (!c || !isFinite(c.z) || VC.solid(c.x, c.y, 2)) E('cámara de cine: queda dentro de un edificio'); }

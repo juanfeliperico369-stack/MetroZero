@@ -1,5 +1,34 @@
 # Bitácora · El Metro
 
+## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
+- **Pedido (20‑dic):** estabilizar y mejorar; la fase B del plan.
+- **Hecho:**
+  - **calendario real en Ciudad Libre** (`src/js/96l-calendario.js`):
+    - las fiestas de `Mundo.fiestas()` (Feria, Velitas, Novena, Alumbrados) y la Ciclovía de domingos y festivos de 7 a 13 h, que se recorre rodando;
+    - cada una pone 8 cosas para recoger, con flecha en el borde;
+    - da 5 🎫 por cada una y 60 🎫 al completar, con un dato conocido y uno poco conocido;
+    - una vez al día (`Save.d.cal`);
+  - **primer viaje** (`src/js/96n-primer-viaje.js`):
+    - camina a la estación, súbete a un vehículo y rueda 250 m;
+    - da 30 🎫;
+    - solo para quien casi no ha jugado (`Save.d.primerViaje`);
+  - **Edición Claude:** la barra de arriba con dos fichas;
+  - **autotest:** calendario y primer viaje.
+- **Guardado:** `cal` y `primerViaje` en `newSave()`, con su valor por defecto.
+- **Probado:** el autotest con 0 errores; las dos ediciones compilan; los pasos del calendario y del primer viaje recorridos con un script. La prueba larga queda para el cierre (fase D).
+
+## 20-dic-2026 · sin versión nueva · estabilizar y dos ediciones (Claude, sección de El Metro)
+- **Pedido del autor (20‑dic):** estabilizar el proyecto y retomar lo que faltaba del relevo; trabajo quirúrgico; plan por fases con estados.
+- **Hecho:**
+  - la rama `ccr-2a67f935-oat714` trae `main` (3.17.0);
+  - **dos ediciones:** `node tools/build.mjs --edicion claude` → `dist/edicion-claude/` («El Metro · Edición Claude»):
+    - comparte el guardado en la web; su caché `el-metro-ec-` no borra la de la Original;
+    - `src/js/98z-edicion.js` pone el sello, el acento verde, la barra limpia y el reto primero;
+  - **Android:** `-Pelmetro.applicationId` y `-Pelmetro.appName` (manifiesto con `${appLabel}`). `apk.yml` arma también `el-metro-edicion-claude.apk` (`co.metrozero.elmetro.claude`) y `apk-3d.yml` usa las mismas propiedades;
+  - `docs/BIBLIA-EL-METRO.md` y `docs/PLAN-FASES.md` (estados).
+- **Probado:** las dos ediciones compilan y cargan sin errores (Original sin sello, Edición Claude con sello). La prueba larga queda para el cierre.
+- **Estado:** fase A completada salvo lo que necesita al titular en GitHub (ver `SECURITY.md`).
+
 ## 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
 - **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de El Metro sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
 - **Qué se agregó:**
