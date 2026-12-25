@@ -61,4 +61,4 @@
 | Simulación, lanzamiento y comunidad | `docs/NEGOCIO-Y-GANANCIAS.md`, `docs/LANZAMIENTO.md` | Completado |
 | Documento de historia para leer | `docs/HISTORIA-PARA-LEER.md` (`node tools/historia.mjs`) | Completado, espera los comentarios del autor |
 | Historias de amigos, editor de carreras y comida en EnCicla | Es de la sección de EnCicla; queda avisada | Pasado a su sección |
-| Publicar la 4.0 en la página | La página sigue en 3.18.0 | No completado: espera el visto bueno del autor |
+| Publicar la 4.0 en la página | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |

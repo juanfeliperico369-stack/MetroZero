@@ -11,7 +11,8 @@
 - **Guardado:** `camp`, `neg`, `gestor` y `guia` con valor por defecto; `elmetro.v1` no se rompe.
 - **Herramientas nuevas:** `test-campana.mjs`, `simular-negocio.mjs`, `paquetes.mjs`, `historia.mjs`.
 - **Probado:** el bot gana los 100 niveles; 100 partidas al azar (288 041 pasos) con 0 errores; el guía completa la línea A; las APK y los paquetes llevan el mismo juego que la web.
-- **Falta:** las cuentas de las tiendas, la historia en los otros diez idiomas, probar los paquetes en Windows y Mac, iOS, y publicar la página (sigue en 3.18.0).
+- **Falta:** las cuentas de las tiendas, la historia en los otros diez idiomas, probar los paquetes en Windows y Mac, y iOS.
+- **Publicado:** 25‑dic en `gh-pages` (`4a5efb1`), con cada archivo igual al probado; `/3d/` no se tocó. Una partida de la 3.18.0 abre intacta y las APK llevan la misma firma.
 
 ## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
 - **Pedido (20‑dic):** estabilizar y mejorar; la fase B del plan.
