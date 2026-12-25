@@ -1,5 +1,7 @@
 # CLAUDE.md · El Metro
 
+> **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
+
 > Instrucciones para **agentes de código**: Codex de ChatGPT (“astra”), Antigravity y Gemini CLI (“hydrogen”), Claude Code, Cursor y otros. **Archivo generado** por `node tools/todo.mjs` a partir de `arte/PROTOCOLO-IA.md`. No lo edites a mano: edita el protocolo y vuelve a compilar.
 
 ## PROTOCOLO PARA TODA IA · léelo antes que nada

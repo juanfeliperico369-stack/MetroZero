@@ -1,33 +1,44 @@
-# El Metro y El Metro 3D · el plan por fases (20‑dic‑2026)
+# Plan por fases · El Metro y El Metro 3D (vivo, no estricto)
 
-> Lo dejó el Claude central (el motor) por pedido del autor: **esta sección se encarga de su juego**. Es una base para que la sección la ajuste con lo que sabe de su juego. Es flexible: las ideas nuevas y los fallos entran en la fase que toque.
+> Lo usan las cuatro IAs que se relevan en este proyecto como si fueran una. Cada fila: lo pedido, lo que se hará y su estado.
+> Estados: **Completado** · **En proceso** · **No completado** · **Idea**. Las fases se pueden reabrir: lo que quede atrás se pule
+> antes de seguir. La prueba completa (`node tools/test.mjs 100`, APK, links) solo al cerrar una versión grande o cuando el autor lo pida.
 
-| Fase | Qué | Estado |
+## Reglas de trabajo del autor (20‑dic‑2026)
+- Trabajo quirúrgico y sin gastar de más: revisar sintaxis y conexiones para jugar y ver rápido si sirve; pruebas largas solo si el autor las pide o al cerrar.
+- Tres propósitos de cada versión: **profesional y completa** (nada de demos), **diseño original** (inspiración, nunca copia ni material ajeno dentro del juego), **divertida, atractiva, intuitiva y profunda**.
+- Sin auditarse entre IAs: lo nuevo se suma de inmediato; las fallas las avisa el autor y se corrigen.
+- Registrar todo de forma breve con estado; actualizar el relevo y compartir skills/plugins con instrucciones por IA.
+- Investigar proyectos parecidos para inspirarse (nunca copiar).
+
+## Fase A · Estabilizar (20‑dic‑2026)
+| Pedido | Qué se hace | Estado |
 |---|---|---|
-| **0 · Estabilizar** | Un documento vigente por tema y el resto marcado como historia; un registro corto (cada pedido en una línea con su estado); skills integradas; el prompt de relevo al día; la línea del trabajo en `Todo/docs/REGISTRO.md` | No completado |
-| **1 · Completar la versión 3D** | Lo que falte para que la versión 3D quede completa y profesional, sobre el mundo del valle de Run City | Lo define la sección |
-| **2 · Profundidad y diversión** | Que el juego sea divertido, atractivo, intuitivo y profundo: progresión, misiones y retos | No completado |
-| **3 · Pulido y arte** | Diseño gráfico original, 30 fps en un Android de gama media y accesibilidad | No completado |
-| **4 · Cierre y publicación** | Prueba completa, APK con firma estable, web, documentos y enlaces | No completado |
+| Unir lo de las otras secciones | La rama `ccr-2a67f935-oat714` trae `main` (3.17.0, El Metro 3D, seguridad del 15‑dic) | Completado |
+| Fase 0 del ecosistema (22‑dic) | La 3.18.0 unida a `main` con los PR #32 a #36 y las skills compartidas; 100 partidas con 0 errores. Relevo común: `motorcity/docs/RELEVO-ECOSISTEMA-22DIC.md` | Completado |
+| Seguridad sin fugas | `SECURITY.md` (15‑dic). Falta lo del titular: llave privada nueva, secretos en GitHub, secret scanning, Dependabot, ramas protegidas | En proceso (necesita al autor) |
+| Dos ediciones del mismo juego | `node tools/build.mjs --edicion claude` → `dist/edicion-claude/` (comparte el guardado en la web); APK `co.metrozero.elmetro.claude` «El Metro EC» (`-Pelmetro.applicationId`/`appName`, también en `apk.yml`); `src/js/98z-edicion.js`: sello, acento verde y barra más limpia | Completado (base) |
+| Edición Claude con mejoras propias | Ver fase B | En proceso |
+| Biblia del proyecto | `docs/BIBLIA-EL-METRO.md` | Completado |
+| Derechos de autor, patentes y marcas | En `motorcity/docs/propiedad-intelectual/` (07 patentes, 08 cómo reclamar; El Metro es obra del inventario). Riesgo de marcas: resumido en la biblia § 9 | Completado (en motorcity) |
+| Mercado, futuro y lanzamiento | `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`; lo propio de El Metro en la biblia § 10 | Completado (en motorcity) |
+| Estabilizar el ecosistema (22‑dic) | Rama de trabajo `claude/dazzling-heisenberg-k1rjyd` = `main` + `ccr-2a67f935-oat714` (3.18.0); compila las dos ediciones; prueba corta 0 errores; CI verde en los 5 repos; skill `plan-vivo-y-relevo` repartida a motorcity, BicicletasUno, MetroZero y RunRunZero | Completado |
+| Versión 3D con Run City y EnCicla | El Metro 3D 3.17.0 (Run City `5ee823da`) ya está; la adaptación de EnCicla la lleva su repositorio (`bicicletasuno`) | En proceso |
 
-**Del motor:** si necesitan algo de Motor City, se pide por el buzón de `motorcity` (`coord/buzon/`).
+## Fase B · Edición Claude con su forma de jugar (siguiente)
+| Pedido | Qué se hará | Estado |
+|---|---|---|
+| Skills y plugins en los otros repositorios | Ya existe: `node motor-city/motor.mjs skills --integrar --agente <ia>` (también en `bicicletasuno`) | Completado |
+| Calendario real en la ciudad | `src/js/96l-calendario.js`: Feria de las Flores, Velitas, Novena, Alumbrados y Ciclovía (domingos y festivos, 7–13 h, rodando) con 8 cosas para recoger, flecha, 100 🎫 y un dato conocido y uno poco conocido (`?fecha=` para probar) | Completado (3.18.0) |
+| Calidad por defecto con el celular del autor | `?medir` en su teléfono y fijar la calidad inicial | No completado (esperando cifras) |
+| Prueba `05-red` | La captura de La Red falla solo dentro de la prueba larga (desde 3.8.0); fuera de ella, con la misma secuencia de pantallas, sale bien | No completado (no se reproduce aparte) |
+| Primer minuto que enseña jugando | `src/js/96n-primer-viaje.js`: camina a la estación (flecha y aro), súbete a un vehículo, rueda 250 m; 30 🎫; para quien casi no ha jugado, en las dos ediciones | Completado (3.18.0) |
+| Barra de arriba con dos fichas (Edición Claude) | `src/style.css` `.ed-claude #gChips` | Completado (3.18.0) |
+| Música propia de cada fiesta | Melodías procedurales en `Snd` | Idea |
+| Marcas del calendario en el 3D con flecha | Hoy en 3D hay faros sin flecha | Idea |
 
-## El modo de trabajo del autor (20‑dic‑2026, vale para todas las IA)
-- **Rápido y preciso:**
-  - lee el código a fondo y verifica la sintaxis y las conexiones entre archivos;
-  - pruebas cortas; las largas, solo cuando el autor las pida o al cierre;
-  - el autor juega y dice qué está bien o mal, y se corrige de inmediato.
-- **Sin gastar de más:**
-  - pocos mensajes, sin capturas obvias;
-  - si algo necesita más esfuerzo o cambiar de modelo, se dice antes;
-  - no se audita lo que hacen las otras IA: se integra.
-- **Los tres propósitos de cada versión:**
-  1. profesional y completa, nunca una demo a medias;
-  2. diseño gráfico original: el documento de estética del autor y los proyectos parecidos inspiran, no se copian (de otros, ni código, ni arte, ni música, ni nombres);
-  3. divertido, atractivo, intuitivo y profundo.
-- **Plan por fases flexible:** las ideas nuevas y los fallos entran en la fase que toque; nada queda atrás sin pulir.
-- **Registro corto:**
-  - cada pedido en una línea, con su estado: Completado, En proceso o No completado;
-  - el prompt de relevo, siempre al día;
-  - las skills y plugins del proyecto, compartidas: `node motor-city/motor.mjs skills --integrar --agente <tu-agente>` (guía: `motor-city/docs/PROMPT-SKILLS.md`).
-- **El cierre es aparte:** cuando el juego esté casi completo, prueba completa de todo (documentos, HTML, APK y enlaces) y después la publicación.
+## Fase C · Cierre y publicación (cuando el autor diga)
+| Pedido | Qué se hará | Estado |
+|---|---|---|
+| Prueba completa | `node tools/test.mjs 100`, auditoría de jugabilidad, medición 3D | No completado |
+| Publicar | `gh-pages`: raíz (Original), `/edicion-claude/` y `/3d/`; APK de cada edición; anuncio en `.ai-coord/buzon/` antes | No completado |

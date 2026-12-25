@@ -59,17 +59,9 @@ jobs:
           node tools/build.mjs
           node tools/build-3d.mjs --app
 
-      # la misma app, con otro nombre y otro id para instalarse al lado de El Metro (solo en esta copia de la CI)
-      - name: El nombre y el id de El Metro 3D
-        run: |
-          sed -i 's/applicationId = "co.metrozero.elmetro"/applicationId = "co.metrozero.elmetro3d"/' android/app/build.gradle.kts
-          sed -i 's#<string name="app_name">El Metro</string>#<string name="app_name">El Metro 3D</string>#' android/app/src/main/res/values/strings.xml
-          grep -q 'applicationId = "co.metrozero.elmetro3d"' android/app/build.gradle.kts
-          grep -q '<string name="app_name">El Metro 3D</string>' android/app/src/main/res/values/strings.xml
-
       - name: Construir APK
         run: |
-          args=(-Pelmetro.distDir=../dist/3d)
+          args=(-Pelmetro.distDir=../dist/3d -Pelmetro.applicationId=co.metrozero.elmetro3d "-Pelmetro.appName=El Metro 3D")
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then args+=("-Pelmetro.versionName=${GITHUB_REF_NAME#v}"); fi
           tools/apk.sh "${args[@]}"
           mv dist/el-metro.apk dist/el-metro-3d.apk
