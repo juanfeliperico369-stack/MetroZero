@@ -41,4 +41,4 @@
 | Pedido | Qué se hará | Estado |
 |---|---|---|
 | Prueba completa | `node tools/test.mjs 100`, auditoría de jugabilidad, medición 3D | No completado |
-| Publicar | `gh-pages`: raíz (Original), `/edicion-claude/` y `/3d/`; APK de cada edición; anuncio en `.ai-coord/buzon/` antes | No completado |
+| Publicar | 3.18.0 en `gh-pages` (25‑dic): raíz (Original), `/edicion-claude/` y las APK de las dos ediciones (release `v3.18.0`); `/3d/` la publica su flujo. Se repite con cada versión | Completado (3.18.0) |

@@ -1645,3 +1645,7 @@ Base: HTML único, mapa real, red completa, puzles (Despacho, Alimentadores, Met
 
 ## 22‑dic‑2026 · Fase 0 del ecosistema
 - La 3.18.0 (calendario real, primer viaje y Edición Claude) unida a `main` con los PR #32 a #36 y las skills compartidas. `node tools/test.mjs 100`: 0 errores. Relevo común: `motorcity/docs/RELEVO-ECOSISTEMA-22DIC.md`.
+
+## 25‑dic‑2026 · La 3.18.0, publicada
+- Web Original en la raíz de `gh-pages`, Edición Claude en `/edicion-claude/` y las APK de las dos en la release `v3.18.0`. Las dos páginas abren sin errores. `/3d/` no se tocó.
+- En `main` desde el PR #39. La sección EnCicla quedó avisada de lo que falta del PR #43 de BicicletasUno.
