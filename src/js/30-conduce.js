@@ -251,7 +251,7 @@ const Conduce = EM.modes.conduce = {
       G3.traffic(cam, st.t + 1000, line); G3.people(cam, st.t);
       const carL = st.kind === 'metro' ? 22 : st.kind === 'tram' ? 19.5 : K.len, n = st.kind === 'metro' ? 3 : st.kind === 'tram' ? 2 : 1;
       if (tps || st.view === 'cine') for (let k = 0; k < n; k++) { const s = st.s - dir * (k * (carL + 1) + carL / 2), q = NET.at(line.P, s), zq = this.zLine(line, s), a = q.a + (dir < 0 ? Math.PI : 0);   // 3.0 · tu tren con la paleta de la línea (28-taller-sistema.js)
-        if (!((st.kind === 'metro' || st.kind === 'tram') && EM.taller && EM.taller.dibujaSistema && EM.taller.dibujaSistema(st.kind === 'tram' ? 'tranvia' : 'metro', line.color, q.x, zq, q.y, a, { largo: carL, panto: k === 0, puntas: k === 0 ? [1] : k === n - 1 ? [-1] : [] }))) G3.vehicle(q.x, zq, q.y, a, carL, st.kind, col);
+        if (!((st.kind === 'metro' || st.kind === 'tram') && EM.taller && EM.taller.dibujaSistema && EM.taller.dibujaSistema(st.kind === 'tram' ? 'tranvia' : 'metro', EM.libreaCol(line.color), q.x, zq, q.y, a, { largo: carL, panto: k === 0, puntas: k === 0 ? [1] : k === n - 1 ? [-1] : [] }))) G3.vehicle(q.x, zq, q.y, a, carL, st.kind, rgb(EM.libreaCol(line.color)));
         else if (k === 0) { const u = st.kind === 'tram' ? carL * .1 - .2 : carL * .3 - .25; EM.taller.chispa(q.x + Math.cos(a) * u, zq + (st.kind === 'tram' ? 4.6 : 5.05), q.y + Math.sin(a) * u, a, st.t, Mundo.weather().rain); } }
       for (const sg of st.sig) { if (!sg.seen || sg.done) continue; const q = NET.at(line.P, sg.s, dir * 3.6), zq = this.zLine(line, sg.s); G.box(q.x, zq, q.y, 0, .35, .35, 5, [.2, .2, .22]); G.box(q.x, zq + 5, q.y, 0, .8, .8, 1.6, sg.on ? [1, .23, .18] : [.22, .9, .48]); }
       for (const L of st.lights) { const q = NET.at(line.P, L.s, dir * 6), zq = this.zLine(line, L.s), ls = this.lightState(L, st.t); G.box(q.x, zq, q.y, 0, .3, .3, 5, [.2, .2, .22]); G.box(q.x, zq + 5, q.y, 0, .7, .7, 1.4, ls === 'g' ? [.22, .9, .48] : ls === 'y' ? [1, .76, .23] : [1, .23, .18]); }
@@ -419,7 +419,7 @@ const Conduce = EM.modes.conduce = {
       q(a[2], a[3], b[3], b[2], night ? '#7d8288' : '#dfe3e6');
       q(a[0], a[2], b[2], b[0], night ? '#5d6166' : Art.shade(body, .85)); q(a[1], a[3], b[3], b[1], night ? '#5d6166' : Art.shade(body, .78));
     }
-    const r = segs[segs.length - 1]; if (r.every(p => p)) { const wpx = Math.abs(r[0].x - r[1].x), by = (r[0].y + r[1].y) / 2; Art.vehicleBack(g, (r[0].x + r[1].x) / 2, by, wpx, line.color, st.kind, st.lev < 0 || st.v < .1); }
+    const r = segs[segs.length - 1]; if (r.every(p => p)) { const wpx = Math.abs(r[0].x - r[1].x), by = (r[0].y + r[1].y) / 2; Art.vehicleBack(g, (r[0].x + r[1].x) / 2, by, wpx, EM.libreaCol(line.color), st.kind, st.lev < 0 || st.v < .1); }
   },
   /* cabina (1a persona): marco, tablero, velocímetro y el tinto que no debe regarse */
   drawCab(g, st, W, H, K, line, night) {
@@ -465,7 +465,7 @@ const Conduce = EM.modes.conduce = {
     for (const s of line.st) { const q = S(s.x, s.y); g.fillStyle = '#fff'; g.strokeStyle = PAL.negro; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, pan ? 4 : 7, 0, TAU); g.fill(); g.stroke(); if (pan || k > .4) { g.fillStyle = PAL.negro; g.font = '700 ' + (pan ? 11 : 13) + 'px Cuerpo, sans-serif'; g.fillText(s.name, q.x + 9, q.y - 6); } }
     for (const L of st.lights) { const q = NET.at(line.P, L.s), s = S(q.x, q.y); g.fillStyle = this.lightState(L, st.t) === 'g' ? '#38e07b' : '#ff3b2f'; g.fillRect(s.x - 3, s.y - 3, 6, 6); }
     const len = Math.max(pan ? 10 : 8, K.len * k), c = NET.at(line.P, st.s - st.dir * K.len / 2), sp = S(c.x, c.y);
-    Art.topVehicle(g, sp.x, sp.y, c.a + (st.dir < 0 ? Math.PI : 0), len, Math.max(5, 3.2 * k), line.color, st.kind);
+    Art.topVehicle(g, sp.x, sp.y, c.a + (st.dir < 0 ? Math.PI : 0), len, Math.max(5, 3.2 * k), EM.libreaCol(line.color), st.kind);
     if (pan) { g.strokeStyle = PAL.rojo; g.lineWidth = 2; g.beginPath(); g.arc(sp.x, sp.y, 12 + 4 * Math.sin(st.t * 5), 0, TAU); g.stroke(); }
     this.drawMiniHud(g, st, W, H, K);
   },

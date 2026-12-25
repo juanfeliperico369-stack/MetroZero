@@ -18,7 +18,7 @@
   const mount0 = L.mount, step0 = L.step;
   L.mount = function (st) {
     const r = mount0.apply(this, arguments);
-    if (!st.auto && !st.trama && !EM.headless && PV.toca()) {
+    if (!st.auto && !st.trama && !st.mis && !EM.headless && PV.toca()) {
       let best = null, bd = 1e9; for (const h of NET.stations) { const d = Math.hypot(h.x - st.x, h.y - st.y); if (d > 30 && d < bd) { bd = d; best = h; } }
       if (best) { st._primV = { paso: 0, est: best, dEst: bd, km: 0, t: 0 }; setTimeout(() => { if (st._primV) this.msg(st, PASOS[0][0] + ' (' + best.name + ')', 'b'); }, 1200); }
     }
