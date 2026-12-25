@@ -234,7 +234,7 @@ const VC = EM.vcity = {
       // si no hay nada armado, el nivel más lejano se arma al momento (imagen de casillas y avenidas: pocos ms) y se usa de relleno
       if (!c && j === this.L.length - 1) { c = this.trozo(L2, kx, ky); this.cache[j].set(kx * 4096 + ky, c); while (this.cache[j].size > L2.max) this.cache[j].delete(this.cache[j].keys().next().value); }
       if (c) { const n2 = (c.width - 2) / r; g.drawImage(c, 1 + (cx - kx * r) * n2, 1 + (cy - ky * r) * n2, n2, n2, sx, sy, sw, sh); return; } }
-    g.fillStyle = '#d3cdc0'; g.fillRect(sx, sy, sw, sh);
+    g.fillStyle = '#d6d0c2'; g.fillRect(sx, sy, sw, sh);
   },
   /* un trozo con su nivel de detalle */
   trozo(L, cx, cy) {
@@ -269,11 +269,11 @@ const VC = EM.vcity = {
     const tx0 = Math.floor(X0 / TM) - 1, ty0 = Math.floor(Y0 / TM) - 1, TN = Math.ceil(S / TM) + 3, H = TM / 2, MS = this.MS;
     const tiles = new Uint8Array(TN * TN); for (let j = 0; j < TN; j++) for (let i = 0; i < TN; i++) tiles[j * TN + i] = MAP.tile(tx0 + i, ty0 + j);
     if (lod === 2) {   // de muy lejos (4 px por casilla): la imagen de casillas ampliada con suavizado, sin figuras
-      const sm = mkCanvas(TN, TN), sg = sm.getContext('2d'), im = sg.createImageData(TN, TN), base = [211, 205, 192];
+      const sm = mkCanvas(TN, TN), sg = sm.getContext('2d'), im = sg.createImageData(TN, TN), base = [214, 208, 194];
       for (let i = 0; i < TN * TN; i++) { const c = this.RGB[tiles[i]] || base, j = (Math.floor(i / TN) * TN + i % TN) * 4, x = (tx0 + i % TN + .5) * TM, y = (ty0 + Math.floor(i / TN) + .5) * TM, e = MAP.elevM(x, y), sh = clamp(1 + (MAP.elevM(x - 40, y - 40) - e) * .008, .7, 1.2); im.data[j] = clamp(c[0] * sh, 0, 255); im.data[j + 1] = clamp(c[1] * sh, 0, 255); im.data[j + 2] = clamp(c[2] * sh, 0, 255); im.data[j + 3] = 255; }
       sg.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; const ts = TM * sc; g.drawImage(sm, (tx0 * TM - X0) * sc, (ty0 * TM - Y0) * sc, TN * ts, TN * ts); return;
     }
-    g.fillStyle = '#d3cdc0'; g.fillRect(0, 0, n, n);   // piso urbano (andenes, patios y antejardines)
+    g.fillStyle = '#d6d0c2'; g.fillRect(0, 0, n, n);   // piso urbano (andenes, patios y antejardines)
     g.setTransform(sc, 0, 0, sc, -X0 * sc, -Y0 * sc); g.lineJoin = 'round';
     // forma de una clase de suelo. Con suave, el campo se difumina (3×3 binomial) y el borde pasa por donde vale ½: esquinas redondas;
     // lo que queda muy chico para el campo difuminado (una o dos casillas) se pinta como cuadro de esquinas redondas
@@ -299,15 +299,16 @@ const VC = EM.vcity = {
     capa(v => v === TT.MOUNT || v === TT.LAND, '#4a7a42', '#3d6838', 3, true);
     capa(v => v === TT.GRASS || v === TT.CANAL, '#7caa5c', '#5f8f48', 1.6, true);
     if (lod === 2) { capa(v => v === TT.BRICK, '#c4a08a', null, 0, true); capa(v => v === TT.BLDG, '#a8a6a4', null, 0, true); }   // de lejos, la trama de casas y edificios
+    if (lod < 2 && !es3D && this.manzana) this.manzana(g, X0, Y0, S, lod);
     capa(v => v === TT.PLAZA, '#dbd0b6', '#b9ab8c', 1, true);
     capa(v => v === TT.DEPOT, '#8a8070', '#6f665a', 1, true);
-    capa(v => v === TT.WATER, '#3884b6', '#969286', 5, false);   // el agua sin difuminar: un cauce de una casilla no se corta
+    capa(v => v === TT.WATER, '#528684', '#b9b4a6', 5.5, false);   // el agua sin difuminar: un cauce de una casilla no se corta
     // monte: copas de árbol sobre el dosel (cerca), y brillos del agua
     if (lod === 0) {
       for (let j = 1; j < TN - 1; j++) for (let i = 1; i < TN - 1; i++) {
         const v = tiles[j * TN + i], X = tx0 + i, Y = ty0 + j;
         if (v === TT.MOUNT || v === TT.LAND) for (let q = 0; q < 3; q++) { const x = (X + .15 + h2(X, Y, 30 + q) * .7) * TM, y = (Y + .15 + h2(X, Y, 40 + q) * .7) * TM, r = 3.2 + h2(X, Y, 20 + q) * 3; g.fillStyle = 'rgba(20,40,22,.35)'; g.beginPath(); g.arc(x + r * .4, y + r * .45, r, 0, TAU); g.fill(); g.fillStyle = ['#3f7a3a', '#4b8640', '#3a7246', '#56883c'][(h2(X, Y, 50 + q) * 4) | 0]; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.fillStyle = 'rgba(160,200,110,.35)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .45, 0, TAU); g.fill(); }
-        else if (v === TT.WATER && h2(X, Y, 61) < .5) { const x = (X + h2(X, Y, 62)) * TM, y = (Y + h2(X, Y, 63)) * TM; g.strokeStyle = 'rgba(220,240,255,.45)'; g.lineWidth = .5; g.beginPath(); g.moveTo(x - 2.5, y); g.quadraticCurveTo(x, y - 1, x + 2.5, y); g.stroke(); }
+        else if (v === TT.WATER && h2(X, Y, 61) < .5) { const x = (X + h2(X, Y, 62)) * TM, y = (Y + h2(X, Y, 63)) * TM; g.strokeStyle = 'rgba(225,240,228,.4)'; g.lineWidth = .5; g.beginPath(); g.moveTo(x - 2.5, y); g.quadraticCurveTo(x, y - 1, x + 2.5, y); g.stroke(); }
       }
     }
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -317,7 +318,7 @@ const VC = EM.vcity = {
       if (any) { shg.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(sh, 0, 0, TN, TN, dx + ts / 2, dy + ts / 2, TN * ts, TN * ts); } }
     // quebradas: canal de concreto y lámina de agua entre los centros de sus casillas, dentro de su retiro verde
     g.setTransform(sc, 0, 0, sc, -X0 * sc, -Y0 * sc); g.lineCap = g.lineJoin = 'round';
-    for (const [col, lw] of [['#989286', 4.2], ['#3f8fc4', 2.6]]) {
+    for (const [col, lw] of [['#989286', 4.2], ['#6aa09a', 2.6]]) {
       g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
       for (let j = 1; j < TN - 1; j++) for (let i = 1; i < TN - 1; i++) { if (tiles[j * TN + i] !== TT.CANAL) continue; const x = (tx0 + i + .5) * TM, y = (ty0 + j + .5) * TM; let solo = 1;
         for (const [a, b] of [[1, 0], [0, 1], [1, 1], [-1, 1]]) { const u = tiles[(j + b) * TN + i + a]; if (u === TT.CANAL || u === TT.WATER) { if (a && b && (tiles[j * TN + i + a] === TT.CANAL || tiles[(j + b) * TN + i] === TT.CANAL)) continue; g.moveTo(x, y); g.lineTo(x + a * TM, y + b * TM); solo = 0; } }
@@ -415,7 +416,7 @@ const VC = EM.vcity = {
     if (lod === 1) this.edifLejos(g, B, ob, cv);   // de lejos: casas en lote por color, edificios uno por uno
     else for (const b of B) { if (b.hito) this.hito(g, b.hito, lod, cv); else this.dibEd(g, b, sc); }
     // copas de los árboles (encima de su sombra; los guayacanes florecen amarillo o rosado)
-    { const cop = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];   // copas por color, en cuatro pasadas
+    if (this.arboles) this.arboles(g, T, lod); else { const cop = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];   // copas por color, en cuatro pasadas
       for (let q = 0; q < T.length; q += 2) { const A = T[q], i = T[q + 1], x = A[i], y = A[i + 1], r = A[i + 2], fl = A[i + 3], c = fl ? (h2(x | 0, y | 0, 5) < .5 ? 2 : 3) : 1; cop[0].moveTo(x + r, y - 1.6); cop[0].arc(x, y - 1.6, r, 0, TAU); const r2 = r * .74, cx = x - r * .2, cy = y - 1.6 - r * .25; cop[c].moveTo(cx + r2, cy); cop[c].arc(cx, cy, r2, 0, TAU); }
       ['#2f5b2f', '#4f8a45', '#f0c13a', '#e78bb8'].forEach((c, i) => { g.fillStyle = c; g.fill(cop[i]); }); }
     // luces de ventanas para la noche (capa aparte, se arma cuando hace falta)

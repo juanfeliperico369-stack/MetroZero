@@ -99,7 +99,7 @@ Object.assign(VC, {
       }
       case 'palacio': {   // Palacio de la Cultura: piedra en franjas blancas y negras, pináculos y cúpula central
         const Q = H.P[0];
-        this.muros(g, Q, 0, h, '#f0ece2', (ax, ay, bx, by, z0, z1) => { g.strokeStyle = 'rgba(34,34,38,.8)'; g.lineWidth = .45; g.beginPath(); for (let z = 1.2; z < z1; z += 2.2) { g.moveTo(ax, ay - z * ob); g.lineTo(bx, by - z * ob); } g.stroke(); if (fino) this.ventanas(g, ax, ay, bx, by, z0, z1, 6, 'rgba(20,30,50,.55)', .8, [1, 2.6]); });
+        this.muros(g, Q, 0, h, '#f4f0e6', (ax, ay, bx, by, z0, z1) => { const L2 = Math.hypot(bx - ax, by - ay), nq = Math.max(1, Math.round(L2 / 2.4)), dq = 2.4; g.fillStyle = 'rgba(38,38,44,.86)'; g.beginPath(); for (let z = 0, f = 0; z < z1 - .5; z += dq, f++) for (let i = f % 2; i < nq; i += 2) { const x1 = ax + (bx - ax) * i / nq, y1 = ay + (by - ay) * i / nq, x2 = ax + (bx - ax) * (i + 1) / nq, y2 = ay + (by - ay) * (i + 1) / nq, zt = Math.min(z1, z + dq); g.moveTo(x1, y1 - z * ob); g.lineTo(x2, y2 - z * ob); g.lineTo(x2, y2 - zt * ob); g.lineTo(x1, y1 - zt * ob); g.closePath(); } g.fill(); if (fino) this.ventanas(g, ax, ay, bx, by, z0, z1, 6, 'rgba(20,30,50,.55)', .8, [1, 2.6]); });
         this.techo(g, Q, h, '#6b6e75'); contorno(Q, h);
         for (let i = 0; i < Q.length; i += 2) { const x = Q[i], y = Q[i + 1], T = this.cuadro(x, y, 0, -.9, .9, -.9, .9); this.piramide(g, T, h, h + 5, x, y, '#3a3d44'); }
         this.cupula(g, H.cx, H.cy, h, 7, '#55595f'); L.push([H.cx, H.cy - h * ob * .5, 8, h]); break;
