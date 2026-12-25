@@ -10,7 +10,7 @@
   - arreglos: trancones que no se resolvían, choques inevitables en Despacho, niveles imposibles de Alimentadores, Metroplús y Tu red.
 - **Guardado:** `camp`, `neg`, `gestor` y `guia` con valor por defecto; `elmetro.v1` no se rompe.
 - **Herramientas nuevas:** `test-campana.mjs`, `simular-negocio.mjs`, `paquetes.mjs`, `historia.mjs`.
-- **Probado:** @@PRUEBAS@@
+- **Probado:** el bot gana los 100 niveles; 100 partidas al azar (288 041 pasos) con 0 errores; el guía completa la línea A; las APK y los paquetes llevan el mismo juego que la web.
 - **Falta:** las cuentas de las tiendas, la historia en los otros diez idiomas, probar los paquetes en Windows y Mac, iOS, y publicar la página (sigue en 3.18.0).
 
 ## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
