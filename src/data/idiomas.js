@@ -695,4 +695,44 @@ Conecten los celulares a la misma red Wi‑Fi o al punto de acceso de uno de ell
 Sube la palanca o toca ▲ / ⏫ para salir de Niquía~Push the lever up or tap ▲ / ⏫ to set off
 Mantén ACELERAR o toca ⏫ Crucero para arrancar desde U. de M.~Hold ACCELERATE or tap ⏫ Cruise to set off
 Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.~An independent game made in Medellín, for all ages. It is supported by ads, optional purchases and donations. It is not an official product of the Medellín Metro or EnCicla.
+¿Le muestro las estaciones?~Shall I show you the stations?
+Muéstreme~Show me
+Escoger línea~Choose a line
+Ahora no~Not now
+Vamos para allá. Siga la flecha.~Let's go there. Follow the arrow.
+Voy~On my way
+En tren~By train
+Cuénteme~Tell me
+La que sigue~Next one
+Otra~Another
+Gracias~Thank you
+Esta también tiene cuento.~This one has a story too.
+Línea completa: +# 🎫~Line complete: +# 🎫
+Sello nuevo: +# 🎫~New stamp: +# 🎫
+¿Quién te acompaña?~Who walks with you?
+Las estaciones~The stations
+La memoria del valle~The memory of the valley
+Historia, arte y cultura de Medellín, sin dejar a nadie por fuera.~History, art and culture of Medellín, leaving nobody out.
+Caminar sin guía~Walk without a guide
+El guía y la memoria~The guide and the memory
+Alguien camina contigo, te muestra cada estación y te cuenta la historia, el arte y la cultura de Medellín.~Someone walks with you, shows you every station and tells you about Medellín's history, art and culture.
+Mensajera en bici. Sabe de la calle, la música y los muros.~Bike messenger. Knows the streets, the music and the walls.
+Condujo el primer tren. Se sabe cada curva.~Drove the first train. Knows every curve.
+Vende arepas y conoce a la gente de cada loma.~Sells arepas and knows the people on every hill.
+Del Puesto de Control. Fechas, planos y verdades.~From the Control Room. Dates, plans and truths.
+Pasaporte · # estaciones · # de # memorias~Passport · # stations · # of # memories
+Bájate primero~Get off first
+Yo voy con usted. Si se cansa, dice. ¿Le muestro las estaciones?~I'm coming with you. Say so if you get tired. Shall I show you the stations?
+Mire arriba, que la ciudad también queda allá. ¿Le muestro las estaciones?~Look up: the city is up there too. Shall I show you the stations?
+Por aquí hago entregas. Le muestro. ¿Le muestro las estaciones?~I make deliveries around here. I'll show you. Shall I show you the stations?
+Venga con calma. El tren espera, la prisa no. ¿Le muestro las estaciones?~Take it easy. The train waits; hurry doesn't. Shall I show you the stations?
+Treinta años pasando por aquí y todavía miro. ¿Le muestro las estaciones?~Thirty years passing by and I still look. Shall I show you the stations?
+Le presento la red como me la presentaron a mí: a pie. ¿Le muestro las estaciones?~I'll introduce the network the way I met it: on foot. Shall I show you the stations?
+Camine, mijo, que esto se conoce despacio. ¿Le muestro las estaciones?~Come on, dear, you get to know this place slowly. Shall I show you the stations?
+Aquí cada puerta tiene su cuento. ¿Le muestro las estaciones?~Every door here has its story. Shall I show you the stations?
+Si le da hambre, avise. Eso también es patrimonio. ¿Le muestro las estaciones?~If you get hungry, tell me. That's heritage too. Shall I show you the stations?
+Primero el dato. Después la opinión. ¿Le muestro las estaciones?~First the fact. Then the opinion. Shall I show you the stations?
+Esta ciudad se explica mejor desde una estación. ¿Le muestro las estaciones?~This city is best explained from a station. Shall I show you the stations?
+Apunte, que no repito. ¿Le muestro las estaciones?~Take notes; I don't repeat myself. Shall I show you the stations?
+Pasaporte · # estación · # de # memorias~Passport · # station · # of # memories
 ` };
