@@ -142,6 +142,7 @@ function railMode(cfg) {
           for (const o of st.ents) { if (o === e) continue; const q = Rail.pos(st, o), dx = q.x - me.x, dy = q.y - me.y, d2 = dx * dx + dy * dy; if (d2 < .5 && (dx * Math.cos(me.a) + dy * Math.sin(me.a)) > .05) { block = true; break; } }
           if (block) { e.w += dt; if (e.w < 2.5) continue; } else e.w = 0;
         }
+        if (e.alto > 0) { e.alto -= dt; continue; }   /* 4.0: el tren que el jugador detuvo espera */
         e.p += v;
         if (e.p < .35) e.to = Rail.route(st, e.i, e.from);
         while (e.p >= 1 && !e.gone) {
@@ -166,12 +167,15 @@ function railMode(cfg) {
       const ex = st.ex.find(x => x.i === j), p = Rail.pos(st, e), ok = ex && ex.col === e.col;
       if (ok) {
         st.delivered++; st.combo++; const pts = 100 + Math.min(10, st.combo) * 10; st.score += pts; st.fx.push({ k: 'pts', x: p.x, y: p.y, t: 1, s: '+' + pts }); this.sfx(st, 'coin');
-        if (cfg.alim) { ex.got++; if (ex.got >= ex.cap) { ex.got = 0; st.score += 150; st.fx.push({ k: 'pts', x: p.x, y: p.y - .6, t: 1.4, s: '¡Tren lleno! +150' }); const n = st.pal.length; let c = this.rnd(st) % n; if (c === ex.col) c = (c + 1) % n; ex.col = c; this.sfx(st, 'star'); } }
-      } else { st.wrong++; st.combo = 0; const fair = !cfg.alim || st.ex.some(x => x.col === e.col); if (fair) st.lives--; st.fx.push({ k: 'bad', x: p.x, y: p.y, t: 1.2, s: fair ? (cfg.alim ? 'Estación equivocada' : 'Andén equivocado') : 'Sin destino' }); this.sfx(st, 'bad'); }
+        if (cfg.alim) { ex.got++; if (ex.got >= ex.cap) { ex.got = 0; st.score += 150; st.fx.push({ k: 'pts', x: p.x, y: p.y - .6, t: 1.4, s: '¡Tren lleno! +150' }); const n = st.pal.length; let c = this.rnd(st) % n; if (c === ex.col) c = (c + 1) % n; ex.col = c; this.sfx(st, 'star'); for (const o of st.ents) if (!o.gone && o !== e) { const R = Rail.reach(st, o.i, o.from); o.sd = !st.ex.some(x => x.col === o.col && R.has(x.i)); } } }
+      } else { st.wrong++; st.combo = 0; const fair = !cfg.alim || (!e.sd && st.ex.some(x => x.col === e.col)); if (fair) st.lives--; st.fx.push({ k: 'bad', x: p.x, y: p.y, t: 1.2, s: fair ? (cfg.alim ? 'Estación equivocada' : 'Andén equivocado') : 'Sin destino' }); this.sfx(st, 'bad'); }
     },
     crash(st, a, b) { const p = Rail.pos(st, a); st.crashes++; st.lives--; st.combo = 0; st.fx.push({ k: 'boom', x: p.x, y: p.y, t: 1 }); this.sfx(st, 'crash'); if (Game.st === st && !EM.headless) vib(150); },
     sfx(st, k) { if (!EM.headless && (Game.st === st || Game.st2 === st)) Snd.play(k); },
-    act(st, a) { if (!a || a.k !== 'sw') return; const w = st.sw[a.i]; if (!w || w.merge) return; w.s = 1 - w.s; this.sfx(st, 'switch'); },
+    /* 4.0 · dónde estará un vehículo dentro de un rato con las agujas como están */
+    luego(st, e, dist) { const q = { i: e.i, from: e.from, to: e.to, p: e.p + dist }; while (q.p >= 1) { const j = Rail.next(st, q.i, q.to); if (j < 0 || !(st.mask[j] & OPP[q.to]) || st.kind[j] === 3) return null; q.i = j; q.from = OPP[q.to]; q.p -= 1; q.to = Rail.route(st, j, q.from); } return Rail.pos(st, q); },
+    choca(st, a, b, qa, qb) { for (let t = 0; t <= 2.4; t += .15) { const p = this.luego(st, a, st.speed * Math.max(0, t - qa)), q = this.luego(st, b, st.speed * Math.max(0, t - qb)); if (!p || !q) return false; if ((p.x - q.x) ** 2 + (p.y - q.y) ** 2 < .36) return true; } return false; },
+    act(st, a) { if (a && a.k === 'alto' && !cfg.alim) { const e = st.ents.find(e => e.id === a.id); if (e) { e.alto = e.alto > 0 ? 0 : 1.6; this.sfx(st, 'tap'); } return; } if (!a || a.k !== 'sw') return; const w = st.sw[a.i]; if (!w || w.merge) return; w.s = 1 - w.s; this.sfx(st, 'switch'); },
     result(st) { const frac = st.lives / (this.LV[st.idx].lives || 3); return { done: st.done, win: st.win, score: st.score, stars: st.win ? starsOf(frac * .9 + .1) : 0, lines: [[cfg.unit, st.delivered + ' / ' + st.goal], ['Vidas', '♥'.repeat(Math.max(0, st.lives))], ['Choques', st.crashes], ['Errores', st.wrong]], fact: this.LV[st.idx].f || '' }; },
     hud(st) { return [[cfg.icon, st.delivered + '/' + st.goal], ['♥', Math.max(0, st.lives)], ['★', fmt(st.score)]]; },
     /* ---------- vista ---------- */
@@ -179,6 +183,7 @@ function railMode(cfg) {
     pointer(st, type, x, y, vp) {
       if (type !== 'down' || st.done) return null; const G = this.geo(st, vp), gx = (x - G.ox) / G.cs, gy = (y - G.oy) / G.cs; let best = null, bd = .95;
       for (const i of st.swl) { const cx = i % st.W + .5, cy = (i / st.W | 0) + .5, d = Math.hypot(cx - gx, cy - gy); if (d < bd) { bd = d; best = i; } }
+      if (!cfg.alim) { let t = null, td = Math.min(.8, bd); for (const e of st.ents) { const p = Rail.pos(st, e), d = Math.hypot(p.x - gx, p.y - gy); if (d < td) { td = d; t = e; } } if (t) return { k: 'alto', id: t.id }; }
       return best == null ? null : { k: 'sw', i: best };
     },
     draw(g, st, vp) {
@@ -210,6 +215,7 @@ function railMode(cfg) {
       for (const ex of st.ex) { const x = ex.i % st.W, y = ex.i / st.W | 0, c = st.pal[ex.col]; g.fillStyle = PAL.negro; g.fillRect(X(x + .08), Y(y + .12), cs * .84, cs * .8); g.fillStyle = c; g.fillRect(X(x + .14), Y(y + .18), cs * .72, cs * .68); g.fillStyle = '#fff'; g.font = '700 ' + (cs * .4) + 'px Titulos, sans-serif'; g.fillText(st.lab[ex.col], X(x + .5), Y(y + .5)); if (cfg.alim) { for (let k = 0; k < ex.cap; k++) { g.fillStyle = k < ex.got ? '#fff' : 'rgba(0,0,0,.35)'; g.fillRect(X(x + .2 + k * .22), Y(y + .74), cs * .16, cs * .08); } } }
       for (const sp of st.sp) { const x = sp.i % st.W, y = sp.i / st.W | 0; g.fillStyle = PAL.negro; g.beginPath(); g.arc(X(x + .5), Y(y + .62), cs * .4, Math.PI, TAU); g.lineTo(X(x + .9), Y(y + .9)); g.lineTo(X(x + .1), Y(y + .9)); g.fill(); g.fillStyle = T.portal; g.beginPath(); g.arc(X(x + .5), Y(y + .66), cs * .28, Math.PI, TAU); g.lineTo(X(x + .78), Y(y + .9)); g.lineTo(X(x + .22), Y(y + .9)); g.fill(); }
       // vehículos
+      for (const e of st.ents) if (e.alto > 0) { const p = Rail.pos(st, e); g.strokeStyle = PAL.rojo; g.lineWidth = Math.max(3, cs * .08); g.beginPath(); g.arc(X(p.x), Y(p.y), cs * .5, -Math.PI / 2, -Math.PI / 2 + TAU * clamp(e.alto / 1.6, 0, 1)); g.stroke(); }
       for (const e of st.ents) { const p = Rail.pos(st, e), c = st.pal[e.col]; g.save(); g.translate(X(p.x), Y(p.y)); g.rotate(p.a); const L = cs * (cfg.alim ? .52 : .7), Wd = cs * (cfg.alim ? .34 : .36); g.fillStyle = PAL.negro; g.fillRect(-L / 2 - 2, -Wd / 2 - 2, L + 4, Wd + 4); g.fillStyle = cfg.alim ? '#f4f1ea' : c; g.fillRect(-L / 2, -Wd / 2, L, Wd); if (cfg.alim) { g.fillStyle = c; g.fillRect(-L / 2, -Wd * .18, L, Wd * .36); } else { g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(L * .22, -Wd * .3, L * .16, Wd * .6); } g.restore(); g.fillStyle = cfg.alim ? PAL.negro : '#fff'; g.font = '700 ' + (cs * .24) + 'px Titulos, sans-serif'; g.fillText(st.lab[e.col], X(p.x), Y(p.y)); }
       // efectos
       for (const f of st.fx) { const a = clamp(f.t, 0, 1); if (f.k === 'boom') { g.fillStyle = 'rgba(255,106,61,' + a + ')'; g.beginPath(); g.arc(X(f.x), Y(f.y), cs * (1.2 - a * .6), 0, TAU); g.fill(); g.fillStyle = 'rgba(255,230,120,' + a + ')'; g.beginPath(); g.arc(X(f.x), Y(f.y), cs * (.7 - a * .4), 0, TAU); g.fill(); } else { g.fillStyle = f.k === 'bad' ? PAL.rojo : T.txt; g.font = '700 ' + (cs * .32) + 'px Titulos, sans-serif'; g.fillText(f.s, X(f.x), Y(f.y - (1 - a) * .8)); } }
@@ -219,6 +225,7 @@ function railMode(cfg) {
     },
     /* bot: orienta cada aguja hacia el color del vehículo que se acerca */
     ai(st) {
+      if (!cfg.alim) for (let a = 0; a < st.ents.length; a++) for (let b = a + 1; b < st.ents.length; b++) { const A = st.ents[a], B = st.ents[b], qa = A.alto > 0 ? A.alto : 0, qb = B.alto > 0 ? B.alto : 0; if (!this.choca(st, A, B, qa, qb)) continue; const libre = (e, o, qo) => !(e.alto > 0) && !this.choca(st, e, o, 1.6, qo) && !st.ents.some(z => z !== e && z !== o && this.choca(st, e, z, 1.6, z.alto > 0 ? z.alto : 0)); if (libre(B, A, qa)) return { k: 'alto', id: B.id }; if (libre(A, B, qb)) return { k: 'alto', id: A.id }; }
       for (const i of st.swl) {
         const sw = st.sw[i]; let best = null, bd = 9;
         for (const e of st.ents) { const p = Rail.pos(st, e), d = Math.hypot(p.x - (i % st.W + .5), p.y - ((i / st.W | 0) + .5)); if (d < bd && d < 2.2) { const ahead = e.i === i ? e.p < .35 : Rail.next(st, e.i, e.to) === i; if (ahead) { bd = d; best = e; } } }
@@ -233,7 +240,7 @@ function railMode(cfg) {
 }
 EM.modes.despacho = railMode({
   id: 'despacho', name: 'Despacho', sub: 'Puesto de Control · agujas', music: 'tension', icon: '🚆', unit: 'Trenes',
-  tip: 'Toca las agujas (círculos) para mandar cada tren al andén de su color y letra. Ojo con los cruces: dos trenes juntos chocan.',
+  tip: 'Toca las agujas (círculos) para mandar cada tren al andén de su color y letra. Ojo con los cruces: dos trenes juntos chocan. Toca un tren para que espere un momento.',
   theme: { bg: '#fbe2c2', grid: 'rgba(20,20,20,.08)', rail: '#141414', rail2: '#fbe2c2', off: 'rgba(20,20,20,.25)', sw: '#fdfbf5', hot: '#E38835', portal: '#1C5C9C', txt: '#141414' },
   LV: [
     { n: 'Patio Bello', s: 'Taller de trenes', W: 5, H: 6, sp: 1, br: 1, ex: 2, goal: 6, v: 1.1, r: 3.4, f: 'Los trenes duermen en los talleres de Bello: allá los lavan, revisan y alistan antes de las 4:30 a. m.' },

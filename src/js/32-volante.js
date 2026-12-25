@@ -238,14 +238,14 @@ const Volante = EM.modes.volante = {
     G3.draw(cam, { hour: st.hourNow, rain: st.rain, escala: .82, suave: true, dyn: G => {
       G3.traffic(cam, st.t + 3000, line); G3.people(cam, st.t);
       // bus del jugador
-      const col = rgb(line.color), zf = this.elev(st.x + c * B.wb * .5, st.y + s * B.wb * .5);
+      const col = rgb(EM.libreaCol(line.color)), zf = this.elev(st.x + c * B.wb * .5, st.y + s * B.wb * .5);
       const fcx = st.x + c * (B.wb + 2.2 - B.len1 / 2), fcy = st.y + s * (B.wb + 2.2 - B.len1 / 2), pitch = Math.atan2(this.elev(st.x + c * 6, st.y + s * 6) - this.elev(st.x - c * 6, st.y - s * 6), 12);
       if (st.view !== 'cab') { G.box(fcx, zf + .4, fcy, st.h, B.len1, B.w, 1.9, col, pitch); G.box(fcx, zf + 2.3, fcy, st.h, B.len1 * .98, B.w * .98, .9, [.12, .2, .28], pitch); G.box(fcx, zf + 3.2, fcy, st.h, B.len1, B.w, .25, [.95, .95, .93], pitch); }
       if (B.len2) { const hx = st.x - c * B.hitch, hy = st.y - s * B.hitch, c2 = Math.cos(st.h2), s2 = Math.sin(st.h2), tx = hx - c2 * B.len2 / 2, ty = hy - s2 * B.len2 / 2, zt = this.elev(tx, ty); G.box(tx, zt + .4, ty, st.h2, B.len2, B.w, 1.9, col); G.box(tx, zt + 2.3, ty, st.h2, B.len2 * .98, B.w * .98, .9, [.12, .2, .28]); G.box(tx, zt + 3.2, ty, st.h2, B.len2, B.w, .25, [.95, .95, .93]); G.box(hx, zt + .5, hy, st.h, 1.2, B.w * .9, 2.6, [.15, .15, .15]); }
       for (const k of st.cars) { const zc = this.elev(k.x, k.y), L = k.kind === 'bus' ? 12 : k.kind === 'moto' ? 2 : 4.4, Wd = k.kind === 'moto' ? .8 : 1.9, Hh = k.kind === 'bus' ? 3 : k.kind === 'moto' ? 1.5 : 1.45; G.box(k.x, zc + .3, k.y, k.a, L, Wd, Hh * .62, rgb(k.col)); G.box(k.x, zc + .3 + Hh * .62, k.y, k.a, L * .55, Wd * .92, Hh * .38, [.15, .22, .3]); }
       for (const gl of this._lightsNear(st)) { const zl = this.elev(gl.x, gl.y), ss = TRAF.state(gl, st.t), ax = Math.abs(c) > Math.abs(s) ? 0 : 1, sc = ss[ax]; G.box(gl.x, zl, gl.y, 0, .3, .3, 5, [.2, .2, .22]); G.box(gl.x, zl + 5, gl.y, 0, .7, .7, 1.4, sc === 'g' ? [.22, .9, .48] : sc === 'y' ? [1, .76, .23] : [1, .23, .18]); }
       // parada siguiente: poste alto del color de la línea
-      const nx = NET.at(line.P, st.stopTgt[st.ni]), zn = this.elev(nx.x, nx.y); G.box(nx.x, zn, nx.y, 0, .6, .6, 9 + Math.sin(st.t * 4), col); G.box(nx.x, zn + 9, nx.y, st.t, 2.2, 2.2, 2.2, [1, .9, .4]);
+      const nx = NET.at(line.P, st.stopTgt[st.ni]), zn = this.elev(nx.x, nx.y); G.box(nx.x, zn, nx.y, 0, .6, .6, 9 + Math.sin(st.t * 4), rgb(line.color)); G.box(nx.x, zn + 9, nx.y, st.t, 2.2, 2.2, 2.2, [1, .9, .4]);
     } });
     // lluvia y limpiaparabrisas
     if (st.rain) { g.strokeStyle = 'rgba(220,235,245,.4)'; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < 80; i++) { const x = (h2(i, 3, 3) * W + st.t * 90) % W, y = (h2(i, 4, 3) * H + st.t * 800 * (1 + h2(i, 5, 3))) % H; g.moveTo(x, y); g.lineTo(x - 3, y + 12); } g.stroke(); }
@@ -262,8 +262,8 @@ const Volante = EM.modes.volante = {
     for (let i = 0; i < st.stops.length; i++) { const sI = line.st[st.stops[i]], p = NET.at(line.P, sI.s), q = S(p.x, p.y), cur = i === st.ni; g.fillStyle = cur ? PAL.mante : '#fff'; g.strokeStyle = PAL.negro; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, cur ? 9 + 3 * Math.sin(st.t * 5) : 6, 0, TAU); g.fill(); g.stroke(); if (!pan || cur) { g.fillStyle = PAL.negro; g.font = '700 12px Cuerpo, sans-serif'; g.fillText(sI.name, q.x + 11, q.y - 8); } if (!pan) for (let j = 0; j < 4; j++) Art.person(g, q.x - 14 + j * 5, q.y + 16, 2, i * 7 + j, false); }
     for (const gl of this._lightsNear(st)) { const q = S(gl.x, gl.y), ss = TRAF.state(gl, st.t); g.fillStyle = PAL.negro; g.fillRect(q.x - 5, q.y - 5, 10, 10); g.fillStyle = ss[0] === 'g' ? '#38e07b' : ss[0] === 'y' ? '#ffc23a' : '#ff3b2f'; g.fillRect(q.x - 4, q.y - 4, 4, 8); g.fillStyle = ss[1] === 'g' ? '#38e07b' : ss[1] === 'y' ? '#ffc23a' : '#ff3b2f'; g.fillRect(q.x, q.y - 4, 4, 8); }
     for (const c of st.cars) { const q = S(c.x, c.y), L = c.kind === 'bus' ? 12 : c.kind === 'moto' ? 2 : 4.4; Art.topVehicle(g, q.x, q.y, c.a, Math.max(4, L * k), Math.max(2.5, (c.kind === 'moto' ? .9 : 1.9) * k), c.col, 'car'); }
-    const c = Math.cos(st.h), s = Math.sin(st.h), f = S(st.x + c * (B.wb + 2.2 - B.len1 / 2), st.y + s * (B.wb + 2.2 - B.len1 / 2)); Art.topVehicle(g, f.x, f.y, st.h, Math.max(10, B.len1 * k), Math.max(5, B.w * k), line.color, 'brt');
-    if (B.len2) { const hx = st.x - c * B.hitch, hy = st.y - s * B.hitch, q = S(hx - Math.cos(st.h2) * B.len2 / 2, hy - Math.sin(st.h2) * B.len2 / 2); Art.topVehicle(g, q.x, q.y, st.h2, Math.max(6, B.len2 * k), Math.max(5, B.w * k), line.color, 'brt'); }
+    const c = Math.cos(st.h), s = Math.sin(st.h), f = S(st.x + c * (B.wb + 2.2 - B.len1 / 2), st.y + s * (B.wb + 2.2 - B.len1 / 2)); Art.topVehicle(g, f.x, f.y, st.h, Math.max(10, B.len1 * k), Math.max(5, B.w * k), EM.libreaCol(line.color), 'brt');
+    if (B.len2) { const hx = st.x - c * B.hitch, hy = st.y - s * B.hitch, q = S(hx - Math.cos(st.h2) * B.len2 / 2, hy - Math.sin(st.h2) * B.len2 / 2); Art.topVehicle(g, q.x, q.y, st.h2, Math.max(6, B.len2 * k), Math.max(5, B.w * k), EM.libreaCol(line.color), 'brt'); }
   },
   /* tablero: velocímetro, flecha GPS, tinto, clima */
   overlay(g, st, W, H, line, B) {

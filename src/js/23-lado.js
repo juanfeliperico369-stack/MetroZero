@@ -7,17 +7,17 @@ const Lado = EM.lado = {
   /* perfil de una polilínea: suelo bajo el recorrido + colinas (0,4–1,6 km) + cordillera (1,6–7 km) al lado más alto */
   prof(key, P) {
     this.cache = this.cache || {}; if (this.cache[key]) return this.cache[key];
-    const st = 20, n = Math.max(2, Math.ceil(P.len / st) + 1), near = new Float32Array(n), mid = new Float32Array(n), far = new Float32Array(n), tile = new Uint8Array(n), urb = new Uint8Array(n), URB = new Set([TT.BRICK, TT.BLDG, TT.ROAD, TT.AVE, TT.AUTO, TT.WALK, TT.PLAZA, TT.STATION, TT.BRIDGE, TT.CICLO]);
+    const st = 20, n = Math.max(2, Math.ceil(P.len / st) + 1), near = new Float32Array(n), mid = new Float32Array(n), far = new Float32Array(n), tile = new Uint8Array(n), zona = new Array(n), urb = new Uint8Array(n), URB = new Set([TT.BRICK, TT.BLDG, TT.ROAD, TT.AVE, TT.AUTO, TT.WALK, TT.PLAZA, TT.STATION, TT.BRIDGE, TT.CICLO]);
     let up = 0; for (let i = 0; i < n; i += 8) { const p = NET.at(P, i * st), sx = -Math.sin(p.a), sy = Math.cos(p.a); up += MAP.elevM(p.x + sx * 2500, p.y + sy * 2500) - MAP.elevM(p.x - sx * 2500, p.y - sy * 2500); }
     const sd = up >= 0 ? 1 : -1;
     for (let i = 0; i < n; i++) {
-      const p = NET.at(P, i * st), sx = -Math.sin(p.a) * sd, sy = Math.cos(p.a) * sd; near[i] = MAP.elevM(p.x, p.y); tile[i] = MAP.tileM(p.x + sx * 30, p.y + sy * 30); urb[i] = URB.has(MAP.tileM(p.x - sx * 14, p.y - sy * 14)) || URB.has(MAP.tileM(p.x + sx * 14, p.y + sy * 14)) ? 1 : 0;
+      const p = NET.at(P, i * st), sx = -Math.sin(p.a) * sd, sy = Math.cos(p.a) * sd; near[i] = MAP.elevM(p.x, p.y); zona[i] = typeof VC !== 'undefined' && VC.zona ? VC.zona(p.x + sx * 60, p.y + sy * 60) : 'mixto'; tile[i] = MAP.tileM(p.x + sx * 30, p.y + sy * 30); urb[i] = URB.has(MAP.tileM(p.x - sx * 14, p.y - sy * 14)) || URB.has(MAP.tileM(p.x + sx * 14, p.y + sy * 14)) ? 1 : 0;
       let m = 0, f = 0; for (const d of [400, 700, 1000, 1300, 1600]) m = Math.max(m, MAP.elevM(p.x + sx * d, p.y + sy * d)); for (const d of [2000, 3000, 4200, 5600, 7000]) f = Math.max(f, MAP.elevM(p.x + sx * d, p.y + sy * d));
       mid[i] = m; far[i] = f;
     }
     // suavizado para siluetas limpias
     const sm = (a, r) => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) { let s = 0, c = 0; for (let j = Math.max(0, i - r); j <= Math.min(a.length - 1, i + r); j++) { s += a[j]; c++; } o[i] = s / c; } return o; };
-    const R = { id: key, n, st, near: sm(near, 1), mid: sm(mid, 3), far: sm(far, 6), tile, urb, side: sd };
+    const R = { id: key, n, st, near: sm(near, 1), mid: sm(mid, 3), far: sm(far, 6), tile, urb, zona, side: sd };
     // capa intermedia (cerros entre la cordillera y las laderas) para el escalonado de siluetas
     const inter = new Float32Array(n); for (let i = 0; i < n; i++) inter[i] = R.far[i] * .6 + R.mid[i] * .4 + Math.sin(i * .045) * 40 + Math.sin(i * .013 + 1) * 60; R.inter = sm(inter, 4);
     let lo = 1e9, hi = -1e9; for (let i = 0; i < n; i++) { lo = Math.min(lo, R.far[i], R.mid[i]); hi = Math.max(hi, R.far[i]); } R.lo = lo; R.hi = hi;
@@ -44,11 +44,11 @@ const Lado = EM.lado = {
         const u = cc * hw, s = (u + hw / 2) / (k * par), yr = yAt(s), x = u - u0;
         for (let r = 0, yy = yBot - rh; yy > yr + rh * .4; r++, yy -= rh) {
           const f = (yBot - yy) / Math.max(8, yBot - yr), hv = h2(cc, r, far ? 63 : 43), xo = ((r * 5) % 3) * hw / 3 - hw / 3, yo = (h2(cc, r, 47) - .5) * rh * .4;
-          const n = vn(cc / (far ? 16 : 10), r / (far ? 9 : 6), far ? 71 : 73), hf = f < .3 ? 1 : f < .62 ? 1 - (f - .3) / .32 : 0, p = clamp((n - .32) * 2.6, 0, 1) * hf * (far ? .55 : .92);
+          const n = vn(cc / (far ? 16 : 10), r / (far ? 9 : 6), far ? 71 : 73), hf = f < .5 ? 1 : f < .86 ? 1 - (f - .5) / .36 : 0, p = clamp((n - .28) * 2.6, 0, 1) * hf * (far ? .78 : .92);
           const X0 = x + xo, Y0 = yy - yTop + yo;
           if (hv < p) {
             const hc = BR[(hv * 997 | 0) % BR.length], cb = this.mix(this.mix(hc, col, tint), [0, 0, 0], night * .6), tall = h2(cc, r, 44) < .22 ? 1 + (h2(cc, r, 48) * 2 | 0) : 0, hh = rh * (1 + tall * .7);
-            if (far) { if (night > .25) { q.fillStyle = this.css(cb); q.fillRect(X0, Y0 - (hh - rh), hw - 1, hh); } }
+            if (far) { q.fillStyle = this.css(cb, night > .25 ? 1 : id === 'inter' ? .85 : .5); q.fillRect(X0, Y0 - (hh - rh), hw - .6, hh * .9); }
             else {
               q.fillStyle = this.css(cb); q.fillRect(X0, Y0 - (hh - rh), hw - 1.5, hh);
               q.fillStyle = this.css(this.mix(this.mix(RF[(hv * 31 | 0) % RF.length], col, tint), [0, 0, 0], night * .6)); q.fillRect(X0 - .5, Y0 - (hh - rh) - rh * .18, hw - .5, rh * .36);
@@ -100,11 +100,12 @@ const Lado = EM.lado = {
     for (let i = 0; i < 4; i++) { const bx = ((h2(i, 7, 1) * W + o.t * (14 + i * 3) - o.s * k * .3) % (W + 80) + W + 80) % (W + 80) - 40, by = H * (.15 + .12 * h2(i, 8, 1)) + Math.sin(o.t * .8 + i) * 8, wv = Math.sin(o.t * 3 + i) * 3; g.strokeStyle = this.css(ink, .7); g.lineWidth = 1.6; g.beginPath(); g.moveTo(bx - 7, by - 2 + wv); g.lineTo(bx, by); g.lineTo(bx + 7, by - 2 + wv); g.stroke(); }
     // suelo cercano (perfil real bajo el recorrido) con casas de ladrillo y árboles
     const Y = e => base - (e - o.z) * k, X = s => cx + (s - o.s) * k * dir;
+    if (this.horizonte) this.horizonte(g, W, H, o, R, sky, cx, Y, X);
     g.fillStyle = this.css(cNear); g.beginPath(); g.moveTo(0, H);
     const s0 = Math.min(o.s - cx / k * dir, o.s + (W - cx) / k * dir), s1 = Math.max(o.s - cx / k * dir, o.s + (W - cx) / k * dir);
     for (let x = 0; x <= W + 4; x += 3) { const s = o.s + (x - cx) / k * dir; g.lineTo(x, Y(this.sample(R.near, R, s))); } g.lineTo(W, H); g.closePath(); g.fill();
     const step = Math.max(6, 14 / Math.max(.2, k));
-    for (let s = Math.floor(s0 / step) * step; s < s1; s += step) {
+    if (this.fila) this.fila(g, o, R, sky, X, Y, s0, s1); else for (let s = Math.floor(s0 / step) * step; s < s1; s += step) {
       const i = clamp(Math.round(s / R.st), 0, R.n - 1), tv = R.tile[i], e = this.sample(R.near, R, s), x = X(s), y = Y(e), hv = h2(s | 0, 7, 3);
       if (tv === TT.BRICK || tv === TT.BLDG) { const bw = (5 + hv * 6) * k, bh = (tv === TT.BLDG ? 12 + hv * 30 : 5 + hv * 6) * k; g.fillStyle = this.css(this.mix(cNear, tv === TT.BRICK ? [.62, .3, .2] : [.55, .58, .62], .45 * sky.day + .15)); g.fillRect(x - bw / 2, y - bh, bw, bh + 2); if (sky.night > .2 && bh > 4) { g.fillStyle = 'rgba(255,214,120,' + sky.night * .8 + ')'; for (let q = 0; q < 3; q++) if (h2(s | 0, q, 5) < .55) g.fillRect(x - bw / 4 + (q % 2) * bw / 3, y - bh * (.3 + q * .2), Math.max(1.5, bw * .14), Math.max(1.5, bw * .14)); } }
       else if ((tv === TT.GRASS || tv === TT.MOUNT) && hv < .6) { const r = (3 + hv * 4) * k; g.fillStyle = this.css(this.mix(cNear, [.15, .3, .18], .4 * sky.day)); g.beginPath(); g.arc(x, y - r * .9, r, 0, TAU); g.fill(); g.fillRect(x - r * .12, y - r * .3, r * .24, r * .4); }
@@ -114,19 +115,20 @@ const Lado = EM.lado = {
     const asph = this.css(this.mix(cNear, [.26, .28, .31], .75)), walk = this.css(this.mix(cNear, [.78, .74, .64], .7)), st0 = Math.floor(s0 / R.st) * R.st;
     for (let s = st0; s < s1; s += R.st) { const i = clamp(Math.round(s / R.st), 0, R.n - 1); if (!R.urb[i]) continue; const x = X(s), x2 = X(s + R.st), y = Y(this.sample(R.near, R, s)); g.fillStyle = asph; g.fillRect(Math.min(x, x2), y + 1.5 * k, Math.abs(x2 - x) + 1, 9 * k); g.fillStyle = walk; g.fillRect(Math.min(x, x2), y, Math.abs(x2 - x) + 1, 1.6 * k); g.fillStyle = 'rgba(255,240,200,.45)'; if (((s / R.st) | 0) % 2 === 0) g.fillRect(Math.min(x, x2) + 2, y + 6 * k, Math.abs(x2 - x) * .5, Math.max(1, .25 * k)); }
     // primer plano urbano: explanada y fachadas cercanas (paralaje 1.25) que enmarcan la escena
-    const fgc = this.css(this.mix(cNear, [.2, .21, .24], .7)), fgb = this.mix(cNear, ink, .55);
+    const mod = !!this.edif, fgc = this.css(mod ? this.mix(this.mix(cNear, [.7, .67, .6], .3 + .45 * sky.day), ink, .5 * sky.night) : this.mix(cNear, [.2, .21, .24], .7)), fgb = this.mix(cNear, ink, .55);
     { const fp = 1.25, fw = Math.max(24, Math.round(16 * k)), Uf = o.s * k * fp, um = dir > 0 ? Uf - cx : Uf + cx - W, tall = H > W * 1.2 ? (H - base) * .5 : 0;
       for (let cc = Math.floor(um / fw) - 1; cc * fw < um + W + fw; cc++) {
         const u = cc * fw, s = (u + fw / 2) / (k * fp), idx = clamp(Math.round(s / R.st), 0, R.n - 1);
         if (!R.urb[idx]) { // monte en primer plano: arbustos y árboles oscuros que dan profundidad sin tapar el tren
-          const xa = cx + (u - Uf) * dir, x = (dir > 0 ? xa : xa - fw) + fw / 2, yg = Y(this.sample(R.near, R, s)) + 13 * k + tall * .25, hv = h2(cc, 9, 23), gc = this.mix(this.mix(cNear, [.12, .3, .14], .5 * sky.day), ink, .35 + .3 * sky.night);
+          const xa = cx + (u - Uf) * dir, x = (dir > 0 ? xa : xa - fw) + fw / 2, yg = Y(this.sample(R.near, R, s)) + 13 * k + tall * .25, hv = h2(cc, 9, 23), gc = this.mix(this.mix(cNear, [.12, .3, .14], .5 * sky.day), ink, (mod ? .1 : .35) + .3 * sky.night);
           g.fillStyle = this.css(gc); g.fillRect(x - fw / 2 - 1, yg, fw + 2, H - yg);
           if (hv < .7) { const r = (4 + hv * 6) * k; g.fillStyle = this.css(this.mix(gc, [0, 0, 0], .2)); g.fillRect(x - .6 * k, yg - r, 1.2 * k, r); for (let q = 0; q < 3; q++) { g.beginPath(); g.arc(x + (q - 1) * r * .55, yg - r * (1.05 + (q % 2) * .3), r * (.62 + .1 * q), 0, TAU); g.fill(); } if (sky.day > .3) { g.fillStyle = this.css(this.mix(gc, [.45, .62, .3], .22 * sky.day)); g.beginPath(); g.arc(x - r * .3, yg - r * 1.45, r * .35, 0, TAU); g.fill(); } }
           continue; }
         const xa = cx + (u - Uf) * dir, x = dir > 0 ? xa : xa - fw, yTop = Y(this.sample(R.near, R, s)) + 11 * k; g.fillStyle = fgc; g.fillRect(x - 1, yTop, fw + 2, H - yTop);
         g.fillStyle = this.css(this.mix(cNear, [.62, .6, .55], .45)); g.fillRect(x - 1, yTop, fw + 2, 2.2 * k);
         const hv = h2(cc, 3, 17), bh = (14 + hv * 22) * k + tall * (.6 + .4 * h2(cc, 4, 17)), bw = fw - 4, top = H - bh;
-        if (hv < .75) {
+        if (mod) { g.fillStyle = this.css(this.mix(this.mix([.45, .64, .34], cNear, .25), ink, .6 * sky.night)); g.fillRect(x - 1, yTop + 7 * k, fw + 2, 9 * k); g.fillStyle = this.css(this.mix([.24, .5, .4], ink, .55 * sky.night)); g.fillRect(x - 1, yTop + 18 * k, fw + 2, 4.5 * k); g.fillStyle = this.css([1, 1, .94], .7 - .4 * sky.night); if (cc % 2 === 0) g.fillRect(x + fw * .2, yTop + 20 * k, fw * .6, Math.max(1, .35 * k)); if (h2(cc, 8, 17) < .62) Art.tree(g, x + fw * .5, yTop + 7 * k, (7 + hv * 4) * k, sky.night > .5); if (hv < .8) { const z = this.zonaEn(R, s), T = this.TIPOS[z], tipo = T[(h2(cc, 11, 17) * 5) | 0], A = this.ALT[z]; this.pegar(g, x + 2, H + 2, bw, Math.min(bh * 1.05, Math.max(9, A[1] * .75) * k * 1.25 + tall * .35), k * 1.15, tipo, cc * 3 & 1023, sky.night, ink, .14); } else Art.tree(g, x + fw / 2, H + 2, 16 * k, sky.night > .5); }
+        else if (hv < .75) {
           const brick = hv < .35, fc = this.mix(fgb, brick ? [.72, .36, .24] : [.8, .78, .7], brick ? .4 : .18); g.fillStyle = this.css(fc); g.fillRect(x + 2, top, bw, bh);
           g.fillStyle = this.css(this.mix(fgb, [0, 0, 0], .3)); g.fillRect(x + 1, top, bw + 2, 2 * k);
           if (h2(cc, 5, 17) < .5) { g.fillStyle = this.css(this.mix(fgb, [.6, .66, .72], .3)); g.fillRect(x + bw * .2, top - 3.5 * k, bw * .22, 3.5 * k); }

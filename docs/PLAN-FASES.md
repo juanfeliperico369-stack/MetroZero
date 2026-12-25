@@ -41,4 +41,24 @@
 | Pedido | Qué se hará | Estado |
 |---|---|---|
 | Prueba completa | `node tools/test.mjs 100`, auditoría de jugabilidad, medición 3D | No completado |
-| Publicar | `gh-pages`: raíz (Original), `/edicion-claude/` y `/3d/`; APK de cada edición; anuncio en `.ai-coord/buzon/` antes | No completado |
+| Publicar | 3.18.0 en `gh-pages` (25‑dic): raíz (Original), `/edicion-claude/` y las APK de las dos ediciones (release `v3.18.0`); `/3d/` la publica su flujo. Se repite con cada versión | Completado (3.18.0) |
+
+## Fase D · La versión 4.0, completa (25‑dic‑2026)
+| Pedido del autor | Qué se hizo | Estado |
+|---|---|---|
+| Campaña de 100 niveles que une todos los modos, con historia y decisiones, turista o de acá | «La Línea Cien»; el bot gana los 100 (`tools/test-campana.mjs`) | Completado |
+| Cinemáticas en la historia | Doce (`src/data/cine.js`) | Completado |
+| Estética de novela gráfica, ruda y cambiante | Viñetas en tinta y paleta por temporada | Completado |
+| Editor y administrador del metro | «Tu red» (`49-gestor.js`) | Completado |
+| Guía que acompaña y muestra las estaciones | `98h-guia.js`: cuatro guías, rutas por línea, pasaporte | Completado |
+| Historia, arte y cultura de Medellín sin exclusiones | 91 historias en 12 temas (es y en); en las estaciones, al conducir y en la campaña | Completado. Dos datos por confirmar: `docs/FUENTES.md` |
+| Diseños de la ciudad modernos y más fieles | Fachadas, azoteas, árboles por especie, río y horizonte por zona real | Completado en 2D. En 3D solo cambia la paleta |
+| Muchos idiomas | Doce: la interfaz; la historia, en español e inglés | En proceso: traducir la historia a los otros diez |
+| Unir lo de la otra IA | Unido el 25‑dic | Completado |
+| Todo se vende y todo se gana; 100 anuncios por persona | `98d-negocio.js`, puente nativo listo | Falta conectar las cuentas del titular (`docs/LANZAMIENTO.md` § 3) |
+| Descargas para Windows, Mac y Linux y versión completa | `tools/paquetes.mjs` | Completado. Windows y Mac sin probar en un equipo real |
+| Versión iOS | `--canal ios` arma la web | No completado: requiere Mac y cuenta de Apple |
+| Simulación, lanzamiento y comunidad | `docs/NEGOCIO-Y-GANANCIAS.md`, `docs/LANZAMIENTO.md` | Completado |
+| Documento de historia para leer | `docs/HISTORIA-PARA-LEER.md` (`node tools/historia.mjs`) | Completado, espera los comentarios del autor |
+| Historias de amigos, editor de carreras y comida en EnCicla | Es de la sección de EnCicla; queda avisada | Pasado a su sección |
+| Publicar la 4.0 en la página | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |

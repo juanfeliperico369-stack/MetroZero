@@ -108,6 +108,27 @@ final class AndroidBridge {
         activity.runOnUiThread(activity::startQrScan);
     }
 
+    /** Qué ofrece la tienda en este APK, en JSON. */
+    @JavascriptInterface
+    public String tienda() {
+        // La tienda y los anuncios se conectan aquí cuando existan la cuenta de Play Console y sus identificadores
+        // (docs/LANZAMIENTO.md § 3). Mientras tanto el juego no cobra, no muestra precios y usa el aviso de la casa.
+        return "{\"compras\":false,\"anuncios\":false}";
+    }
+
+    /** Abre una página web en el navegador. Solo https. */
+    @JavascriptInterface
+    public void abrir(String url) {
+        if (url == null || !url.startsWith("https://")) return;
+        activity.runOnUiThread(() -> {
+            try {
+                activity.startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            } catch (android.content.ActivityNotFoundException e) {
+                toast("No hay un navegador para abrir la página");
+            }
+        });
+    }
+
     /** versionName del APK (p. ej. "0.1.0"). */
     @JavascriptInterface
     public String version() {

@@ -1,5 +1,19 @@
 # Bitácora · El Metro
 
+## 25-dic-2026 · 4.0.0 (versionCode 51) · La Línea Cien: el juego completo (sección de El Metro)
+- **Pedido:** dejar el juego terminado: campaña, cinemáticas, administrador del metro, idiomas, negocio, tiendas, documentos. Durante la ronda pidió un guía que acompañe, mucha historia y cultura de Medellín sin exclusiones, y una ciudad más moderna y fiel.
+- **Hecho:**
+  - campaña de 100 niveles, 12 cinemáticas, 100 piezas, «Tu red», comida y 12 idiomas;
+  - el guía (`98h-guia.js`) y la memoria del valle (`src/data/memoria.js`, 91 historias);
+  - la ciudad modernizada: `20b-ciudad-moderna.js` (desde arriba) y `23b-lado-moderno.js` (de perfil);
+  - canales web, Android, iOS y completa; paquetes para computador;
+  - arreglos: trancones que no se resolvían, choques inevitables en Despacho, niveles imposibles de Alimentadores, Metroplús y Tu red.
+- **Guardado:** `camp`, `neg`, `gestor` y `guia` con valor por defecto; `elmetro.v1` no se rompe.
+- **Herramientas nuevas:** `test-campana.mjs`, `simular-negocio.mjs`, `paquetes.mjs`, `historia.mjs`.
+- **Probado:** el bot gana los 100 niveles; 100 partidas al azar (288 041 pasos) con 0 errores; el guía completa la línea A; las APK y los paquetes llevan el mismo juego que la web.
+- **Falta:** las cuentas de las tiendas, la historia en los otros diez idiomas, probar los paquetes en Windows y Mac, y iOS.
+- **Publicado:** 25‑dic en `gh-pages` (`4a5efb1`), con cada archivo igual al probado; `/3d/` no se tocó. Una partida de la 3.18.0 abre intacta y las APK llevan la misma firma.
+
 ## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
 - **Pedido (20‑dic):** estabilizar y mejorar; la fase B del plan.
 - **Hecho:**
@@ -1645,3 +1659,7 @@ Base: HTML único, mapa real, red completa, puzles (Despacho, Alimentadores, Met
 
 ## 22‑dic‑2026 · Fase 0 del ecosistema
 - La 3.18.0 (calendario real, primer viaje y Edición Claude) unida a `main` con los PR #32 a #36 y las skills compartidas. `node tools/test.mjs 100`: 0 errores. Relevo común: `motorcity/docs/RELEVO-ECOSISTEMA-22DIC.md`.
+
+## 25‑dic‑2026 · La 3.18.0, publicada
+- Web Original en la raíz de `gh-pages`, Edición Claude en `/edicion-claude/` y las APK de las dos en la release `v3.18.0`. Las dos páginas abren sin errores. `/3d/` no se tocó.
+- En `main` desde el PR #39. La sección EnCicla quedó avisada de lo que falta del PR #43 de BicicletasUno.

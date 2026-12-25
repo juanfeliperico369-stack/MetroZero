@@ -205,4 +205,22 @@ Los barrios de **Bello, Copacabana, Girardota, Barbosa, La Estrella y Caldas** a
   - El origen del nombre del barrio Alejandro Echavarría.
   - La sede del SENA junto a la estación SENA.
   - La relación del nombre Ayurá con la quebrada La Ayurá.
-- **Contenido omitido a propósito:** Se omitió todo contenido violento o político (por ejemplo, la historia de la escultura del Pájaro en San Antonio o los incidentes de la Línea K en 2024).
+- **Contenido omitido a propósito (hasta la 3.18):** lo violento o político. En la 4.0 el autor pidió contar la cultura «sin exclusiones»: la memoria del valle sí nombra esos hechos, con respeto, sin detalles crudos y para todo público.
+
+## La memoria del valle (4.0, `src/data/memoria.js`)
+Los hechos más delicados se revisaron en prensa y entidades; el resto es historia de la ciudad de conocimiento general. Lo que no se pudo confirmar quedó por fuera.
+
+| Historia | Fuente |
+|---|---|
+| León Zuleta y la primera marcha | https://en.wikipedia.org/wiki/León_Zuleta · https://www.radionacional.co/cultura/historia-colombiana/historia-del-movimiento-lgbtiq-en-colombia |
+| Calle Barbacoas | https://www.elcolombiano.com/cultura/calle-barbacoas-medellin-murales-orgullo-lgbtiq-CI44808587 |
+| Benjamín de la Calle | https://www.elmamm.org |
+| Cabildo Chibcariwak y los demás cabildos; escuela Francisco Luis Hernández | https://www.medellin.gov.co |
+| Teresita Gómez | https://en.wikipedia.org/wiki/Teresita_Gómez |
+| La Escombrera y Mujeres Caminando por la Verdad | El Espectador y El Universal, diciembre de 2024 y enero de 2025 |
+| Sankofa Danzafro | https://en.wikipedia.org/wiki/Sankofa_Danzafro |
+| Festival de Ancón | https://www.radionacional.co |
+| Población venezolana en Medellín | El Colombiano, con datos de Migración Colombia |
+| Obras de arte en las estaciones | https://www.metrodemedellin.gov.co · El Colombiano |
+
+**Por confirmar con la comunidad:** las fechas de Barrio Comparsa y Nuestra Gente (van sin año exacto) y el detalle de Son Batá.

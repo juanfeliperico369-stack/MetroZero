@@ -38,7 +38,7 @@
   L.mount = function (st) {
     const r = mount0.apply(this, arguments);
     try {
-      if (st.auto || st.trama || EM.headless) return r;
+      if (st.auto || st.trama || st.mis || EM.headless) return r;
       const ev = C.hoy(), D = C.datos(), hoy = dia(fecha()); if (!ev || (D.dia === hoy && D.k === ev.k && D.hecho)) return r;
       st._cal = C.sembrar(st, ev);
       this.msg(st, ev.ico + ' Hoy es ' + ev.n + ': recoge ' + N + ' ' + ev.obj + (ev.rueda ? ' rodando (bici, patineta, skate o patines)' : '') + '. La flecha te guía', 'b');

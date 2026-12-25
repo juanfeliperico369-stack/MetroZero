@@ -20,5 +20,5 @@
     return r;
   };
   /* el arranque cambia el texto de Jugar al terminar de cargar: se ajusta después */
-  const t = setInterval(() => { if (!EM.ready) return; clearInterval(t); const s = document.querySelector('#bPlay small'); if (s) { const sv = (Save.d && Save.d.libre) || {}; s.textContent = sv.x ? 'Ciudad Libre: donde quedaste' : 'Ciudad Libre: camina, monta y maneja por el valle'; } }, 200);
+  const t = setInterval(() => { if (!EM.ready) return; clearInterval(t); const s = document.querySelector('#bPlay small'); if (s) { const sv = (Save.d && Save.d.libre) || {}; s.textContent = sv.x ? 'Sigue donde quedaste' : 'Camina, monta y maneja por el valle'; } }, 200);
 })();

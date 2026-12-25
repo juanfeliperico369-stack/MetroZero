@@ -22,7 +22,7 @@ const MPlus = EM.modes.metroplus = {
     { n: 'Carrera 45 · Manrique', mp: 'v', hv: 3, vv: 1, goal: 10, rate: 2.3, mpr: 6, f: 'En Manrique hay una estación de Metroplús llamada Gardel: Carlos Gardel murió en Medellín en 1935.' },
     { n: 'Avenida San Juan', mp: 'h', hv: 2, vv: 2, goal: 10, rate: 2.2, mpr: 6 },
     { n: 'La 80 · Línea O', mp: 'v', hv: 3, vv: 2, goal: 12, rate: 2.1, mpr: 5.5, f: 'La Línea O de buses eléctricos recorre la Avenida 80 entre Caribe y La Palma.' },
-    { n: 'Industriales', mp: 'h', hv: 2, vv: 3, goal: 14, rate: 2, mpr: 5.5 },
+    { n: 'Industriales', mp: 'h', hv: 2, vv: 3, goal: 12, rate: 2.15, mpr: 5.5 },
     { n: 'Hora pico · Infinito', mp: 'v', hv: 3, vv: 2, goal: 25, rate: 1.7, mpr: 5, inf: 1 }
   ],
   levels() { return this.LV.map((l, i) => ({ id: 'mp' + i, name: l.n, sub: l.inf ? 'Sin final' : 'Lleva ' + l.goal + ' buses', i })); },
