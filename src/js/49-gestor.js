@@ -42,7 +42,7 @@
     { n: 'Cuentas claras', d: 'Una ruta tuya que en un día gane más de lo que gasta', ini: { base: 1, plata: 240, dias: 5 }, m: st => [Math.round(Math.max(0, ...mias(st).map(r => r.mejor || 0)) * 10) / 10, 4, 'millones en un día, en una ruta tuya'] },
     { n: 'De punta a punta', d: 'Desde cero: 40 lugares unidos en una sola red', ini: { base: 0, plata: 760, dias: 8 }, m: st => [st.con, 40, 'lugares unidos'] },
     { n: 'Vuelve la luz', d: 'Desde cero y con poca plata: mueve 60.000 personas', ini: { base: 0, plata: 520, dias: 7 }, m: st => [tot(st), 60000, 'personas'] },
-    { n: 'La cuenta del agua', d: 'La flota quedó mal: llévala a 80 sin bajar el ánimo de 40', ini: { base: 1, plata: 210, estado: 38, cont: 60, dias: 6 }, m: st => [Math.round(st.est), 80, 'de estado de la flota'], vive: st => st.cont >= 40 },
+    { n: 'La cuenta del agua', d: 'La flota quedó mal: cierra tres días con ella en 65 o más, sin que el ánimo baje de 40', ini: { base: 1, plata: 170, estado: 38, cont: 60, dias: 6 }, m: st => [st.sanos || 0, 3, 'días con la flota sana'], vive: st => st.cont >= 40 },
     { n: 'Tijera', d: 'Cierra un día ganando 260 millones, sin que el ánimo baje de 50', ini: { base: 1, plata: 120, cont: 66, estado: 74, dias: 4 }, m: st => [Math.round(st.mejor), 260, 'millones ganados en un día'], vive: st => st.cont >= 50 },
     { n: 'La cobija grande', d: 'Tres rutas nuevas de tres clases distintas', ini: { base: 1, plata: 650, dias: 5 }, m: st => [new Set(mias(st).map(r => r.t)).size, 3, 'clases de ruta'] },
     { n: 'Barrio dibuja barrio', d: 'Tres rutas nuevas de cuatro paradas o más que lleguen a barrios sin servicio', ini: { base: 1, plata: 200, dias: 5 }, m: st => [mias(st).filter(r => r.e.length >= 4 && r.e.some(i => NOD[i].b)).length, 3, 'rutas de barrio'] },
@@ -109,7 +109,7 @@
       const [a, b] = M.m(st); if (a >= b) { st.done = true; st.win = !M.vive || M.vive(st); } else if (M.vive && !M.vive(st) && (M.sigue ? st.dia > 1 || st.t > 700 : 1)) { st.done = true; } else if (st.dia > M.ini.dias && !M.sigue) st.done = true;
     },
     cierra(st) {
-      const h = st.hoy, g = h.g - h.c; st.tv += h.v; if (h.v > st.record) st.record = h.v; st.mejor = Math.max(st.mejor, g); for (const r of st.R) { r.mejor = Math.max(r.mejor || 0, r.hn); r.ayer = r.hn; r.hv = 0; r.hn = 0; } st.ayer = { v: h.v, g }; st.hoy = { v: 0, g: 0, c: 0 }; st.dia++; st.t = DIA0;
+      const h = st.hoy, g = h.g - h.c; if (st.est >= 65) st.sanos = (st.sanos || 0) + 1; st.tv += h.v; if (h.v > st.record) st.record = h.v; st.mejor = Math.max(st.mejor, g); for (const r of st.R) { r.mejor = Math.max(r.mejor || 0, r.hn); r.ayer = r.hn; r.hv = 0; r.hn = 0; } st.ayer = { v: h.v, g }; st.hoy = { v: 0, g: 0, c: 0 }; st.dia++; st.t = DIA0;
       if (st.plata < -120) { const L = st.R.filter(r => !r.real && r.v).sort((a, b) => (a.ayer || 0) - (b.ayer || 0))[0]; st.plata = 40; if (L) L.v = Math.ceil(L.v / 2); st.cont = Math.max(20, st.cont - 8); this.di(st, 'El municipio puso la plata que faltaba. La gente se enteró.', 'r'); }
       if (!st.auto && Game.st === st) { const pr = st.i ? 0 : Math.min(10, Math.round(h.v / 60000)); if (pr) Save.d.wallet += pr; this.di(st, 'Día cerrado: ' + fmt(Math.round(h.v)) + ' personas, ' + plata(g) + (pr ? ' · +' + pr + ' 🎫' : ''), g >= 0 ? 'g' : 'y'); Snd.play(g >= 0 ? 'coin' : 'bad'); this.guarda(st); }
     },
@@ -130,7 +130,7 @@
     /* ---------- piloto: abre lo que la gente pide, ajusta la flota a la demanda y decide lo que menos daña ---------- */
     ai(st) {
       if (st.ev) { const E = PASA[st.ev - 1], val = o => (o[1].c || 0) * 2 + (o[1].e || 0) + (o[1].p || 0) * (st.plata < 60 ? .5 : .12) + ((o[1].d || 1) - 1) * 40; return { k: 'ev', i: val(E[1]) >= val(E[2]) ? 0 : 1 }; }
-      const i = st.i, mi = mias(st), quiere = i === 7 ? st.est < 81 : st.est < 55; if (quiere && st.plata > this.taller(st)) return { k: 'rep' };
+      const i = st.i, mi = mias(st), quiere = i === 7 ? st.est < 74 : st.est < 55; if (quiere && st.plata > this.taller(st)) return { k: 'rep' };
       if (i === 2) { const q = st.R.findIndex(r => !r.f); if (q >= 0) return { k: 'tar', r: q, v: 1 }; }
       const nuevas = { 1: 1, 4: 1, 5: 99, 6: 8, 9: 3, 10: 3, 11: 6, 12: 99 }[i] || 0; if (mi.length < nuevas) { const a = this.idea(st); if (a) return a; }
       let best = null, bs = 0; st.R.forEach((r, q) => { const f = this.flujo(st, r, 1.05), m = f.v / Math.max(1, f.cabe), falta = f.quiere / Math.max(1, f.cabe); let s = 0, a = null; if (falta > 1.1 && st.plata > T[r.t].veh * 1.5 + (nuevas && mi.length < nuevas ? 90 : 0)) { s = (falta - 1) * r.d / 1000; a = { k: 'veh', r: q, d: 1 }; } else if (m < .42 && r.v > 2 && f.cost > f.ing * .7 && f.esp < 12) { s = .4 * (1 - m) * T[r.t].h * 3; a = { k: 'veh', r: q, d: -1 }; } if (s > bs) { bs = s; best = a; } }); return best;
@@ -168,7 +168,7 @@
         if (q.w > (lej > .06 ? 0 : lej > .035 ? .85 : 1.5) || en || sel) nom.push([q.n, s, rr, en || sel]); }
       for (const [t, s, rr, f] of nom) { const w = g.measureText(t).width / 2 + 3 * u, y = s[1] - rr - 5 * u, b = [s[0] - w, y - 11 * u, s[0] + w, y + 3 * u]; if (!f && caj.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue; caj.push(b); g.lineWidth = 3.4 * u; g.strokeStyle = 'rgba(255,249,232,.95)'; g.strokeText(t, s[0], y); g.fillStyle = TI; g.fillText(t, s[0], y); }
       if (tz && tz.e.length) { g.beginPath(); tz.e.forEach((i, k) => { const s = S(NOD[i].x, NOD[i].y); k ? g.lineTo(...s) : g.moveTo(...s); }); g.strokeStyle = TI; g.lineWidth = lw + 5 * u; g.globalAlpha = .9; g.stroke(); g.strokeStyle = '#F6C538'; g.lineWidth = lw; g.stroke(); g.globalAlpha = 1; for (const i of tz.e) { const s = S(NOD[i].x, NOD[i].y); g.beginPath(); g.arc(s[0], s[1], 5 * u, 0, TAU); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 2.4 * u; g.strokeStyle = TI; g.stroke(); } }
-      if (st.t > 1080 || st.t < 340) { g.fillStyle = 'rgba(16,20,48,' + (st.t > 1080 ? Math.min(.34, (st.t - 1080) / 700) : .2) + ')'; g.fillRect(0, 0, W, H); } void no;
+      if (st.t > 1080 || st.t < 340) { g.fillStyle = 'rgba(16,20,48,' + (st.t > 1080 ? Math.min(.34, (st.t - 1080) / 700) : .2) + ')'; g.fillRect(0, 0, W, H); }
     },
     pointer(st, ty, x, y) {
       if (this._pin) return null; if (ty === 'down') { this._d = { x, y, x0: x, y0: y, m: 0 }; return null; } const d = this._d; if (!d) return null;
@@ -193,7 +193,7 @@
     unmount(st) { if (this._ab) this._ab.abort(); this._ab = null; this._pin = 0; this._d = null; if (st) { st.trazo = null; this.guarda(st); } },
     /* ---------- panel de abajo: uno solo, cambia según lo que se esté haciendo ---------- */
     ui(st, suave) {
-      const P = $('#gsP'); if (EM.headless || !P || Game.st !== st) return; const M = META[st.i], mt = $('#gsM'); if (mt) { const m = M.m && M.m(st), h = M.m ? `<b>${esc(M.d)}</b><div class="bar"><i style="width:${clamp(m[0] / m[1] * 100, 0, 100)}%"></i></div><span>${fmt(Math.round(m[0]))} / ${fmt(m[1])} ${esc(m[2])}${M.sigue ? '' : ' · quedan ' + Math.max(0, M.ini.dias - st.dia + 1) + ' días'}</span>` : `<b>${fmt(Math.round(st.hoy.v))} personas hoy</b><span>${st.con} lugares unidos · récord ${fmt(Math.round(st.record))}</span>`; if (mt._h !== h) { mt._h = h; mt.innerHTML = h; } }
+      const P = $('#gsP'); if (EM.headless || !P || Game.st !== st) return; if (!P._to) { P._to = 1; P.addEventListener('pointerdown', () => { P._dn = now(); }); for (const e of ['pointerup', 'pointercancel']) P.addEventListener(e, () => setTimeout(() => { P._dn = 0; }, 60)); } if (suave && P._dn && now() - P._dn < 1.5) return; /* un toque nunca se pierde porque el panel se redibuje */ const M = META[st.i], mt = $('#gsM'); if (mt) { const m = M.m && M.m(st), h = M.m ? `<b>${esc(M.d)}</b><div class="bar"><i style="width:${clamp(m[0] / m[1] * 100, 0, 100)}%"></i></div><span>${fmt(Math.round(m[0]))} / ${fmt(m[1])} ${esc(m[2])}${M.sigue ? '' : ' · quedan ' + Math.max(0, M.ini.dias - st.dia + 1) + ' días'}</span>` : `<b>${fmt(Math.round(st.hoy.v))} personas hoy</b><span>${st.con} lugares unidos · récord ${fmt(Math.round(st.record))}</span>`; if (mt._h !== h) { mt._h = h; mt.innerHTML = h; } }
       const an = (n, v, c) => `<span class="gsk" title="${n}"><small>${n}</small><i><u style="width:${clamp(v, 0, 100)}%;background:${c}"></u></i></span>`, dato = `<div class="gsd">${an('Ánimo', st.cont, st.cont > 60 ? '#59AB42' : st.cont > 40 ? '#E38835' : '#EC343A')}${an('Flota', st.est, st.est > 60 ? '#1C5C9C' : st.est > 40 ? '#E38835' : '#EC343A')}<span class="gsn ${(st.neto || 0) < 0 ? 'neg' : ''}">${(st.neto || 0) >= 0 ? '+' : ''}${plata(st.neto || 0)}/h</span></div>`;
       let h = '', z = st.trazo;
       if (st.ev) { const E = PASA[st.ev - 1]; h = `<div class="gsev"><p>${esc(E[0])}</p>${[1, 2].map(i => `<button class="btn sm ${i === 1 ? 'pri' : ''}" data-ev="${i - 1}">${esc(E[i][0])}</button>`).join('')}</div>`; }

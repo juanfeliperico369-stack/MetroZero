@@ -555,7 +555,7 @@ body.pant-clasica .joyzone{top:24%}
 .gsv{display:inline-flex;align-items:center;gap:6px;margin-right:auto}.gsv button{width:44px;height:42px;border:2.5px solid var(--ti);background:#fff;font-weight:800;font-size:21px}.gsv b{min-width:26px;text-align:center;font-size:19px;font-family:var(--fd)}.gsv small{font-weight:700}
 .gsl{max-height:38vh;overflow-y:auto;display:grid;gap:4px}.gsl button{display:flex;align-items:center;gap:8px;min-height:44px;text-align:left;border-bottom:1.5px solid rgba(20,16,24,.25)}.gsl button span:nth-child(2){flex:1;font-weight:700}.gsl em{font-style:normal;font-weight:800;font-size:13px}.gsr{margin-bottom:10px;flex-wrap:wrap}.gsr button{min-height:40px;padding:0 10px;background:var(--c);color:#fff;font-weight:800;border:2.5px solid var(--ti)}
 .gsev p{margin:0 0 10px;font-size:16px;font-weight:700;line-height:1.35}.gsev .btn{display:block;width:100%;margin-top:8px;white-space:normal}
-#gmsg:has(~#gctl .gspan){bottom:auto;top:calc(136px + var(--sat));left:10px;right:70px;width:auto}
+#gmsg:has(~#gctl .gspan){bottom:auto;top:calc(136px + var(--sat));left:calc(50% - 30px);width:max-content;max-width:calc(100vw - 90px)}
 #game .gspan .btn{padding:7px 12px}
 .calin li,.calin li.ok{color:#fff7e2;background:none;border:0}
 /* marcos de viñeta de la colección */

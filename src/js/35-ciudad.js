@@ -93,9 +93,12 @@ const Ciudad = EM.ciudad = {
     for (const c of this.cars) {
       let v = c.spd * (L.w.rain ? .85 : 1); const len = c.kind === 'bus' ? 12 : c.kind === 'moto' ? 2 : 4.5;
       for (const o of this.cars) { if (o === c || o.L !== c.L) continue; const ahead = (o.p - c.p) * c.L.d; if (ahead > 0 && ahead < len + 7) v = Math.min(v, o.v * .9, Math.max(0, ahead - len - 2)); }
-      const front = c.p + c.L.d * len / 2; for (const q of c.L.lights) { const d = (q.s - front) * c.L.d; if (d < 0 || d > 35) continue; const s = TRAF.state(q.g, this.t)[q.ax]; if (s === 'r' || (s === 'y' && d > 8 && c.kind !== 'moto')) v = Math.min(v, Math.max(0, (d - 3) * 1.2)); break; }
+      let rojo = 0; const front = c.p + c.L.d * len / 2; for (const q of c.L.lights) { const d = (q.s - front) * c.L.d; if (d < 0 || d > 35) continue; const s = TRAF.state(q.g, this.t)[q.ax]; if (s === 'r' || (s === 'y' && d > 8 && c.kind !== 'moto')) { v = Math.min(v, Math.max(0, (d - 3) * 1.2)); rojo = 1; } break; }
+      const libre = v;
       if (player && (c.z || 0) === (player.z || 0)) { const fxv = Math.cos(c.a), fyv = Math.sin(c.a), dx = player.x - c.x, dy = player.y - c.y, along = dx * fxv + dy * fyv, lat = Math.abs(-dx * fyv + dy * fxv); if (along > 0 && along < 24 && lat < 3.5) { v = along < 10 ? 0 : Math.min(v, 2.5); if (c.honk <= 0 && player.veh && Math.abs(player.vf) < 1) { c.honk = 4; if (dist(c.x, c.y, fx, fy) < 120) Snd.play('horn'); } } }
       for (const p of this.peds) { const dx = p.x - c.x, dy = p.y - c.y, along = dx * Math.cos(c.a) + dy * Math.sin(c.a), lat = Math.abs(-dx * Math.sin(c.a) + dy * Math.cos(c.a)); if (along > 0 && along < 9 && lat < 2) v = 0; }
+      /* 4.0: nadie se queda trancado para siempre. Si dos se ceden el paso sin que haya semáforo, a los 5 s el carro pasa de lado */
+      c.quieto = c.v < .3 && !rojo && libre > .3 ? (c.quieto || 0) + dt : 0; if (c.quieto > 5) { c.quieto = 0; c.pasa = 4; c.ghost = 4; } if (c.pasa > 0) { c.pasa -= dt; v = Math.min(libre, 5); }
       if (c.stop > 0) { c.stop -= dt; v = 0; } c.honk -= dt;
       c.v += clamp(v - c.v, -6 * dt, 3 * dt); c.p += c.v * c.L.d * dt; const q = NET.at(c.L.P, c.p, c.L.off); c.x = q.x; c.y = q.y; c.a = c.L.d > 0 ? q.a : q.a + Math.PI;
       if (VC.PG) VC.carAlto(c);

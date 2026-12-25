@@ -135,7 +135,7 @@ const Menu = EM.menu = {
     $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.d = newSave(); Save.write(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
   },
   credits() {
-    UI.modal(`<h2>El Metro</h2><p class="m">Un juego sin ánimo de lucro, para todo público, sobre el Metro de Medellín y el Valle de Aburrá. No es un producto oficial del Metro de Medellín.</p>
+    UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.</p>
       <h3>Datos del mapa</h3><ul class="m" style="padding-left:18px;margin:0">
         <li>Calles, río y relieve: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps; relieve SRTM / NASA (AWS Terrain Tiles); mapa base de “Juega EnCicla”.</li>
         <li>Fuente: Portal de Datos Abiertos Subsecretaria de Catastro del Municipio de Medellín, Colombia www.medellin.gov.co/geomedellin (lotes, febrero de 2026; pisos de las construcciones de Popular, El Poblado y Robledo).</li>

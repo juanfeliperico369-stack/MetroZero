@@ -81,7 +81,7 @@ const Bus = EM.modes.bus = {
     } else st.h2 = st.h;
   },
   redAhead(st) { let best = null; const c = Math.cos(st.h), s = Math.sin(st.h); for (const g of TRAF.lights) { const dx = g.x - st.x, dy = g.y - st.y; if (Math.abs(dx) > 70 || Math.abs(dy) > 70) continue; const along = dx * c + dy * s, lat = Math.abs(-dx * s + dy * c); if (along < 4 || along > 60 || lat > 12) continue; const ax = Math.abs(c) > Math.abs(s) ? 0 : 1, ls = TRAF.state(g, st.t)[ax]; if (ls !== 'g' && (best == null || along < best)) best = along; } return best; },
-  carAhead(st) { let best = null; const c = Math.cos(st.h), s = Math.sin(st.h); for (const k of Ciudad.cars) { const dx = k.x - st.x, dy = k.y - st.y, along = dx * c + dy * s, lat = Math.abs(-dx * s + dy * c); if (along > 0 && along < 40 && lat < 3) best = best == null ? along : Math.min(best, along); } return best; },
+  carAhead(st) { let best = null; const c = Math.cos(st.h), s = Math.sin(st.h); for (const k of Ciudad.cars) { if (k.pasa > 0) continue; const dx = k.x - st.x, dy = k.y - st.y, along = dx * c + dy * s, lat = Math.abs(-dx * s + dy * c); if (along > 0 && along < 40 && lat < 3) best = best == null ? along : Math.min(best, along); } return best; },
   step(st, dt) {
     if (st.done) return; st.t += dt; const line = NET.byId[st.line], V = this.V(st);
     this.pilot(st, dt);
