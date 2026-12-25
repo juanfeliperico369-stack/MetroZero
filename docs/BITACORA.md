@@ -1,5 +1,18 @@
 # Bitácora · El Metro
 
+## 25-dic-2026 · 4.0.0 (versionCode 51) · La Línea Cien: el juego completo (sección de El Metro)
+- **Pedido:** dejar el juego terminado: campaña, cinemáticas, administrador del metro, idiomas, negocio, tiendas, documentos. Durante la ronda pidió un guía que acompañe, mucha historia y cultura de Medellín sin exclusiones, y una ciudad más moderna y fiel.
+- **Hecho:**
+  - campaña de 100 niveles, 12 cinemáticas, 100 piezas, «Tu red», comida y 12 idiomas;
+  - el guía (`98h-guia.js`) y la memoria del valle (`src/data/memoria.js`, 91 historias);
+  - la ciudad modernizada: `20b-ciudad-moderna.js` (desde arriba) y `23b-lado-moderno.js` (de perfil);
+  - canales web, Android, iOS y completa; paquetes para computador;
+  - arreglos: trancones que no se resolvían, choques inevitables en Despacho, niveles imposibles de Alimentadores, Metroplús y Tu red.
+- **Guardado:** `camp`, `neg`, `gestor` y `guia` con valor por defecto; `elmetro.v1` no se rompe.
+- **Herramientas nuevas:** `test-campana.mjs`, `simular-negocio.mjs`, `paquetes.mjs`, `historia.mjs`.
+- **Probado:** @@PRUEBAS@@
+- **Falta:** las cuentas de las tiendas, la historia en los otros diez idiomas, probar los paquetes en Windows y Mac, iOS, y publicar la página (sigue en 3.18.0).
+
 ## 22-dic-2026 · 3.18.0 (versionCode 50) · Fase B: el calendario real y el primer viaje (Claude, sección de El Metro)
 - **Pedido (20‑dic):** estabilizar y mejorar; la fase B del plan.
 - **Hecho:**

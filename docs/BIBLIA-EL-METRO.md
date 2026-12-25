@@ -84,6 +84,8 @@
 | 3.4–3.7 | Jugo, ciclovías, ciudad viva, reto del día, épocas, pintura |
 | 3.8–3.9 | Unión de las IAs, 3D recortado, operación, taller de la bici |
 | 3.10–3.17 | El Metro 3D con Run City y su firma |
+| 3.18 | Calendario real y primer viaje |
+| 4.0 | La Línea Cien, cinemáticas, Tu red, el guía y la memoria del valle, doce idiomas, ciudad modernizada y canales de tienda |
 
 Detalle en `docs/BITACORA.md`.
 
@@ -95,7 +97,23 @@ Detalle en `docs/BITACORA.md`.
 - **Patentes:** en la Comunidad Andina el software «como tal» y las mecánicas de juego no son patentables (Decisión 486, art. 15). Lo realista es el derecho de autor y la marca propia ante la SIC (`…/07`).
 - **Riesgo de marcas:** «Metro de Medellín», «Metroplús» y «EnCicla» pertenecen a entidades públicas. Para vender o anunciar el juego hace falta licencia o un nombre comercial propio, y debe consultarse a un abogado.
 
-## 10. Mercado y lanzamiento (resumen)
-- **Lanzamiento en Medellín primero:** colegios, Cultura Metro, ferias de ciencia y creadores de contenido locales.
-- **Modelo de ganancias:** pago único sin anuncios (es para niños), edición escolar o institucional, y patrocinios o licencias con las entidades.
-- **Detalle y simulación:** `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`.
+## 10. Mercado y lanzamiento
+- **Modelo:** un juego, cuatro canales. Gratis en la web y en los celulares, US$ 3 una vez por la versión desbloqueada, y la completa en las tiendas de computador.
+- **Topes que son promesa:** cien anuncios en toda la vida de una partida; nada se vende que no se gane jugando.
+- **La cuenta:** `docs/NEGOCIO-Y-GANANCIAS.md`. **El plan y la comunidad:** `docs/LANZAMIENTO.md`. El panorama general: `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md`.
+
+## 11. La versión 4.0
+| Pieza | Qué es | Dónde |
+|---|---|---|
+| La Línea Cien | Campaña de 10 temporadas y 100 niveles; turista o persona de acá; decisiones y tres finales | `src/data/campana.js`, `98f-campana.js` |
+| Cinemáticas | Doce momentos con planos animados | `src/data/cine.js`, `98ba-cine.js` |
+| Viñetas | Novela gráfica en tinta, con paleta que cambia por temporada | `98b-vinetas.js` |
+| Colección | Cien piezas, una por nivel, cada una con su causa en la historia | `src/data/coleccion.js`, `98c-coleccion.js` |
+| Tu red | Trazar rutas y manejar el transporte del valle | `49-gestor.js` |
+| El guía | Nube, Rosalba, Doña Marleny o Don Efraín caminan contigo, muestran cada estación y sellan tu pasaporte | `98h-guia.js` |
+| La memoria del valle | 91 historias de Medellín en 12 temas, en español e inglés | `src/data/memoria.js` |
+| La ciudad, modernizada | Balcones, locales, azoteas, árboles por especie, río y horizonte por zona | `20b-ciudad-moderna.js`, `23b-lado-moderno.js` |
+| Idiomas | Doce: la interfaz completa. La historia, en español e inglés; en los otros diez se lee en inglés | `src/data/idiomas.js`, `historia_en.js` |
+| Negocio y canales | Web, Android, iOS y versión completa | `98d-negocio.js` |
+
+**La historia completa para leer:** `docs/HISTORIA-PARA-LEER.md` (se genera con `node tools/historia.mjs`).

@@ -25,4 +25,11 @@ mal.push(...await P[0].evaluate(async () => {
   const cv = mkCanvas(320, 200); for (const p of ps) EM.coleccion.muestra(cv, p); for (const X of CINE) for (let i = 0; i < X.p.length; i++) for (const u of [0, .5, 1]) EM.cine.pinta(cv, X, i, u * 5, u, null);
   EM.idioma.l = 'en'; for (const N of EM.campana.NIV) { const T = EM.campana.tx(N); if (!T.t || !T.c || T.f.length !== N.v[5].length || T.f.some(x => !x) || (N.v[7] && !T.d[2][2])) m.push('inglés, nivel ' + (N.i + 1)); } for (const l in EM.idioma.LISTA) if (l !== 'es' && EM.idioma.D[l].size < 100) m.push('idioma corto: ' + l); EM.idioma.l = 'es'; return m;
 }));
+/* el guía y la memoria del valle: textos completos en los dos idiomas, estaciones que existen, y una línea entera recorrida con el guía */
+mal.push(...await P[1].evaluate(async () => {
+  const m = [], K = EM.guia, est = new Set(NET.stations.map(s => s.name).concat(...NET.lines.map(l => l.st.map(s => s.name)))); MEMORIA.forEach((x, i) => { if (x.length !== 6 || x.some(v => !v) || !MEMORIA_TEMAS[x[0]]) m.push('memoria ' + i + ' incompleta'); for (const s of x[1].split('|')) if (!est.has(s)) m.push('memoria ' + i + ': no existe la estación ' + s); });
+  for (const l of K.lineas()) for (const s of l.st) if (!K.porEst[s.name] && !NET.fact(s.name)) m.push('estación sin nada que contar: ' + s.name);
+  Save.d.guia = { q: 'x', v: 3, m: null }; const S = K.s(); if (S.q !== 'N' || typeof S.v !== 'object' || !S.m) m.push('el guardado del guía no se repara');
+  Save.d.primerViaje = 1; Save.d.stats.games = 9; Game.start('libre', 'lb:Niquía', { seed: 3 }); const st = Game.st, w0 = Save.d.wallet; K.ruta(st, 'A'); for (let i = 0; i < 40 && !S.l.A; i++) { K.lleva(st); K.cuenta(st, st._gr.n); K.sig(st); } if (!S.l.A) m.push('la línea A no se completa con el guía: ' + Object.keys(S.v).length); if (Save.d.wallet - w0 < 21 * 5 + 60) m.push('el guía no pagó los sellos'); K.menu(st); K.lee(st, 'arte'); UI.close(); Game.stop(); return m;
+}));
 await b.close(); srv.close(); console.log('niveles ganados por el bot: ' + ganados + ' de ' + (Z - A)); mal.forEach(x => console.log('  ✗ ' + x)); console.log(mal.length ? 'CAMPAÑA: ' + mal.length + ' problemas' : 'CAMPAÑA: OK'); process.exit(mal.length ? 1 : 0);
