@@ -262,8 +262,8 @@
   };
   /* el marcador: además, la ciclorruta, el cruce que viene (↰ ↱), el combo y la zona */
   Cr.marcador = function (g, st, W, H) {
-    marcador0.call(this, g, st, W, H); if (!st.cic) return; const K = st.cic, d = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), f = n => Math.round(n * d) + 'px Cuerpo, sans-serif';
-    g.save(); g.textAlign = 'left'; g.font = '700 ' + f(11.5); g.fillStyle = 'rgba(15,34,56,.7)'; const t1 = '🚲 ' + Ci.nombre(K.nm[Math.max(0, K.cum.findIndex(c => c > st.s) - 1)] || K.ini).replace(/^Ciclorruta\s+/, '') + (st._barrio ? ' · ' + st._barrio : ''); g.fillRect(8 * d, 110 * d, Math.min(W - 16 * d, g.measureText(t1).width + 14 * d), 20 * d); g.fillStyle = '#fff'; g.fillText(t1, 15 * d, 124 * d);
+    marcador0.call(this, g, st, W, H); if (!st.cic) return; const K = st.cic, d = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), f = n => Math.round(n * d) + 'px Cuerpo, Senales, sans-serif';
+    g.save(); g.textAlign = 'left'; g.font = '700 ' + f(11.5); g.fillStyle = 'rgba(15,34,56,.7)'; const t1 = '🚲 ' + Ci.nombre(K.nm[Math.max(0, K.cum.findIndex(c => c > st.s) - 1)] || K.ini).replace(/^Ciclorruta\s+/, '') + (st._barrio ? ' · ' + st._barrio : ''); g.fillRect(8 * d, 119 * d, Math.min(W - 16 * d, g.measureText(t1).width + 14 * d), 20 * d); g.fillStyle = '#fff'; g.fillText(t1, 15 * d, 133 * d);
     if (st.combo > 1) { g.font = '900 ' + f(20); g.fillStyle = '#F6C538'; g.textAlign = 'right'; g.fillText('×' + st.combo, W - 14 * d, 128 * d); }
     const X = K.cruce; if (X && X.s - st.s < 120 && X.s - st.s > -2) {
       const y = H * .3, dist = Math.max(0, Math.round(X.s - st.s)); g.textAlign = 'center'; g.font = '800 ' + f(12); g.fillStyle = 'rgba(15,34,56,.85)'; g.fillRect(W / 2 - 90 * d, y - 34 * d, 180 * d, 22 * d); g.fillStyle = '#fff'; g.fillText('Cruce en ' + dist + ' m · desliza para elegir', W / 2, y - 19 * d);

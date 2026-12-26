@@ -122,7 +122,7 @@ const CableViaje = EM.modes.cableviaje = {
   },
   gauges(g, st, W, H) {
     const dpr = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), x = 12 * dpr, y = 108 * dpr, w = 126 * dpr;
-    g.fillStyle = 'rgba(13,20,24,.82)'; g.fillRect(x, y, w, 58 * dpr); g.fillStyle = PAL.mante; g.font = '700 ' + (9 * dpr) + 'px Cuerpo, sans-serif'; g.fillText('VIENTO ' + Math.round(st.wind * 3.6) + ' km/h', x + 8 * dpr, y + 14 * dpr);
+    g.fillStyle = 'rgba(13,20,24,.82)'; g.fillRect(x, y, w, 58 * dpr); g.fillStyle = PAL.mante; g.font = '700 ' + (9 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText('VIENTO ' + Math.round(st.wind * 3.6) + ' km/h', x + 8 * dpr, y + 14 * dpr);
     const wf = clamp(st.wind / 20, 0, 1); g.fillStyle = '#333'; g.fillRect(x + 8 * dpr, y + 19 * dpr, w - 16 * dpr, 7 * dpr); g.fillStyle = wf > .7 ? '#ff3b2f' : wf > .45 ? '#ffc23a' : '#38e07b'; g.fillRect(x + 8 * dpr, y + 19 * dpr, (w - 16 * dpr) * wf, 7 * dpr);
     g.fillStyle = PAL.mante; g.fillText('BALANCEO ' + Math.round(Math.abs(st.th) * 57.3) + '°', x + 8 * dpr, y + 40 * dpr); const bf = clamp(Math.abs(st.th) / .36, 0, 1); g.fillStyle = '#333'; g.fillRect(x + 8 * dpr, y + 45 * dpr, w - 16 * dpr, 7 * dpr); g.fillStyle = bf > .7 ? '#ff3b2f' : bf > .3 ? '#ffc23a' : '#38e07b'; g.fillRect(x + 8 * dpr, y + 45 * dpr, (w - 16 * dpr) * bf, 7 * dpr);
     if (st.storm) { g.fillStyle = PAL.rojo; g.fillRect(x, y + 62 * dpr, w, 18 * dpr); g.fillStyle = '#fff'; g.fillText('⚡ TORMENTA: DETÉN LA LÍNEA', x + 6 * dpr, y + 75 * dpr); }

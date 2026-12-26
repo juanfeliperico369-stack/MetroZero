@@ -66,6 +66,8 @@
 - **Inspiración, nunca copia:** referencias del autor y proyectos parecidos sirven para aprender; ningún material ajeno entra al juego.
 - **Detalle:** `arte/06-guia-unica-ia.md`, `arte/entregas/INVENTARIO.md`.
 
+**Desde la 4.1 (manda sobre lo anterior de esta sección):** tinta gruesa con dos pasadas, color un poco fuera de registro y trama de puntos, como un afiche de imprenta popular. Letra de rótulo pintado y letra de historieta propias. La interfaz usa tiquetes de cartón, la cenefa de las chivas y placas con filete. Los colores de las líneas no cambian. Todo se dibuja por código.
+
 ## 7. Técnica
 - **Un solo HTML** sin librerías ni internet (`node tools/build.mjs`). WebGL propio con recorte por cámara y regulador automático.
 - **Guardado:** `elmetro.v1`. Los campos nuevos llevan valor por defecto; lo pesado va en otra clave, como `elmetro.v1.fantasmas`.
@@ -117,3 +119,6 @@ Detalle en `docs/BITACORA.md`.
 | Negocio y canales | Web, Android, iOS y versión completa | `98d-negocio.js` |
 
 **La historia completa para leer:** `docs/HISTORIA-PARA-LEER.md` (se genera con `node tools/historia.mjs`).
+
+## 12. La versión 4.1
+El mismo juego, con cara propia: tipografías hechas para él, retratos y gente a tinta, portada viva y ocho escenas nuevas de Medellín. No cambia el guardado ni la historia. Detalle: `docs/PLAN-FASES.md`, fase E.

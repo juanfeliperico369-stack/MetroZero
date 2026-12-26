@@ -30,7 +30,7 @@
       this.pops = this.pops.filter(p => t - p.t0 < 1.15);
       this.pops.forEach((p, i) => {
         const a = (t - p.t0) / 1.15, esc = a < .12 ? .6 + a / .12 * .55 : 1.15 - Math.min(.15, (a - .12) * .4), y = H * .36 - a * 70 * d - i * 6 * d;
-        g.globalAlpha = a > .7 ? 1 - (a - .7) / .3 : 1; g.font = '900 ' + Math.round(22 * d * esc) + 'px Cuerpo, sans-serif';
+        g.globalAlpha = a > .7 ? 1 - (a - .7) / .3 : 1; g.font = '900 ' + Math.round(22 * d * esc) + 'px Cuerpo, Senales, sans-serif';
         g.lineWidth = 5 * d; g.strokeStyle = 'rgba(15,34,56,.9)'; g.strokeText(p.txt, W / 2 + p.dx * d, y); g.fillStyle = p.c; g.fillText(p.txt, W / 2 + p.dx * d, y);
       });
       g.restore();

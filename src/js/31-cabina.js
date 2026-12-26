@@ -117,32 +117,32 @@
     // panel LED a lo ancho
     const px0 = 14 * dpr, pw = zr - px0 - 6 * dpr, py = db + 10 * dpr, ph = 32 * dpr, cxp = px0 + pw / 2, nx = line.st[st.stops[Math.min(st.ni, st.stops.length - 1)]], side = this.sideOf(st, st.ni);
     g.fillStyle = '#060a0c'; g.fillRect(px0, py, pw, ph); g.strokeStyle = '#3a4a55'; g.lineWidth = 1.5; g.strokeRect(px0, py, pw, ph);
-    g.textAlign = 'center'; g.fillStyle = '#ff9a2e'; g.font = '700 ' + (10.5 * dpr) + 'px ui-monospace, Consolas, monospace';
+    g.textAlign = 'center'; g.fillStyle = '#ff9a2e'; g.font = '700 ' + (10.5 * dpr) + 'px Titulos, Senales, sans-serif';
     const L1 = !st.key ? 'CABINA INACTIVA · GIRA LA LLAVE' : st.sel !== 1 ? 'SENTIDO EN ' + (st.sel ? 'ATRÁS' : 'NEUTRO') : st.ph === 'dwell' ? (st.doors === 1 ? 'PUERTAS ' + (side === 'izq' ? 'IZQ' : 'DER') + ' ABIERTAS · ' + Math.round(st.board * 100) + '%' : st.doors === 2 ? (st.sigOK ? 'SEÑAL VERDE · TRACCIÓN' : 'ESPERE SEÑAL DE SALIDA') : nx.name.toUpperCase() + ' · ANDÉN ' + (side === 'izq' ? '◀ IZQUIERDA' : 'DERECHA ▶')) : st.ph === 'ready' ? (st.sigOK ? 'SEÑAL VERDE · PUEDE SALIR' : 'ESPERE SEÑAL DE SALIDA') : 'PRÓXIMA: ' + nx.name.toUpperCase() + ' · ' + (Math.abs(d) < 100 ? d.toFixed(0) : Math.round(d)) + ' m';
     g.fillText(L1, cxp, py + 13 * dpr);
-    g.fillStyle = late > 15 ? '#ff6a3d' : '#7fe0a0'; g.font = '700 ' + (8.5 * dpr) + 'px ui-monospace, Consolas, monospace'; g.fillText((late >= 0 ? 'RETRASO +' : 'ADELANTO ') + Math.abs(Math.round(late)) + ' s · ANDÉN ' + (side === 'izq' ? 'IZQ' : 'DER') + ' · ' + Mundo.chip(), cxp, py + 26 * dpr);
+    g.fillStyle = late > 15 ? '#ff6a3d' : '#7fe0a0'; g.font = '700 ' + (8.5 * dpr) + 'px Titulos, Senales, sans-serif'; g.fillText((late >= 0 ? 'RETRASO +' : 'ADELANTO ') + Math.abs(Math.round(late)) + ' s · ANDÉN ' + (side === 'izq' ? 'IZQ' : 'DER') + ' · ' + Mundo.chip(), cxp, py + 26 * dpr);
     // lámparas
-    const lamp = (x, y, on, col, t) => { g.fillStyle = on ? col : '#2a3238'; g.beginPath(); g.arc(x, y, 4.5 * dpr, 0, TAU); g.fill(); if (on) { g.fillStyle = col + '55'; g.beginPath(); g.arc(x, y, 8 * dpr, 0, TAU); g.fill(); } g.fillStyle = '#9fb0bb'; g.font = '700 ' + (6 * dpr) + 'px Cuerpo, sans-serif'; g.fillText(t, x, y + 12 * dpr); };
+    const lamp = (x, y, on, col, t) => { g.fillStyle = on ? col : '#2a3238'; g.beginPath(); g.arc(x, y, 4.5 * dpr, 0, TAU); g.fill(); if (on) { g.fillStyle = col + '55'; g.beginPath(); g.arc(x, y, 8 * dpr, 0, TAU); g.fill(); } g.fillStyle = '#9fb0bb'; g.font = '700 ' + (6 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText(t, x, y + 12 * dpr); };
     const ly = py + ph + 16 * dpr, lw = (zr - zl) / 4, l0 = zl + lw / 2;
     lamp(l0, ly, (st.ph === 'ready' || (st.ph === 'dwell' && st.doors === 2)) && st.sigOK, '#38e07b', 'SEÑAL'); lamp(l0 + lw, ly, st.ph === 'dwell' && st.board >= 1 && st.doors === 1, '#ffc23a', 'TIMBRE'); lamp(l0 + lw * 2, ly, st.vigAlarm && (st.t * 4 | 0) % 2 === 0, '#ff3b2f', 'VIGIL.'); lamp(l0 + lw * 3, ly, st.v > lim / 3.6 + .5 || st.eb > 0, '#ff3b2f', 'ATP');
     // velocímetro
     const cx = (zl + zr) / 2, R = Math.min((zr - zl) * .46, 58 * dpr), cy = H - 8 * dpr;
     g.fillStyle = '#0b1115'; g.beginPath(); g.arc(cx, cy, R + 4 * dpr, Math.PI, TAU); g.fill(); g.strokeStyle = '#3a4a55'; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(cx, cy, R + 3 * dpr, Math.PI, TAU); g.stroke();
     const al = Math.PI + Math.PI * clamp(lim / vmax, 0, 1); g.lineWidth = 5 * dpr; g.strokeStyle = '#2f9b57'; g.beginPath(); g.arc(cx, cy, R - 3 * dpr, Math.PI, al); g.stroke(); g.strokeStyle = PAL.rojo; g.beginPath(); g.arc(cx, cy, R - 3 * dpr, al, TAU); g.stroke();
-    g.fillStyle = '#c9d6dc'; g.font = '700 ' + (6.5 * dpr) + 'px Cuerpo, sans-serif'; for (let v = 0; v <= vmax; v += 20) { const an = Math.PI + Math.PI * v / vmax; g.fillText(String(v), cx + Math.cos(an) * (R - 15 * dpr), cy + Math.sin(an) * (R - 15 * dpr) + 3); }
+    g.fillStyle = '#c9d6dc'; g.font = '700 ' + (6.5 * dpr) + 'px Cuerpo, Senales, sans-serif'; for (let v = 0; v <= vmax; v += 20) { const an = Math.PI + Math.PI * v / vmax; g.fillText(String(v), cx + Math.cos(an) * (R - 15 * dpr), cy + Math.sin(an) * (R - 15 * dpr) + 3); }
     const an = Math.PI + Math.PI * clamp(st.v * 3.6 / vmax, 0, 1); g.strokeStyle = '#fff'; g.lineWidth = 2.5 * dpr; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * (R - 6 * dpr), cy + Math.sin(an) * (R - 6 * dpr)); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy, 4 * dpr, 0, TAU); g.fill();
-    g.fillStyle = '#fff'; g.font = '700 ' + (R * .36) + 'px Titulos, sans-serif'; g.fillText(Math.round(st.v * 3.6), cx, cy - R * .38); g.fillStyle = PAL.mante; g.font = '700 ' + (R * .14) + 'px Cuerpo, sans-serif'; g.fillText('KM/H · LÍM ' + Math.round(lim), cx, cy - R * .2);
+    g.fillStyle = '#fff'; g.font = '700 ' + (R * .36) + 'px Titulos, Senales, sans-serif'; g.fillText(Math.round(st.v * 3.6), cx, cy - R * .38); g.fillStyle = PAL.mante; g.font = '700 ' + (R * .14) + 'px Cuerpo, Senales, sans-serif'; g.fillText('KM/H · LÍM ' + Math.round(lim), cx, cy - R * .2);
     g.textAlign = 'left';
     // tinto (confort) arriba a la izquierda
-    const tx = 26 * dpr, ty = 150 * dpr, sl = clamp(st.a * 4, -6, 6) * dpr; g.fillStyle = 'rgba(13,20,24,.7)'; g.fillRect(tx - 18 * dpr, ty - 6 * dpr, 36 * dpr, 40 * dpr); g.fillStyle = '#f3efe6'; g.fillRect(tx - 7 * dpr, ty, 14 * dpr, 14 * dpr); g.fillStyle = '#5a3417'; g.beginPath(); g.moveTo(tx - 6 * dpr, ty + 4 * dpr - sl); g.lineTo(tx + 6 * dpr, ty + 4 * dpr + sl); g.lineTo(tx + 6 * dpr, ty + 13 * dpr); g.lineTo(tx - 6 * dpr, ty + 13 * dpr); g.fill(); g.fillStyle = PAL.mante; g.font = '700 ' + (9 * dpr) + 'px Cuerpo, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(st.comfort) + '%', tx, ty + 27 * dpr); g.textAlign = 'left';
+    const tx = 26 * dpr, ty = 150 * dpr, sl = clamp(st.a * 4, -6, 6) * dpr; g.fillStyle = 'rgba(13,20,24,.7)'; g.fillRect(tx - 18 * dpr, ty - 6 * dpr, 36 * dpr, 40 * dpr); g.fillStyle = '#f3efe6'; g.fillRect(tx - 7 * dpr, ty, 14 * dpr, 14 * dpr); g.fillStyle = '#5a3417'; g.beginPath(); g.moveTo(tx - 6 * dpr, ty + 4 * dpr - sl); g.lineTo(tx + 6 * dpr, ty + 4 * dpr + sl); g.lineTo(tx + 6 * dpr, ty + 13 * dpr); g.lineTo(tx - 6 * dpr, ty + 13 * dpr); g.fill(); g.fillStyle = PAL.mante; g.font = '700 ' + (9 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(st.comfort) + '%', tx, ty + 27 * dpr); g.textAlign = 'left';
     if (st.eb) { g.fillStyle = 'rgba(200,32,31,' + (.22 + .18 * Math.sin(st.t * 12)) + ')'; g.fillRect(0, 0, W, H); }
   };
   /* mini panel en las otras vistas: velocidad, señal, andén y vigilante */
   C.drawMiniHud = function (g, st, W, H, K) {
     const u = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), side = this.sideOf(st, st.ni), lines = [Math.round(st.v * 3.6) + ' km/h'];
     g.fillStyle = 'rgba(6,10,12,.88)'; g.fillRect(8 * u, 136 * u, 150 * u, 46 * u); g.strokeStyle = '#3a4a55'; g.lineWidth = 1.5; g.strokeRect(8 * u, 136 * u, 150 * u, 46 * u);
-    g.fillStyle = '#fff'; g.font = '700 ' + (17 * u) + 'px Titulos, sans-serif'; g.fillText(lines[0], 16 * u, 156 * u);
-    g.fillStyle = '#ff9a2e'; g.font = '700 ' + (8.5 * u) + 'px ui-monospace, Consolas, monospace'; g.fillText(!st.key ? 'GIRA LA LLAVE' : st.sel !== 1 ? 'SENTIDO: ADELANTE' : 'ANDÉN ' + (side === 'izq' ? '◀ IZQ' : 'DER ▶'), 16 * u, 172 * u);
+    g.fillStyle = '#fff'; g.font = '700 ' + (17 * u) + 'px Titulos, Senales, sans-serif'; g.fillText(lines[0], 16 * u, 156 * u);
+    g.fillStyle = '#ff9a2e'; g.font = '700 ' + (8.5 * u) + 'px Titulos, Senales, sans-serif'; g.fillText(!st.key ? 'GIRA LA LLAVE' : st.sel !== 1 ? 'SENTIDO: ADELANTE' : 'ANDÉN ' + (side === 'izq' ? '◀ IZQ' : 'DER ▶'), 16 * u, 172 * u);
     const sig = (st.ph === 'ready' || (st.ph === 'dwell' && st.doors === 2)); g.fillStyle = sig ? (st.sigOK ? '#38e07b' : '#ff3b2f') : '#2a3238'; g.beginPath(); g.arc(138 * u, 150 * u, 5 * u, 0, TAU); g.fill(); g.fillStyle = st.vigAlarm && (st.t * 4 | 0) % 2 === 0 ? '#ff3b2f' : '#2a3238'; g.beginPath(); g.arc(138 * u, 168 * u, 5 * u, 0, TAU); g.fill();
   };
 })();

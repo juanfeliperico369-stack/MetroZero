@@ -164,7 +164,7 @@ const MPlus = EM.modes.metroplus = {
     if (!EM.headless) Mundo.overlay(g, vp.w, vp.h, st.t, { soft: true });
     // efectos
     g.textAlign = 'center';
-    for (const f of st.fx) { const a = clamp(f.t, 0, 1); if (f.k === 'boom') { g.fillStyle = 'rgba(255,106,61,' + a + ')'; g.beginPath(); g.arc(X(f.x), Y(f.y), cs * (1.6 - a * .8), 0, TAU); g.fill(); } else { g.font = '700 ' + (cs * .7) + 'px Titulos, sans-serif'; g.fillStyle = PAL.negro; g.fillText(f.s, X(f.x) + 1, Y(f.y - (1.2 - a) * 1.5) + 1); g.fillStyle = f.k === 'bad' ? PAL.rojo : f.k === 'honk' ? PAL.mante : '#fff'; g.fillText(f.s, X(f.x), Y(f.y - (1.2 - a) * 1.5)); } }
+    for (const f of st.fx) { const a = clamp(f.t, 0, 1); if (f.k === 'boom') { g.fillStyle = 'rgba(255,106,61,' + a + ')'; g.beginPath(); g.arc(X(f.x), Y(f.y), cs * (1.6 - a * .8), 0, TAU); g.fill(); } else { g.font = '700 ' + (cs * .7) + 'px Titulos, Senales, sans-serif'; g.fillStyle = PAL.negro; g.fillText(f.s, X(f.x) + 1, Y(f.y - (1.2 - a) * 1.5) + 1); g.fillStyle = f.k === 'bad' ? PAL.rojo : f.k === 'honk' ? PAL.mante : '#fff'; g.fillText(f.s, X(f.x), Y(f.y - (1.2 - a) * 1.5)); } }
     g.textAlign = 'left';
   },
   /* bot: da el verde al eje con más espera, con prioridad para Metroplús y sin cambiar si un vehículo está dentro */

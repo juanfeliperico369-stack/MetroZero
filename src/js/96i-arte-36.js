@@ -203,7 +203,7 @@
           if (z.x < x0 - 40 || z.x > x1 + 40 || z.y < y0 - 40 || z.y > y1 + 40) continue;
           const q = S(z.x, z.y), r = Math.max(12, 13 * k);
           if (k > 1.2 && !st.far) {
-            g.save(); g.font = '700 ' + Math.round(clamp(k * 4, 10, 13)) + 'px Cuerpo, sans-serif';
+            g.save(); g.font = '700 ' + Math.round(clamp(k * 4, 10, 13)) + 'px Cuerpo, Senales, sans-serif';
             g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.92)';
             g.strokeText('🛹 ' + z.n, q.x, q.y - r - 4);
             g.fillStyle = '#0E6F76'; g.fillText('🛹 ' + z.n, q.x, q.y - r - 4);

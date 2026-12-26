@@ -257,7 +257,7 @@ const Trama = EM.trama = {
     Game.start(S.m, lvl.id, { back: 'menu', trama: 1, onEnd: r => {
       const ok = r.win || r.stars > 0, earn = Save.record(S.m, lvl.id, r);
       if (ok && this.step() === S) { this.place(S.fin, S.finLine); this.advance(); }
-      UI.modal(`<div class="pag">Capítulo ${T.c + 1} · ${esc(C.t)}</div><h2>${ok ? '¡Lo lograste!' : 'Casi'}</h2><div style="font-size:30px;color:var(--mostaza)">${'★'.repeat(r.stars | 0)}${'☆'.repeat(3 - (r.stars | 0))}</div><div class="film" style="margin:10px 0">${esc(ok ? S.ok : 'Rosalba: “Tranquila, mija. Nadie nace aprendido. Otra vez.”')}</div><p class="m">+${earn} 🎫</p><div class="row">${ok ? '' : '<button class="btn" id="trAgain">↻ Otra vez</button>'}<button class="btn pri" id="trCity">🏙️ Volver a la ciudad</button></div>`);
+      UI.modal(`<div class="pag">Capítulo ${T.c + 1} · ${esc(C.t)}</div><h2>${ok ? '¡Lo lograste!' : 'Casi'}</h2><div style="font-size:30px;color:var(--mostaza)">${'★'.repeat(r.stars | 0)}${'☆'.repeat(3 - (r.stars | 0))}</div><div class="film" style="margin:10px 0">${esc(ok ? S.ok : 'Rosalba: “Tranquila, mija. Nadie nace aprendido. Otra vez.”')}</div><p class="m">+${earn} 🎫</p><div class="row">${ok ? '' : '<button class="btn" id="trAgain">↻ Otra vez</button>'}<button class="btn pri" id="trCity">🏙 Volver a la ciudad</button></div>`);
       $('#trCity').onclick = () => { UI.close(); Game.stop(); Game.start('libre', 'lb:trama', {}); };
       const a = $('#trAgain'); if (a) a.onclick = () => { UI.close(); Game.stop(); this.launch({}, S); };
     } });
@@ -269,10 +269,10 @@ const Trama = EM.trama = {
       if (n.done) continue; const W = TRAMA_WHO[n.who] || TRAMA_WHO.Pasajero, q = S(n.x, n.y); if (q.x < -60 || q.y < -60 || q.x > g.canvas.width + 60 || q.y > g.canvas.height + 60) continue;
       Ciudad.ped(g, { x: n.x, y: n.y, a: n.a, ph: Math.sin(t * 2 + n.x) * .3, col: n.col || W.col, skin: W.skin, hair: W.hair, hat: W.hat, seed: 3, stun: 0 }, S, k, sh);
       const s = Math.max(.6, k * .4), y = q.y - 12 * s - 12, bob = Math.sin(t * 4 + n.x) * 3;
-      g.font = '800 ' + Math.round(10 * Math.max(1, k / 2.4)) + 'px Cuerpo, sans-serif'; g.textAlign = 'center'; const label = n.who === 'Pasajero' ? 'Pasajero' : n.who, w = g.measureText(label).width + 10, fh = Math.round(14 * Math.max(1, k / 2.4));
+      g.font = '800 ' + Math.round(10 * Math.max(1, k / 2.4)) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; const label = n.who === 'Pasajero' ? 'Pasajero' : n.who, w = g.measureText(label).width + 10, fh = Math.round(14 * Math.max(1, k / 2.4));
       g.fillStyle = 'rgba(12,37,51,.88)'; g.fillRect(q.x - w / 2, y - fh, w, fh); g.fillStyle = PAL.mostaza; g.fillText(label, q.x, y - fh * .28);
       g.fillStyle = n.mark === '?' ? '#7ab648' : PAL.mostaza; g.strokeStyle = PAL.negro; g.lineWidth = 2; g.beginPath(); g.arc(q.x, y - fh - 12 + bob, 9, 0, TAU); g.fill(); g.stroke();
-      g.fillStyle = PAL.negro; g.font = '900 12px Cuerpo, sans-serif'; g.fillText(n.mark, q.x, y - fh - 8 + bob); g.textAlign = 'left';
+      g.fillStyle = PAL.negro; g.font = '900 12px Cuerpo, Senales, sans-serif'; g.fillText(n.mark, q.x, y - fh - 8 + bob); g.textAlign = 'left';
     }
   },
   /* ---------- validación de datos (autotest) ---------- */

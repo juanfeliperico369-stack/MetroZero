@@ -234,7 +234,7 @@ const Libre = EM.modes.libre = {
     const c0 = Math.cos(st.h), s0 = Math.sin(st.h), gr = st.z ? 0 : clamp((MAP.elevM(st.x + c0 * 8, st.y + s0 * 8) - MAP.elevM(st.x - c0 * 8, st.y - s0 * 8)) / 16, -.2, .2);
     const ag = st.z ? 1 : VC.on ? VC.agarre(st.x, st.y) : 1, blando = ag < .95 && !V.campo;
     const loma = (kind === 'scooter' || kind === 'monopatin') && gr > 0 ? 1 : clamp(1 - (kind === 'bici' || V.monta ? 2.2 : V.art || kind === 'bus' || kind === 'alimentador' ? .9 : 1.1) * gr, .5, 1.3);
-    const suelo = blando ? (V.walk || V.monta ? .85 : clamp(.45 + .55 * ag, .4, .9)) : 1, FXk = st.auto ? null : Save.d.settings, tope = A.max * suelo * loma * (FXk && FXk.velo || 1), kw = 1 - Math.exp(-dt / A.tw);   // 3.3 · ⚙️ Flexibilidad: velocidad y giro de quien juega
+    const suelo = blando ? (V.walk || V.monta ? .85 : clamp(.45 + .55 * ag, .4, .9)) : 1, FXk = st.auto ? null : Save.d.settings, tope = A.max * suelo * loma * (FXk && FXk.velo || 1), kw = 1 - Math.exp(-dt / A.tw);   // 3.3 · ⚙ Flexibilidad: velocidad y giro de quien juega
     const wm = (A.w1 + (A.w0 - A.w1) * clamp(1 - Math.abs(st.vf) / A.max, 0, 1)) * (wet ? .85 : 1) * (st.hb && !V.walk && Math.abs(st.vf) > 4 ? 1.45 : 1) * (FXk && FXk.giro || 1);
     let wT = 0, tv = 0, hay = false;
     if (k.down || st.hb) st.acelFijo = false;
@@ -529,7 +529,7 @@ const Libre = EM.modes.libre = {
       g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(q.x - 3.6 * k + 2, q.y + .2 * k + 2, 7.2 * k, 1.6 * k); g.fillStyle = '#0e2d55'; g.fillRect(q.x - 3.6 * k, q.y + .2 * k, 7.2 * k, 1.6 * k);
       g.fillStyle = '#9bd341'; for (let i = 0; i < 5; i++) g.fillRect(q.x - 3.2 * k + i * 1.5 * k, q.y + .45 * k, .35 * k, 1.1 * k);
       g.fillStyle = '#0e2d55'; g.fillRect(q.x + 3.9 * k, q.y - .9 * k, .9 * k, 2.6 * k); g.fillStyle = '#9bd341'; g.fillRect(q.x + 4.05 * k, q.y - .7 * k, .6 * k, .6 * k);
-      if (k > 2.2 && !st.far) { g.font = '700 ' + Math.round(clamp(k * 3, 10, 13)) + 'px Cuerpo, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText('EnCicla · ' + D.n, q.x, q.y - 1.8 * k); g.fillStyle = '#0e2d55'; g.fillText('EnCicla · ' + D.n, q.x, q.y - 1.8 * k); g.textAlign = 'left'; }
+      if (k > 2.2 && !st.far) { g.font = '700 ' + Math.round(clamp(k * 3, 10, 13)) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText('EnCicla · ' + D.n, q.x, q.y - 1.8 * k); g.fillStyle = '#0e2d55'; g.fillText('EnCicla · ' + D.n, q.x, q.y - 1.8 * k); g.textAlign = 'left'; }
     }
     // vehículos parqueados
     for (const p of st.parked) { if (p.x < x0 - 20 || p.x > x1 + 20 || p.y < y0 - 20 || p.y > y1 + 20) continue; const V = VEH[p.kind]; if (V.monta) this.tabla(g, S(p.x, p.y), p.a, V, k, sh); else if (p.kind === 'bici') { const q = S(p.x, p.y); g.save(); g.translate(q.x, q.y); g.rotate(p.a); g.fillStyle = PAL.negro; g.fillRect(-1.1 * k, -.5 * k, 2.2 * k, 1 * k); g.fillStyle = V.col; g.fillRect(-.9 * k, -.3 * k, 1.8 * k, .6 * k); g.restore(); } else Ciudad.car(g, p.x, p.y, p.a, V.len, V.wid, V.col, p.kind === 'alimentador' ? 'feeder' : p.kind === 'bus' ? 'bus' : p.kind === 'metroplus' ? 'brt' : p.kind === 'moto' ? 'moto' : 'car', S, k, sh, night, false); }
@@ -541,7 +541,7 @@ const Libre = EM.modes.libre = {
     const altos = [], items = [];
     for (const c of Ciudad.cars) { const h = VC.PG ? VC.carAlto(c) : 0, Sc = SZ(h); if (h < -2.5) continue;   // bajo tierra, en el tramo cubierto de un deprimido
       if (h > .4) { altos.push([c.z || 1, () => { Ciudad.car(g, c.x, c.y, c.a, c.kind === 'bus' ? 12 : c.kind === 'moto' ? 2 : 4.4, c.kind === 'moto' ? .8 : c.kind === 'bus' ? 2.5 : 1.8, c.col, c.kind, Sc, k, sh, night, true); }]); continue; } items.push({ x: c.x, y: c.y, r: c.kind === 'bus' ? 6 : 2.5, a: c.kind === 'bus' ? 3.2 : 1.6, f: () => { Ciudad.car(g, c.x, c.y, c.a, c.kind === 'bus' ? 12 : c.kind === 'moto' ? 2 : 4.4, c.kind === 'moto' ? .8 : c.kind === 'bus' ? 2.5 : 1.8, c.col, c.kind, Sc, k, sh, night, true); } }); }
-    for (const p of Ciudad.peds) if (p.x > x0 - 5 && p.x < x1 + 5 && p.y > y0 - 5 && p.y < y1 + 5) items.push({ x: p.x, y: p.y, r: .5, a: 1.8, f: () => { Ciudad.ped(g, p, S, k, sh); if (p.client) { const q = S(p.x, p.y); g.fillStyle = PAL.mostaza; g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, q.y - 12 * Math.max(.6, k * .4) - 6, 7, 0, TAU); g.fill(); g.stroke(); g.fillStyle = PAL.negro; g.font = '700 11px Cuerpo, sans-serif'; g.textAlign = 'center'; g.fillText('!', q.x, q.y - 12 * Math.max(.6, k * .4) - 2); g.textAlign = 'left'; } } });
+    for (const p of Ciudad.peds) if (p.x > x0 - 5 && p.x < x1 + 5 && p.y > y0 - 5 && p.y < y1 + 5) items.push({ x: p.x, y: p.y, r: .5, a: 1.8, f: () => { Ciudad.ped(g, p, S, k, sh); if (p.client) { const q = S(p.x, p.y); g.fillStyle = PAL.mostaza; g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, q.y - 12 * Math.max(.6, k * .4) - 6, 7, 0, TAU); g.fill(); g.stroke(); g.fillStyle = PAL.negro; g.font = '700 11px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.fillText('!', q.x, q.y - 12 * Math.max(.6, k * .4) - 2); g.textAlign = 'left'; } } });
     if (typeof Gente !== 'undefined') Gente.items(st, items, g, S, k, sh, x0, y0, x1, y1);
     if (st.mode !== 'ride') { if (pz <= 0) items.push({ x: st.x, y: st.y, r: st.mode === 'veh' ? this.V(st).len / 2 : .6, a: st.mode === 'veh' ? 1.6 : 1.8, f: dibJug }); else altos.push([pz, dibJug]); }
     for (const it of items) it.y = it.y == null ? 0 : it.y;
@@ -600,15 +600,15 @@ const Libre = EM.modes.libre = {
     if (MAP.ready) { if (k < .07) { const m = MAP.mini(), s = k * MAP.miniK; g.imageSmoothingEnabled = true; g.drawImage(m, w / 2 - mx * k, h / 2 - my * k, m.width * s, m.height * s); } else { MAP.prisa = now() + .018; MAP._hechos = 0; MAP.drawTop(g, w, h, mx, my, k); MAP.prisa = 0; MAP._pend = 1; } if (k >= .3) MAP.drawLabels(g, w, h, mx, my, k, dpr, 0); }
     for (const l of NET.lines) { if (l.kind !== 'feeder') continue; g.strokeStyle = l.color; g.globalAlpha = .85; g.lineWidth = 1.8 * dpr; g.setLineDash([4 * dpr, 3 * dpr]); g.lineJoin = 'round'; g.beginPath(); l.P.pts.forEach((p, i) => { const q = S(p.x, p.y); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.stroke(); g.setLineDash([]); g.globalAlpha = 1; }   // 3.1 · las rutas de los alimentadores
     for (const l of NET.lines) { if (l.kind === 'future' || l.kind === 'feeder' || l.kind === 'escalator') continue; g.strokeStyle = l.color; g.lineWidth = (l.kind === 'metro' ? 4 : 2.6) * dpr; g.lineJoin = 'round'; g.beginPath(); l.P.pts.forEach((p, i) => { const q = S(p.x, p.y); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.stroke(); }
-    const C = this.mapaCosas(st), vis = Save.d.gente || {}; g.textAlign = 'center'; g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, sans-serif';
+    const C = this.mapaCosas(st), vis = Save.d.gente || {}; g.textAlign = 'center'; g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, Senales, sans-serif';
     for (const o of C) { const q = S(o.x, o.y); if (q.x < -20 || q.y < -20 || q.x > w + 20 || q.y > h + 20) continue;
       if (o.t === 'est') { g.fillStyle = '#fff'; g.strokeStyle = o.c; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(q.x, q.y, 3.8 * dpr, 0, TAU); g.fill(); g.stroke(); if (M.k > .09) { g.lineWidth = 3 * dpr; g.strokeStyle = 'rgba(15,34,56,.85)'; g.strokeText(o.n, q.x, q.y - 7 * dpr); g.fillStyle = '#fff'; g.fillText(o.n, q.x, q.y - 7 * dpr); } }
-      else if (M.k > .16) { const e = o.t === 'hito' ? '🏛' : vis[(st.gente.find(p => p.G.n === o.n) || { G: {} }).G.id] ? '🙂' : '💬'; g.font = Math.round(14 * dpr) + 'px sans-serif'; g.fillText(e, q.x, q.y + 5 * dpr); g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, sans-serif'; if (M.k > .45) { g.lineWidth = 3 * dpr; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(o.n, q.x, q.y + 18 * dpr); g.fillStyle = '#0f2238'; g.fillText(o.n, q.x, q.y + 18 * dpr); } } }
+      else if (M.k > .16) { const e = o.t === 'hito' ? '🏛' : vis[(st.gente.find(p => p.G.n === o.n) || { G: {} }).G.id] ? '🙂' : '💬'; g.font = Math.round(14 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText(e, q.x, q.y + 5 * dpr); g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, Senales, sans-serif'; if (M.k > .45) { g.lineWidth = 3 * dpr; g.strokeStyle = 'rgba(255,255,255,.9)'; g.strokeText(o.n, q.x, q.y + 18 * dpr); g.fillStyle = '#0f2238'; g.fillText(o.n, q.x, q.y + 18 * dpr); } } }
     // destino marcado y tú
     const J = st.goal || st.job || st.guia; if (J && J.x != null) { const q = S(J.x, J.y); g.fillStyle = PAL.mostaza; g.strokeStyle = PAL.negro; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(q.x - 7 * dpr, q.y - 16 * dpr); g.arc(q.x, q.y - 18 * dpr, 7 * dpr, Math.PI * .8, Math.PI * .2); g.closePath(); g.fill(); g.stroke(); }
     if (M.sel) { const q = S(M.sel.x, M.sel.y); g.strokeStyle = '#fff'; g.lineWidth = 3 * dpr; g.beginPath(); g.arc(q.x, q.y, 11 * dpr, 0, TAU); g.stroke(); }
     const q = S(st.x, st.y); g.save(); g.translate(q.x, q.y); g.rotate(st.h); g.fillStyle = PAL.naranja; g.strokeStyle = '#fff'; g.lineWidth = 2 * dpr; g.beginPath(); g.moveTo(11 * dpr, 0); g.lineTo(-7 * dpr, -8 * dpr); g.lineTo(-3 * dpr, 0); g.lineTo(-7 * dpr, 8 * dpr); g.closePath(); g.fill(); g.stroke(); g.restore();
-    g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 ' + Math.round(10 * dpr) + 'px Cuerpo, sans-serif'; g.fillText('N ↑', 10 * dpr, h - 10 * dpr);
+    g.textAlign = 'left'; g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 ' + Math.round(10 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText('N ↑', 10 * dpr, h - 10 * dpr);
   },
   mapaToca(cx, cy) {
     const M = this._mapa, st = M.st, r = M.cv.getBoundingClientRect(), x = M.x + (cx - r.left - r.width / 2) / M.k, y = M.y + (cy - r.top - r.height / 2) / M.k; let best = null, bd = 22 / M.k;
@@ -747,11 +747,11 @@ const Libre = EM.modes.libre = {
   hud3D(g, st, W, H, zj) {
     const dpr = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), P = (x, y, z) => G3.toScreen(x, z, y, W, H);
     const rot = (t, x, y, col) => { g.lineWidth = 3 * dpr; g.strokeStyle = 'rgba(255,255,255,.92)'; g.strokeText(t, x, y); g.fillStyle = col || '#0f2238'; g.fillText(t, x, y); };
-    g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, sans-serif'; g.textAlign = 'center';
+    g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center';
     if (typeof Gente !== 'undefined') for (const p of Gente.todos(st)) { const d = dist(p.x, p.y, st.x, st.y); if (d > 40) continue; const q = P(p.x, p.y, MAP.elevM(p.x, p.y) + 2.3); if (q) rot(p.G.n + ((Save.d.gente || {})[p.G.id] || p.tur ? '' : ' 💬'), q.x, q.y); }
     for (const h of NET.stations) { if (Math.abs(h.x - st.x) > 500 || Math.abs(h.y - st.y) > 500 || !h.lines.some(l => l.kind === 'metro' || l.kind === 'tram' || l.kind === 'cable')) continue; const l = h.lines.find(l => l.kind === 'metro' || l.kind === 'tram') , q = P(h.x, h.y, (l ? G3.zOn(l, NET.project(l.P, h.x, h.y).s) : MAP.elevM(h.x, h.y)) + 9); if (q) rot('🚉 ' + h.name, q.x, q.y, '#1C5C9C'); }
     if (EM.mundoRPG && EM.mundoRPG.hud3D) EM.mundoRPG.hud3D(g, st, P, rot, dpr);
-    if (st.vista3 !== '1p' && st.mode !== 'ride') { const yo = P(st.x, st.y, zj + (st.jumpY || 0) + (st.mode === 'veh' ? 4.5 : 3.2)); if (yo) { g.font = '800 ' + Math.round(12 * dpr) + 'px Cuerpo, sans-serif'; rot('Tú', yo.x, yo.y - 6 * dpr, '#c2410c'); } }
+    if (st.vista3 !== '1p' && st.mode !== 'ride') { const yo = P(st.x, st.y, zj + (st.jumpY || 0) + (st.mode === 'veh' ? 4.5 : 3.2)); if (yo) { g.font = '800 ' + Math.round(12 * dpr) + 'px Cuerpo, Senales, sans-serif'; rot('Tú', yo.x, yo.y - 6 * dpr, '#c2410c'); } }
     g.textAlign = 'left';
     // el destino: anillo en pantalla o flecha al borde, según hacia dónde queda respecto a la cámara
     const J = st.goal || st.job || st.guia; if (J && J.x != null) { const q = P(J.x, J.y, MAP.elevM(J.x, J.y) + 2), inside = q && q.x > 20 && q.x < W - 20 && q.y > 60 && q.y < H - 20;
@@ -769,7 +769,7 @@ const Libre = EM.modes.libre = {
     const GJ = st.goal || st.job; if (GJ && GJ.x != null) { const q = S(GJ.x, GJ.y), d = Math.hypot(q.x - cx, q.y - cy), f = d > R - 6 ? (R - 6) / d : 1; g.fillStyle = PAL.mostaza; g.beginPath(); g.arc(cx + (q.x - cx) * f, cy + (q.y - cy) * f, 4 * dpr, 0, TAU); g.fill(); }
     g.save(); g.translate(cx, cy); g.rotate(st.h); g.fillStyle = PAL.naranja; g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.beginPath(); g.moveTo(7 * dpr, 0); g.lineTo(-5 * dpr, -5 * dpr); g.lineTo(-5 * dpr, 5 * dpr); g.closePath(); g.fill(); g.stroke(); g.restore();
     g.restore(); g.strokeStyle = PAL.negro; g.lineWidth = 3 * dpr; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke(); g.strokeStyle = PAL.mante; g.lineWidth = 1.5 * dpr; g.stroke();
-    g.fillStyle = PAL.mante; g.font = '800 ' + (9 * dpr) + 'px Cuerpo, sans-serif'; g.textAlign = 'center'; g.fillText('N', cx, cy - R + 11 * dpr); g.textAlign = 'left';
+    g.fillStyle = PAL.mante; g.font = '800 ' + (9 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.fillText('N', cx, cy - R + 11 * dpr); g.textAlign = 'left';
   },
   ai(st) { return null; }
 };

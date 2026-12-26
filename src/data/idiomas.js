@@ -175,13 +175,13 @@ Casi cenital~Almost top-down
 Calidad gráfica~Graphics quality
 Normal~Normal
 Celular modesto~Modest phone
-⚙️ Flexibilidad~⚙️ Flexibility
+⚙ Flexibilidad~⚙ Flexibility
 Manejo de los modos~Driving style
 🎓 Realista~🎓 Realistic
 Mano (Ciudad Libre)~Hand (Free City)
 Diestra~Right
 Zurda: joystick a la derecha~Left: joystick on the right
-✂️ Pantalla en #D (Ciudad Libre)~✂️ #D screen (Free City)
+✂ Pantalla en #D (Ciudad Libre)~✂ #D screen (Free City)
 En mitades: arriba cámara, abajo manejo~Split: camera above, controls below
 Clásica: joystick amplio~Classic: wide joystick
 Joystick (Ciudad Libre)~Joystick (Free City)

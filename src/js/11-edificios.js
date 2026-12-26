@@ -361,6 +361,6 @@ Object.assign(VC, {
   /* rótulos de los campus universitarios (de cerca) */
   rotulosCampus(texto, S, k, kc, dpr, night) {
     if (kc < .7 || !this.campus) return;
-    for (const o of this.campus) { if (o.A < (kc < 1.1 ? 150000 : 20000)) continue; const [x, y] = S(o.x, o.y); texto(o.n, x, y, 0, '700 ' + clamp(kc * 4.4, 10, 13) * dpr + 'px Cuerpo, sans-serif', night > .4 ? '#d8f0ff' : '#14365a', night > .4 ? 'rgba(10,16,26,.85)' : 'rgba(240,248,236,.92)', 3 * dpr); }
+    for (const o of this.campus) { if (o.A < (kc < 1.1 ? 150000 : 20000)) continue; const [x, y] = S(o.x, o.y); texto(o.n, x, y, 0, '700 ' + clamp(kc * 4.4, 10, 13) * dpr + 'px Cuerpo, Senales, sans-serif', night > .4 ? '#d8f0ff' : '#14365a', night > .4 ? 'rgba(10,16,26,.85)' : 'rgba(240,248,236,.92)', 3 * dpr); }
   }
 });

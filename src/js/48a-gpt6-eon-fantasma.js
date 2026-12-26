@@ -95,7 +95,7 @@
       for (let k = Math.max(0, i0 - 600), k1 = Math.min(F.length - 1, i0 + 600); k <= k1; k++) { const ex = F[k][0] - qx, ey = F[k][1] - qy, d = ex * ex + ey * ey; if (d < db) { db = d; kb = k; } }
       const lejos = db > 250000, dif = trial.t - kb * .1, s1 = Math.abs(dif).toFixed(1).replace('.', ',');
       const txt = lejos ? '👻 a ' + Math.round(gap) + ' m' : Math.abs(dif) < .15 ? '👻 a la par' : dif > 0 ? '👻 te lleva ' + s1 + ' s' : '👻 le llevas ' + s1 + ' s';
-      g.save(); g.font = '700 13px Cuerpo, system-ui, sans-serif'; const bx = 8, by = Math.round(vp.h * .4), bw = Math.ceil(g.measureText(txt).width) + 20;
+      g.save(); g.font = '700 13px Cuerpo, Senales, system-ui, sans-serif'; const bx = 8, by = Math.round(vp.h * .4), bw = Math.ceil(g.measureText(txt).width) + 20;
       g.globalAlpha = .84; g.fillStyle = lejos || Math.abs(dif) < .15 ? '#154a80' : dif > 0 ? '#8a2a2e' : '#2f6b3c'; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, 26, 13); else g.rect(bx, by, bw, 26); g.fill();
       g.globalAlpha = 1; g.fillStyle = '#f1ece0'; g.textAlign = 'left'; g.fillText(txt, bx + 10, by + 18);
       if(typeof G3!=='undefined'&&G3.cv&&G3.cv.style.display!=='none'&&G3.toScreen&&G3.vw&&G3.vh){

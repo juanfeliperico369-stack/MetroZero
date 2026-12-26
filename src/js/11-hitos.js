@@ -175,6 +175,6 @@ Object.assign(VC, {
   },
   /* nombres de los hitos (de cerca), sobre su volumen */
   rotulosHitos(texto, S, k, kc, dpr, night) {
-    if (kc < 1.1) return; for (const H of this.HT) { if (H.libre) continue; const [x, y] = S(H.cx, H.cy - Math.min(H.h, 60) * this.ob - 3); texto(H.n, x, y, 0, 'italic 700 ' + clamp(kc * 4.2, 9, 12) * dpr + 'px Cuerpo, sans-serif', night > .4 ? '#ffe2a8' : '#3a2a12', night > .4 ? 'rgba(10,16,26,.85)' : 'rgba(250,246,236,.92)', 3 * dpr); }
+    if (kc < 1.1) return; for (const H of this.HT) { if (H.libre) continue; const [x, y] = S(H.cx, H.cy - Math.min(H.h, 60) * this.ob - 3); texto(H.n, x, y, 0, 'italic 700 ' + clamp(kc * 4.2, 9, 12) * dpr + 'px Cuerpo, Senales, sans-serif', night > .4 ? '#ffe2a8' : '#3a2a12', night > .4 ? 'rgba(10,16,26,.85)' : 'rgba(250,246,236,.92)', 3 * dpr); }
   }
 });

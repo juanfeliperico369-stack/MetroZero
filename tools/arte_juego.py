@@ -218,6 +218,9 @@ def main():
     for (id_, f, enc, uso) in SVG:
         s = svg_min(open(os.path.join(C, f), encoding='utf-8').read())
         arte[id_] = s; filas.append((id_, enc, 'vectorial/svg/' + f, uso, 'SVG', len(s.encode()))); total += len(s.encode())
+    # 4.1 · retratos, escenas, postales, medallas e íconos de modo se dibujan por código (src/js/98b1-atlas-tinta.js): no se embeben
+    arte = {k: v for k, v in arte.items() if not re.match(r'ret_|esc_(?!sub_)|iso_|logro_|ico_|portada$|carga$', k)}
+    filas = [f for f in filas if f[0] in arte]; total = sum(len(v.encode()) for v in arte.values())
     js = ('/* ARTE DEL JUEGO · generado por tools/arte_juego.py desde arte/entregas/. No editar a mano.\n'
           '   Uso: Atlas.img(id) / Atlas.url(id) en src/js/19-atlas.js; si falta un id, el juego dibuja su respaldo procedural. */\n'
           'const ARTE = ' + json.dumps(arte, ensure_ascii=False, separators=(',', ':')).replace('","', '",\n"') + ';\n')

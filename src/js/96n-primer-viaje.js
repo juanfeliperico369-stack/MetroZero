@@ -9,7 +9,7 @@
   const PASOS = [
     ['🚉 Primer viaje · 1 de 3: camina hasta la estación que marca la flecha', st => st._primV.dEst < 28],
     ['🚲 2 de 3: súbete a un vehículo (toca el botón de abajo junto a una bici EnCicla, una moto o una patineta)', st => st.mode === 'veh'],
-    ['🛣️ 3 de 3: rueda 250 m por la ciudad', st => st._primV.km >= 250]
+    ['🛣 3 de 3: rueda 250 m por la ciudad', st => st._primV.km >= 250]
   ];
   const PV = EM.primerViaje = {
     toca() { return !Save.d.primerViaje && (Save.d.stats.games | 0) < 3; },

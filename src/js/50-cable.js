@@ -73,8 +73,8 @@ const Cable = EM.modes.cable = {
     if (st.win) for (let i = 0; i < st.m.length; i++) { const v = st.m[i]; if (!(v & DE) && !(v & DS)) continue; for (const d of [DE, DS]) { if (!(v & d)) continue; const x = i % st.W, y = i / st.W | 0, [dx, dy] = DXY[d], f = (st.t * .8 + h2(i, d, 1)) % 1; Art.cabin(g, G.ox + (x + .5 + dx * f) * cs, G.oy + (y + .5 + dy * f) * cs + cs * .1, Math.max(1, cs / 26), col); } }
     if (!EM.headless) Mundo.overlay(g, vp.w, vp.h, st.t, { soft: true });
     for (const f of st.fx) { g.fillStyle = f.c; g.fillRect(G.ox + (f.x + f.vx * (2 - f.t)) * cs, G.oy + (f.y + f.vy * (2 - f.t) * 2) * cs, cs * .12, cs * .2); }
-    g.fillStyle = PAL.blanco; g.font = '700 ' + Math.max(18, vp.h * .05) + 'px Titulos, sans-serif'; g.fillText((line ? line.name : 'Metrocable').toUpperCase(), 12, Math.max(24, vp.h * .06));
-    if (st.win) { g.fillStyle = PAL.negro; g.font = '700 ' + Math.max(26, vp.h * .08) + 'px Titulos, sans-serif'; g.textAlign = 'center'; g.fillText('¡LÍNEA EN SERVICIO!', vp.w / 2 + 2, vp.h * .5 + 2); g.fillStyle = PAL.blanco; g.fillText('¡LÍNEA EN SERVICIO!', vp.w / 2, vp.h * .5); g.textAlign = 'left'; }
+    g.fillStyle = PAL.blanco; g.font = '700 ' + Math.max(18, vp.h * .05) + 'px Titulos, Senales, sans-serif'; g.fillText((line ? line.name : 'Metrocable').toUpperCase(), 12, Math.max(24, vp.h * .06));
+    if (st.win) { g.fillStyle = PAL.negro; g.font = '700 ' + Math.max(26, vp.h * .08) + 'px Titulos, Senales, sans-serif'; g.textAlign = 'center'; g.fillText('¡LÍNEA EN SERVICIO!', vp.w / 2 + 2, vp.h * .5 + 2); g.fillStyle = PAL.blanco; g.fillText('¡LÍNEA EN SERVICIO!', vp.w / 2, vp.h * .5); g.textAlign = 'left'; }
   },
   ai(st) { if (st.win) return null; for (let i = 0; i < st.m.length; i++) if (st.m[i] && st.m[i] !== st.sol[i] && st.m[i] !== 15) return { k: 'rot', i }; return null; }
 };

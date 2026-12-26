@@ -109,7 +109,7 @@ const Story = EM.story = {
     } else { Art.cover(g, W, H, t, night || sc === 'atardecer' && (t % 20) > 10); }
     // Rosalba (abuela con uniforme del metro y su tinto)
     if (sc !== 'control' && sc !== 'metroplus') { const x = 268, y = 176; g.fillStyle = PAL.negro; g.fillRect(x - 11, y - 50, 22, 50); g.fillStyle = '#12446c'; g.fillRect(x - 10, y - 40, 20, 34); g.fillStyle = '#f1c9a5'; g.fillRect(x - 7, y - 50, 14, 11); g.fillStyle = '#e8e8e8'; g.fillRect(x - 8, y - 53, 16, 5); g.fillStyle = PAL.mante; g.fillRect(x - 10, y - 34, 20, 3); g.fillStyle = '#f3efe6'; g.fillRect(x + 8, y - 26, 6, 6); g.fillStyle = '#5a3417'; g.fillRect(x + 9, y - 25, 4, 2); g.fillStyle = '#333'; g.fillRect(x - 8, y - 6, 6, 6); g.fillRect(x + 2, y - 6, 6, 6); }
-    g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, 0, W, 14); g.fillStyle = PAL.mante; g.font = '700 10px Cuerpo, sans-serif'; g.fillText('LA ÚLTIMA VUELTA · CAP. ' + (this.ch + 1) + ' · ' + CAPS[this.ch].t.toUpperCase(), 6, 10);
+    g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, 0, W, 14); g.fillStyle = PAL.mante; g.font = '700 10px Cuerpo, Senales, sans-serif'; g.fillText('LA ÚLTIMA VUELTA · CAP. ' + (this.ch + 1) + ' · ' + CAPS[this.ch].t.toUpperCase(), 6, 10);
   },
   bind() { $('#stNext').onclick = () => { Snd.init(); this.next(); }; $('#stSkip').onclick = () => this.mission(); $('#stCv').onclick = () => this.next(); }
 };

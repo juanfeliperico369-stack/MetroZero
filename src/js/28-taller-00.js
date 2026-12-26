@@ -3,7 +3,7 @@
   const T = EM.taller = {};
   T.rotulo = (g, texto, x, y, ancho, alto, ocupados) => {
     g.save();
-    g.font = 'bold 13px Cuerpo, sans-serif';
+    g.font = 'bold 13px Cuerpo, Senales, sans-serif';
     const w = Math.ceil(g.measureText(texto).width) + 12, h = 22;
     for (const [dx, dy] of [[14,-h-6],[-w-14,-h-6],[14,8],[-w-14,8]]) {
       const l = x + dx, t = y + dy, r = l + w, b = t + h;
@@ -22,7 +22,7 @@
       let etiqueta=b.querySelector('.taller-etiqueta');
       if (!etiqueta) {
         etiqueta=document.createElement('span'); etiqueta.className='taller-etiqueta';
-        etiqueta.style.cssText='display:block;font:700 11px/13px Cuerpo,sans-serif';
+        etiqueta.style.cssText='display:block;font:700 11px/13px Cuerpo, Senales,sans-serif';
         b.append(etiqueta);
       }
       const original=b.querySelector('small'); if (original) original.hidden=true;

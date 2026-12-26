@@ -223,4 +223,7 @@ Los hechos más delicados se revisaron en prensa y entidades; el resto es histor
 | Población venezolana en Medellín | El Colombiano, con datos de Migración Colombia |
 | Obras de arte en las estaciones | https://www.metrodemedellin.gov.co · El Colombiano |
 
-**Por confirmar con la comunidad:** las fechas de Barrio Comparsa y Nuestra Gente (van sin año exacto) y el detalle de Son Batá.
+**Confirmado el 25‑dic‑2026** (lo que cuenta el juego coincide):
+- Nuestra Gente: nació en 1987 en Santa Cruz, con la casa amarilla como centro cultural (Universidad de Antioquia, informe de 2010: https://bibliotecadigital.udea.edu.co/bitstream/10495/17722/1/CifuentesSandra_2010_InformeCorporacionCultural.pdf).
+- Barrio Comparsa: 1990, en Manrique Oriental (ICAF Rotterdam: https://icafrotterdam.com/?p=2682). Es una sola fuente; el juego dice «en los noventa».
+- Son Batá: grupo afro de familias venidas del Chocó, con chirimía y rap; cumplió 20 años en enero de 2024 (El Colombiano: https://www.elcolombiano.com/cultura/20-anos-de-son-bata-comuna-13-DN23486234).
