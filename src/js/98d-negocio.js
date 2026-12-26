@@ -65,7 +65,7 @@
       if (v && E.precios.apoyo.length) h += `<h3>Apoyar sin comprar nada</h3><div class="row">${E.precios.apoyo.map((p, i) => `<button class="btn sm" data-ap="${i}">${this.precioTxt('apoyo_' + i)}</button>`).join('')}</div>`;
       if (web) {
         h += `<h3>Apoyar</h3><div class="row">${E.donar.map((d, i) => bt(d.n, d.url, 'donar.' + i)).join('')}<button class="btn sm gh" id="tiCo">Contarle a alguien</button></div>`;
-        if (http) h += `<h3>Descargar para tu computador</h3><p class="m">El juego completo, gratis y sin internet.</p><div class="row">${E.descargas.map(d => `<a class="btn sm" href="${d.f}" download>${esc(d.n)}</a>`).join('')}</div>`;
+        if (http) h += `<h3>Descargar para tu computador</h3><p class="m">El juego completo, gratis y sin internet, con la ciudad en 3D.</p><div class="row">${E.descargas.map(d => `<a class="btn sm" href="${d.f}" download>${esc(d.n)}</a>`).join('')}</div>`;
         h += `<h3>Dónde jugar</h3><p class="m">Comprarlo en una tienda es otra forma de apoyarlo.</p><div class="tiendas">${E.tiendas.map((t, i) => `<button ${t.url ? '' : 'disabled'} data-ir="tiendas.${i}"><b>${esc(t.n)}</b><small>${t.url ? esc(t.d) : 'Muy pronto'}</small></button>`).join('')}</div>`;
       }
       h += `<h3>Más juegos del valle</h3><div class="tiendas">${E.juegos.map((t, i) => `<button data-ir="juegos.${i}"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></button>`).join('')}</div><p class="pag" style="margin-top:16px">Un anuncio corto al terminar cada nivel nuevo de la campaña: cien en total, y ninguno en el resto del juego.</p>`;

@@ -1,4 +1,4 @@
-# Biblia de El Metro y El Metro 3D
+# Biblia de El Metro
 
 > Documento madre del proyecto (20‑dic‑2026). Resume visión, mundo, juego, arte, técnica y negocio. El detalle vive en los
 > documentos que cita. Las cuatro IAs que se relevan lo mantienen al día de forma breve.
@@ -50,14 +50,15 @@
   - logros con medallas;
   - taller de la bici (llanta y cadena).
 - **Arcade por defecto y realista como opción.** Nunca se amarra el control con un diálogo.
-- **El Metro 3D:** una sola cámara cenital que se acerca casi a tercera persona, con las ciclorrutas de Run City (commit fijo en `src/3d/run-city.json`) y la firma de El Metro: tinta azul de dibujo técnico y bruma de cordillera.
+- **La ciudad, dibujada o en 3D:** es la misma partida. Se elige en la portada, en Ajustes o en la Pausa, y cambia sin salir. En 3D hay una sola cámara cenital, con la misma tinta de la ciudad dibujada; de noche se encienden ventanas y faroles.
 
-## 5. Ediciones
-| Edición | Qué es | Web | APK |
-|---|---|---|---|
-| **Original** | La dirección del autor | raíz de `gh-pages` | `co.metrozero.elmetro` «El Metro» |
-| **Edición Claude** | El mismo juego con otra firma (sello, acento verde, barra limpia, reto primero) y las mejoras de la fase B | `/edicion-claude/` (mismo guardado) | `co.metrozero.elmetro.claude` «El Metro EC» |
-| **El Metro 3D** | El mundo 3D | `/3d/` | `co.metrozero.elmetro3d` «El Metro 3D» |
+## 5. Un solo juego (desde la 5.0)
+| Qué | Dónde |
+|---|---|
+| Página | raíz de `gh-pages`. `/3d/` y `/edicion-claude/` llevan allá con su opción puesta |
+| APK | `co.metrozero.elmetro` «El Metro», con la ciudad 3D adentro |
+| Computador | `descargas/El-Metro-Computador.zip` (Windows, Mac y Linux) |
+| Interfaz limpia | Ajustes: menos fichas arriba y el reto del día primero (era la otra edición) |
 
 ## 6. Arte
 - **Paleta:** papel `#f1ece0`, tinta `#154a80` y los colores de línea.
@@ -69,7 +70,7 @@
 **Desde la 4.1 (manda sobre lo anterior de esta sección):** tinta gruesa con dos pasadas, color un poco fuera de registro y trama de puntos, como un afiche de imprenta popular. Letra de rótulo pintado y letra de historieta propias. La interfaz usa tiquetes de cartón, la cenefa de las chivas y placas con filete. Los colores de las líneas no cambian. Todo se dibuja por código.
 
 ## 7. Técnica
-- **Un solo HTML** sin librerías ni internet (`node tools/build.mjs`). WebGL propio con recorte por cámara y regulador automático.
+- **Un solo HTML** sin internet (`node tools/build.mjs`). La ciudad 3D va adentro, inerte hasta que se elige; sus sectores, en `valle/`, al lado. La única pieza ajena es Three.js (MIT), también adentro. WebGL propio con recorte por cámara y regulador automático.
 - **Guardado:** `elmetro.v1`. Los campos nuevos llevan valor por defecto; lo pesado va en otra clave, como `elmetro.v1.fantasmas`.
 - **Pruebas:** autotest interno y `node tools/test.mjs 100`, con 0 errores.
 - **Android:** WebView con lector QR (`tools/apk.sh`).
@@ -88,6 +89,8 @@
 | 3.10–3.17 | El Metro 3D con Run City y su firma |
 | 3.18 | Calendario real y primer viaje |
 | 4.0 | La Línea Cien, cinemáticas, Tu red, el guía y la memoria del valle, doce idiomas, ciudad modernizada y canales de tienda |
+| 4.1 | Hecha a mano: letras propias y dibujo a tinta por código |
+| 5.0 | Un solo juego: la ciudad dibujada o en 3D, a elección |
 
 Detalle en `docs/BITACORA.md`.
 

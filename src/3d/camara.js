@@ -11,7 +11,7 @@
    baja de 8 a 14 m sobre el suelo del valle que tiene debajo. Lo que el juego pone encima (la flecha del destino, los globos de
    lo que dice la gente) cae sobre lo que señala, proyectado con esta cámara y con la curva del mundo redondeado de Run City. */
 import { THREE, Z_NORTE } from './mundo3d.js';
-import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
+import { MUNDO_CURVO } from './valle/juego/src/motor.js';
 
 const FOV = 0.88 * 180 / Math.PI;   // la de Libre.draw3D (0,88 rad)
 /* los tres ángulos de base de El Metro (VC.ANGULOS: Clásica, Más inclinada y Casi cenital). La cámara 3D de la 3.12 les daba 76°, 62°
@@ -37,7 +37,7 @@ export class CamaraM3D {
     const tz = st.camLibre ? alturaEn(tx, ty) : zj;
     const lj = lejos != null ? lejos : st.far;
     /* a pie, 44 m (en la 3D Cenital de la 3.12 eran 68: con la persona a escala del valle quedaba de 7 px); manejando, más lejos con la rapidez */
-    const distR = (lj ? 185 : st.mode === 'ride' ? 96 : st.mode === 'veh' ? lerp(72, 104, clamp(Math.abs(st.vf || 0) / Math.max(1, vmax), 0, 1)) : 44) / zu;
+    const distR = (lj ? 210 : st.mode === 'ride' ? 110 : st.mode === 'veh' ? lerp(92, 124, clamp(Math.abs(st.vf || 0) / Math.max(1, vmax), 0, 1)) : 84) / zu;   // (5.0) a pie, 84 m: la cuadra entera, con sus fachadas y sus techos
     const ex = tx - Math.cos(F) * Math.cos(pitch) * distR, ey = ty - Math.sin(F) * Math.cos(pitch) * distR, ez = Math.max(tz + Math.sin(pitch) * distR, alturaEn(ex, ey) + lerp(14, 8, w));
     const E = this.E || (this.E = { x: ex, y: ey, z: ez }), f = st.camLibre ? 0.35 : 0.18;
     E.x += (ex - E.x) * f; E.y += (ey - E.y) * f; E.z += (ez - E.z) * f;

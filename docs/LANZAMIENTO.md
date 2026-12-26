@@ -48,7 +48,7 @@ El juego llama a cinco funciones y no cobra ni muestra precios mientras no exist
 | Destino | Comando | Sale en |
 |---|---|---|
 | Página oficial | `node tools/build.mjs` | `dist/` |
-| Windows, Mac y Linux gratis | `node tools/paquetes.mjs` | `dist/descargas/` |
+| Windows, Mac y Linux gratis, en una sola descarga | `node tools/paquetes.mjs` | `dist/descargas/` |
 | Steam, Epic, Microsoft, Amazon | `node tools/paquetes.mjs --premium` | `dist/tiendas/` |
 | Android | `bash tools/apk.sh` | `dist/` |
 

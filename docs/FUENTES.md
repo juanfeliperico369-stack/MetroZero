@@ -227,3 +227,7 @@ Los hechos más delicados se revisaron en prensa y entidades; el resto es histor
 - Nuestra Gente: nació en 1987 en Santa Cruz, con la casa amarilla como centro cultural (Universidad de Antioquia, informe de 2010: https://bibliotecadigital.udea.edu.co/bitstream/10495/17722/1/CifuentesSandra_2010_InformeCorporacionCultural.pdf).
 - Barrio Comparsa: 1990, en Manrique Oriental (ICAF Rotterdam: https://icafrotterdam.com/?p=2682). Es una sola fuente; el juego dice «en los noventa».
 - Son Batá: grupo afro de familias venidas del Chocó, con chirimía y rap; cumplió 20 años en enero de 2024 (El Colombiano: https://www.elcolombiano.com/cultura/20-anos-de-son-bata-comuna-13-DN23486234).
+
+## La ciudad en 3D (5.0)
+- **Three.js r170**, © Three.js Authors, licencia MIT: `src/3d/valle/motor/vendor/`. Va dentro del juego.
+- **El valle en 3D:** módulos y datos de Run City, del mismo autor (commit en `src/3d/origen.json`). Los datos son © colaboradores de OpenStreetMap (ODbL), vía Overture Maps, con relieve SRTM de la NASA.

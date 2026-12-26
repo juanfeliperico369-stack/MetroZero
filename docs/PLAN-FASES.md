@@ -1,4 +1,4 @@
-# Plan por fases · El Metro y El Metro 3D (vivo, no estricto)
+# Plan por fases · El Metro (vivo, no estricto)
 
 > Lo usan las cuatro IAs que se relevan en este proyecto como si fueran una. Cada fila: lo pedido, lo que se hará y su estado.
 > Estados: **Completado** · **En proceso** · **No completado** · **Idea**. Las fases se pueden reabrir: lo que quede atrás se pule
@@ -72,7 +72,22 @@
 | Interfaz con carácter propio | Tiquetes de cartón, cenefa de chiva, placas con filete (`src/style.css`, bloque «4.1») | Completado |
 | Optimizar | 590 KB menos de láminas; portada lista en 1,6 s con el procesador 4 veces más lento; multitudes con estampillas | Completado |
 | Publicar la 4.1 | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |
-| Unir la 4.1 a `main` | La hace esta sección por PR, con el visto bueno del autor | En proceso |
+| Unir la 4.1 a `main` | PR n.º 41, con el visto bueno del autor | Completado |
 | Los diez repositorios del reel (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2, The‑Forge) | Son para motores nativos o Godot; El Metro va sin dependencias. El único útil es meshoptimizer, como herramienta para aligerar los modelos 3D de Run City (licencia MIT) | Revisado: ninguno entra en El Metro |
 | Historia en los otros diez idiomas | Espera los comentarios del autor a la historia, para no traducir dos veces | No completado |
 | Personajes del 3D con el mismo trazo | El corredor y El Metro 3D conservan sus modelos | Idea |
+| Llave privada de firma | Creada y entregada solo al autor; las APK 4.1.0 (versionCode 53) ya están firmadas con ella. `SECURITY.md` | Completado; falta que el autor guarde los secretos en GitHub y decida cuándo cambiar las APK de la página |
+
+## Fase F · Un solo juego (5.0, pedido del 26‑dic)
+| Tarea | Detalle | Estado |
+|---|---|---|
+| Unir la original, El Metro 3D y la Edición Claude | `98y-mapa.js`, `tools/valle3d.mjs`, `src/3d/`. Se retiran `--edicion`, `build-3d.mjs` y las dos APK aparte | Completado |
+| Elegir cómo se ve la ciudad | Portada, Ajustes y Pausa; cambia sin salir de la partida (`settings.mapa`) | Completado |
+| Todo dentro del proyecto | La ciudad 3D vive aquí (25 MB); ya no se construye con otro repositorio | Completado |
+| El 3D con la tinta del juego | Firma `vineta`, cámara a 84 m, ventanas y faroles de noche | Completado |
+| Una APK y una descarga de computador | 46 MB y 43 MB, con el 3D adentro | Completado |
+| Publicar la 5.0 | 26‑dic, con el visto bueno del autor: PR n.º 42; `el-metro.yml` publica la página y la APK se sube aparte | Completado |
+| Probar en un celular, un Windows y un Mac reales | Aquí se probó en Chromium | No completado |
+| Auditoría total por otra IA | El prompt está en `docs/auditorias/PROMPT-AUDITORIA-TOTAL.md`; deja sus notas en `docs/auditorias/` | Listo para usar |
+| Plan de negocios y simulación definitivos | Se hacen con lo que mida la auditoría | No completado |
+| Mudar el proyecto a un repositorio privado | El código, los documentos y la historia pasan al privado; la página, la APK y las descargas siguen públicas | No completado |

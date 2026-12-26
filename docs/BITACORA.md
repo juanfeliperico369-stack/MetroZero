@@ -1,5 +1,17 @@
 # Bitácora · El Metro
 
+## 26-dic-2026 · 5.0.0 (versionCode 54) · Un solo juego (sección de El Metro)
+- **Pedido:** no tener varias versiones; una definitiva que una la original y la 3D, con el tipo de mapa a elección, y todo propio y completo.
+- **Hecho:**
+  - la ciudad se ve dibujada o en 3D, y se cambia en la portada, en Ajustes o en la Pausa sin salir de la partida;
+  - la otra edición quedó como la opción «Interfaz limpia»;
+  - la ciudad 3D vive en este repositorio y va en la página, la APK y la descarga de computador;
+  - el 3D toma la tinta del juego: color entero, trazo grueso, cámara más abierta, ventanas y faroles de noche.
+- **Guardado:** `elmetro.v1`, con `settings.mapa` y `settings.limpia` nuevos.
+- **Probado:** 100 partidas con 0 errores; 100 de 100 niveles; `test-mapa.mjs` en verde.
+- **Publicado:** 26‑dic, con el visto bueno del autor.
+- **Falta:** probar en aparatos reales; la auditoría total; la mudanza al repositorio privado.
+
 ## 25-dic-2026 · 4.1.0 (versionCode 52) · Hecha a mano (sección de El Metro)
 - **Pedido:** que los diseños no parezcan hechos por una IA, con tipografías nuevas y dibujos más originales; terminar lo que falte, optimizar y volver a entregar todo.
 - **Hecho:**

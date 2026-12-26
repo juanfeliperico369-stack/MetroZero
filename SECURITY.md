@@ -1,4 +1,4 @@
-# Seguridad · El Metro y El Metro 3D
+# Seguridad · El Metro
 
 > Revisado el 15‑dic‑2026 por el Claude central, a pedido del autor («crea una buena seguridad y no lo dejes con fugas»). El
 > repositorio lo lleva ahora la sección de El Metro: esto es solo la revisión y lo que queda por hacer.
@@ -10,10 +10,13 @@
 - **El arreglo** (con el permiso del autor, porque obliga a desinstalar El Metro una vez):
   1. Crear una llave nueva y privada, que no entra al repositorio (`.gitignore` ya bloquea los `.jks`, salvo la de desarrollo).
   2. Guardarla en *Secrets* (`ELMETRO_KEYSTORE_B64`, `ELMETRO_STORE_PASSWORD`, `ELMETRO_KEY_ALIAS` y `ELMETRO_KEY_PASSWORD`).
-     `build.gradle.kts` ya las lee por variable de entorno, así que solo cambian los flujos `apk.yml` y `apk-3d.yml`.
+     `build.gradle.kts` ya las lee por variable de entorno, así que solo cambia el flujo `apk.yml`.
   3. Publicar con ella desde la versión siguiente y avisar en las notas: «desinstala El Metro una vez».
   4. Dejar la llave de desarrollo solo para las pruebas locales.
   5. Para Google Play: **Play App Signing**.
+- **Estado (26‑dic‑2026):** la llave privada ya existe y solo la tiene el titular (SHA‑256 `BA:ED:8C:06:25:20:7D:AE…`). `apk.yml`
+  firma con ella cuando estén los secretos `ELMETRO_KEYSTORE_B64`, `ELMETRO_STORE_PASSWORD` y `ELMETRO_KEY_ALIAS`;
+  sin ellos usa la de desarrollo y lo avisa. Las APK de la página siguen con la de desarrollo hasta que el titular dé el paso.
 - `gradle/actions/setup-gradle@v6` es una acción de terceros fijada a una etiqueta: conviene fijarla a su commit.
 
 ## Cómo avisar una falla de seguridad

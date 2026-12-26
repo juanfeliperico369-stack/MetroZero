@@ -15,14 +15,14 @@
      suelo.
    Todo va en mallas instanciadas por tipo (pocas llamadas de dibujo) y solo lo que está cerca. */
 import { THREE, Z_NORTE, aValle } from './mundo3d.js';
-import { crearPersonaje, VESTUARIO_BASE } from '../rc/comun/modelos/personaje.js';
-import { vehiculo, motoTrafico, ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
-import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
-import { Multitud } from '../rc/comun/modelos/cuerpo.js';
-import { busAlimentador } from '../rc/comun/modelos/bus-alimentador.js';
-import { paraderoAlimentador, estacionCorredor } from '../rc/comun/modelos/paradero-bus.js';
-import { Malla, materialPlano, mallaRueda, unir } from '../rc/comun/modelos/malla.js';
-import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
+import { crearPersonaje, VESTUARIO_BASE } from './valle/comun/modelos/personaje.js';
+import { vehiculo, motoTrafico, ESCALA_REAL } from './valle/comun/modelos/vehiculos.js';
+import { CIUDAD } from './valle/comun/modelos/ciudad.js';
+import { Multitud } from './valle/comun/modelos/cuerpo.js';
+import { busAlimentador } from './valle/comun/modelos/bus-alimentador.js';
+import { paraderoAlimentador, estacionCorredor } from './valle/comun/modelos/paradero-bus.js';
+import { Malla, materialPlano, mallaRueda, unir } from './valle/comun/modelos/malla.js';
+import { MUNDO_CURVO } from './valle/juego/src/motor.js';
 
 /* el rumbo de El Metro (a: 0 al este, crece hacia el sur) al giro en y de un modelo de Run City (su frente mira a −Z) */
 export const giroDe = a => Math.atan2(-Math.cos(a), -Math.sin(a));
@@ -170,7 +170,7 @@ export class Actores {
   }
   _escalas(zoomU) {
     const z = zoomU || 1, lejos = Math.max(0, Math.min(1, (1 - z) / 0.45)), cerca = Math.max(0, Math.min(1, (z - 1) / 2.6));
-    this.escalaJugador = 1.3 + 0.2 * lejos - 0.3 * cerca; this.escalaGente = 1.15 + 0.15 * lejos - 0.15 * cerca;
+    this.escalaJugador = 1.7 + 0.3 * lejos - 0.7 * cerca; this.escalaGente = 1.45 + 0.2 * lejos - 0.45 * cerca;   /* (5.0) con la cámara a 84 m, la gente un poco más grande: se reconoce y se sigue */
   }
   /* la altura del suelo del valle en un punto de El Metro (la calle; o el puente, si va arriba). Lo que cae en un sector aún sin armar
      (lejos) toma la altura del jugador: así nada queda 1 400 m bajo el valle */

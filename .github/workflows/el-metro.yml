@@ -1,0 +1,75 @@
+# El Metro, un solo juego (5.0): en cada PR a main se construye y se prueba, con la ciudad dibujada y la ciudad en 3D. Un push a
+# main, con las pruebas en verde, publica la página: el juego, su ciudad 3D (valle/), la descarga de computador y las direcciones
+# viejas (/3d/ y /edicion-claude/), que llevan al juego único. La APK, el documento único y el arte de la página no se tocan.
+# No le pide nada a otro repositorio: la ciudad 3D vive en src/3d.
+name: El Metro · probar y publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: el-metro-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  el-metro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Chromium y Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: El juego, construido
+        run: node tools/build.mjs
+
+      - name: Autotest y partidas del bot
+        run: node tools/test.mjs 20
+
+      - name: Un solo juego, dos maneras de ver la ciudad
+        run: node tools/test-mapa.mjs
+
+      - name: La descarga de computador
+        run: node tools/paquetes.mjs
+
+      - name: La página de siempre de gh-pages (solo main)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+          fetch-depth: 1
+
+      - name: Publicar (solo main, con las pruebas en verde)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          for d in valle 3d edicion-claude descargas; do mkdir -p "pages/$d"; rsync -a --delete "dist/$d/" "pages/$d/"; done
+          cp dist/index.html dist/sw.js dist/manifest.webmanifest dist/server.mjs dist/*.png dist/favicon.svg pages/
+          test "$(ls pages/valle | wc -l)" -gt 5000
+          cmp dist/index.html pages/index.html
+          cd pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la página."
+          else
+            git commit -q -m "El Metro: publicado desde ${GITHUB_SHA::8} con las pruebas en verde"
+            git push origin HEAD:gh-pages
+          fi
