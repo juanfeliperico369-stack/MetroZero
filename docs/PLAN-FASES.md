@@ -76,3 +76,4 @@
 | Los diez repositorios del reel (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2, The‑Forge) | Son para motores nativos o Godot; El Metro va sin dependencias. El único útil es meshoptimizer, como herramienta para aligerar los modelos 3D de Run City (licencia MIT) | Revisado: ninguno entra en El Metro |
 | Historia en los otros diez idiomas | Espera los comentarios del autor a la historia, para no traducir dos veces | No completado |
 | Personajes del 3D con el mismo trazo | El corredor y El Metro 3D conservan sus modelos | Idea |
+| Llave privada de firma | Creada y entregada solo al autor; las APK 4.1.0 (versionCode 53) ya están firmadas con ella. `SECURITY.md` | Completado; falta que el autor guarde los secretos en GitHub y decida cuándo cambiar las APK de la página |

@@ -14,6 +14,9 @@
   3. Publicar con ella desde la versión siguiente y avisar en las notas: «desinstala El Metro una vez».
   4. Dejar la llave de desarrollo solo para las pruebas locales.
   5. Para Google Play: **Play App Signing**.
+- **Estado (26‑dic‑2026):** la llave privada ya existe y solo la tiene el titular (SHA‑256 `BA:ED:8C:06:25:20:7D:AE…`). `apk.yml` y
+  `apk-3d.yml` firman con ella cuando estén los secretos `ELMETRO_KEYSTORE_B64`, `ELMETRO_STORE_PASSWORD` y `ELMETRO_KEY_ALIAS`;
+  sin ellos usan la de desarrollo y lo avisan. Las APK de la página siguen con la de desarrollo hasta que el titular dé el paso.
 - `gradle/actions/setup-gradle@v6` es una acción de terceros fijada a una etiqueta: conviene fijarla a su commit.
 
 ## Cómo avisar una falla de seguridad

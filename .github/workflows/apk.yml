@@ -45,6 +45,18 @@ jobs:
             fi
           fi
 
+      # La llave privada del titular (Settings → Secrets → Actions). Sin los secretos, firma con la llave de desarrollo y lo avisa.
+      - name: Preparar la llave de firma
+        env:
+          B64: ${{ secrets.ELMETRO_KEYSTORE_B64 }}
+          CLAVE: ${{ secrets.ELMETRO_STORE_PASSWORD }}
+          ALIAS: ${{ secrets.ELMETRO_KEY_ALIAS }}
+        run: |
+          if [ -z "$B64" ]; then echo "::warning::Sin la llave privada en los secretos: se firma con la llave de desarrollo"; exit 0; fi
+          [ -n "$CLAVE" ] && [ -n "$ALIAS" ] || { echo "::error::Falta ELMETRO_STORE_PASSWORD o ELMETRO_KEY_ALIAS"; exit 1; }
+          umask 077; printf '%s' "$B64" | base64 -d > "$RUNNER_TEMP/firma.jks"
+          { echo "ELMETRO_KEYSTORE=$RUNNER_TEMP/firma.jks"; echo "ELMETRO_STORE_PASSWORD=$CLAVE"; echo "ELMETRO_KEY_ALIAS=$ALIAS"; echo "ELMETRO_KEY_PASSWORD=$CLAVE"; } >> "$GITHUB_ENV"
+
       - name: Construir APK
         run: |
           args=()

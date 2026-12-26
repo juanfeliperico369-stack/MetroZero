@@ -84,3 +84,4 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
 - **Estado:** terminada, probada y publicada el 25‑dic. Unida a `main` con el PR n.º 41.
 - **Cómo se dibuja ahora:** todo sale del mismo trazo. Gente y retratos: `98a1-gente-tinta.js`. Escenas: `EM.comic.escena` en `98b-vinetas.js`. Medallas, postales e íconos de modo: `98b1-atlas-tinta.js` (un id nuevo se suma a sus tablas). No volver a meter láminas ni emojis de color.
 - **Letras:** `python tools/tipografia/hacer.py CARPETA_ALEGREYA` (necesita `fonttools` y `brotli`, y las Alegreya Sans 500 y 800 en woff2). Una señal nueva se dibuja en `signos.py`. En un lienzo, la fuente termina en `, Senales`.
+- **Firma:** la llave privada la tiene solo el autor; nunca se pide por el chat ni entra al repositorio. Una APK firmada con ella no se instala sobre las viejas: hay que exportar las partidas y desinstalar una vez.
