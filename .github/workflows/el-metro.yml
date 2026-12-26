@@ -43,7 +43,7 @@ jobs:
       - name: Un solo juego, dos maneras de ver la ciudad
         # por partes: aquí el 3D se dibuja sin tarjeta gráfica, y tres recorridos a la vez ahogan la máquina
         run: |
-          node tools/test-mapa.mjs --solo=web --capturas
+          node tools/test-mapa.mjs --solo=web
           node tools/test-mapa.mjs --solo=carpeta,sola
 
       - name: Si falló, lo que se veía

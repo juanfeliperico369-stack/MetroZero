@@ -7,7 +7,7 @@
    Uso: node tools/test-mapa.mjs [--capturas]   (antes: node tools/build.mjs) */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist'), OUT = path.join(ROOT, 'tools', 'out-3d'), CAPTURAS = process.argv.includes('--capturas'); if (CAPTURAS) fs.mkdirSync(OUT, { recursive: true });
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist'), OUT = path.join(ROOT, 'tools', 'out-3d'), CAPTURAS = process.argv.includes('--capturas'); fs.mkdirSync(OUT, { recursive: true });
 let fallas = 0; const t0 = Date.now(), seg = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s', Z_NORTE = (6.46 - 6.015) * 110574;
 const di = n => (c, m, extra) => { console.log((c ? '  ✓ ' : '  ✗ ') + n + ' · ' + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '') + ' (' + seg() + ')'); if (!c) fallas++; return c; };
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
@@ -19,7 +19,8 @@ const pedidos = [], servir = sinValle => new Promise(res => {
 });
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
 const pagina = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.errores = []; p.on('pageerror', e => p.errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errores.push(m.text().slice(0, 300)); }); return p; };
-const foto = async (p, n) => { if (CAPTURAS) await p.screenshot({ path: path.join(OUT, 'mapa-' + n + '.png') }); };
+const foto = async (p, n) => { if (CAPTURAS || n === 'error') await p.screenshot({ path: path.join(OUT, 'mapa-' + n + '.png') }); };
+/* espera por reloj y no por cuadros (waitForSelector mira en cada cuadro): sin tarjeta gráfica, el navegador puede pasar muchos segundos sin pintar */
 const espera = (p, fn, arg, ms = 240000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 250 }).then(() => true, () => false);
 /* si el juego abre un aviso de bienvenida, se cierra con su botón, como lo haría una persona */
 /* qué había en la pantalla cuando algo se detuvo */
@@ -74,7 +75,7 @@ async function web() {
     await elige(p, '3d'); ok(await espera(p, () => METRO3D.activo && !Game.paused, null, 60000), 'otra vez a 3D, ya sin volver a cargar');
     await p.click('#gPause'); await p.click('#pzX'); await espera(p, () => !METRO3D.activo, null, 20000);
     if (await p.evaluate(() => UI.cur === 'levels')) await p.click('#lBack'); if (await p.evaluate(() => UI.cur === 'cover')) await p.click('#bModos');
-    await p.waitForSelector('#menu', { state: 'visible', timeout: 15000 }); await p.click('#mList .modo[data-m="bus"]'); await p.waitForSelector('#levels', { state: 'visible', timeout: 15000 }); await p.click('#lBody [data-l]'); await avisos(p);
+    ok(await espera(p, () => UI.cur === 'menu', null, 60000), 'de la partida a todos los modos'); await p.click('#mList .modo[data-m="bus"]'); await espera(p, () => UI.cur === 'levels' && document.querySelector('#lBody [data-l]'), null, 60000); await p.click('#lBody [data-l]'); await avisos(p);
     ok(await en3d(p, 'bus') && !(await p.evaluate(() => METRO3D.error)), 'el bus, en 3D'); await avisos(p); const eb = await encima(p); ok(eb.px === 0, 'nada 2D encima del bus', eb); ok(await anda(p, 12), 'el bus arranca y avanza'); await foto(p, '5-bus');
     await elige(p, 'dibujo'); ok(await espera(p, () => !METRO3D.activo && !Game.paused, null, 20000) && await anda(p, 5), 'el bus sigue en la dibujada'); await elige(p, '3d');
     const fin = await p.evaluate(() => ({ em: EM.errors.slice(0, 5), claves: Object.keys(localStorage), mapa: JSON.parse(localStorage.getItem('elmetro.v1')).settings.mapa, ms: +METRO3D.ms.toFixed(1) }));
