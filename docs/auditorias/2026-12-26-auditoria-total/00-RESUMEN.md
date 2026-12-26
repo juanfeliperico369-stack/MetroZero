@@ -43,3 +43,6 @@ La historia y el cariño por el valle son de primera. Alrededor sobran modos, id
 4. **Después:** 100 personas jugando y decidir con datos.
 
 Detalle: `02-hallazgos.md` (35 hallazgos). Lo no comprobado: `12-no-pude-comprobar.md`.
+
+
+**Investigación externa posterior:** ver [13-investigacion-externa.md](13-investigacion-externa.md) (marcas, mercado, tiendas, menores y apoyos).
