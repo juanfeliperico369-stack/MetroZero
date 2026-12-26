@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Paquetes de computador (4.0), sin dependencias: el juego en un solo HTML y un lanzador que lo abre en su propia ventana.
-   node tools/paquetes.mjs            → dist/descargas/El-Metro-{Windows,Mac,Linux}.zip  (gratis, para la página)
+   node tools/paquetes.mjs            → dist/descargas/El-Metro-Computador.zip      (gratis, para la página: Windows, Mac y Linux)
    node tools/paquetes.mjs --premium  → dist/tiendas/El-Metro-Completo-*.zip             (canal premium, para las tiendas de pago)
    El guardado queda en el navegador que abre el juego y se respalda con «Exportar partidas». */
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { execFileSync } from 'node:child_process';
@@ -20,7 +20,9 @@ const LEE = so => `EL METRO\r\n\r\nPara jugar: ${so}\r\nTo play: ${so}\r\n\r\nFu
 const bat = '@echo off\r\nsetlocal enabledelayedexpansion\r\nset "J=%~dp0juego\\index.html"\r\nset "U=file:///!J:\\=/!"\r\nset "U=!U: =%%20!"\r\nfor %%B in ("%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Microsoft\\Edge\\Application\\msedge.exe" "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe" "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe" "%LocalAppData%\\Google\\Chrome\\Application\\chrome.exe") do if exist %%B (\r\n  start "" %%B --app="!U!"\r\n  exit /b\r\n)\r\nstart "" "%J%"\r\n';
 const mac = '#!/bin/bash\ncd "$(dirname "$0")" || exit 1\nU="file://$(pwd | sed \'s/ /%20/g\')/juego/index.html"\nfor A in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium"; do\n  if [ -d "/Applications/$A.app" ]; then open -na "$A" --args --app="$U"; exit 0; fi\ndone\nopen "juego/index.html"\n';
 const lin = '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\nU="file://$(pwd | sed \'s/ /%20/g\')/juego/index.html"\nfor A in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge brave-browser; do\n  if command -v "$A" >/dev/null 2>&1; then exec "$A" --app="$U"; fi\ndone\nexec xdg-open "juego/index.html"\n';
-fs.mkdirSync(out, { recursive: true }); const pre = PR ? 'El-Metro-Completo-' : 'El-Metro-';
-for (const [so, l, t] of [['Windows', ['El Metro.bat', bat], 'doble clic en «El Metro.bat»'], ['Mac', ['El Metro.command', mac, 0o755], 'doble clic en «El Metro.command» (la primera vez: clic derecho, Abrir)'], ['Linux', ['el-metro.sh', lin, 0o755], './el-metro.sh']]) {
-  const D = 'El Metro/', f = path.join(out, pre + so + '.zip'); fs.writeFileSync(f, zip([[D + l[0], l[1], l[2]], [D + 'LEEME.txt', LEE(t)], [D + 'juego/index.html', html], [D + 'juego/icon-512.png', ico], [D + 'juego/favicon-32.png', fs.readFileSync(path.join(src, 'favicon-32.png'))]])); console.log(path.relative(root, f), (fs.statSync(f).size / 1048576).toFixed(1) + ' MB');
-}
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+/* 5.0: el juego va entero, con la ciudad en 3D (juego/valle/). En la página, una sola descarga con los tres lanzadores; para las tiendas, un paquete por sistema */
+const D = 'El Metro/', J = [[D + 'juego/index.html', html], [D + 'juego/icon-512.png', ico], [D + 'juego/favicon-32.png', fs.readFileSync(path.join(src, 'favicon-32.png'))], ...fs.readdirSync(path.join(src, 'valle')).filter(f => f.endsWith('.js')).map(f => [D + 'juego/valle/' + f, fs.readFileSync(path.join(src, 'valle', f))])];
+const LZ = [['Windows', ['El Metro (Windows).bat', bat], 'doble clic en «El Metro (Windows).bat»'], ['Mac', ['El Metro (Mac).command', mac, 0o755], 'doble clic en «El Metro (Mac).command» (la primera vez: clic derecho, Abrir)'], ['Linux', ['el-metro-linux.sh', lin, 0o755], './el-metro-linux.sh']];
+const sale = (n, L) => { const f = path.join(out, n); fs.writeFileSync(f, zip([...L.map(l => [D + l[1][0], l[1][1], l[1][2]]), [D + 'LEEME.txt', LEE(L.map(l => (L.length > 1 ? '\r\n  ' + l[0] + ': ' : '') + l[2]).join(''))], ...J])); console.log(path.relative(root, f), (fs.statSync(f).size / 1048576).toFixed(1) + ' MB'); };
+if (PR) for (const l of LZ) sale('El-Metro-Completo-' + l[0] + '.zip', [l]); else sale('El-Metro-Computador.zip', LZ);

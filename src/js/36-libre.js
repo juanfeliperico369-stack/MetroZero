@@ -24,7 +24,7 @@ const SOLID_V = new Set([TT.MOUNT, TT.BRICK, TT.BLDG, TT.WATER, TT.CANAL, TT.LAN
 Music.SONGS.ciudad = { bpm: 100, root: 55, sc: [0, 2, 3, 5, 7, 9, 10], prog: [0, 3, 4, 3], bass: [1, 0, 0, 1, 0, 0, 1, 0], mel: .4, w: 'triangle' };
 const Libre = EM.modes.libre = {
   id: 'libre', name: 'Ciudad Libre', sub: 'Recorre el valle', music: 'ciudad', fullCanvas: true, endless: true,
-  tip: 'Un solo mundo 3D del Valle de Aburrá: cambia entre 3D Cenital 🛰, 3ª persona 🎮, 1ª persona 👁, Panorámica 🏔, Cine 🎬 o 2D/Pixel 🗺. Usa ⏫ para acelerador fijo, 📋 para abrir cualquier modo o zona Skate/Parkour y tu diario RPG, ● para subir/abordar y M o el minimapa para viajar.',
+  tip: 'El Valle de Aburrá entero, a tu ritmo. ● sube o aborda, 👁 acerca y aleja, ⏫ deja fijo el acelerador, 📋 abre los modos y tu diario, y el minimapa te lleva a donde quieras.',
   substeps: true,
   RITMOS: [['×1', 1, 1], ['×1,5', 1.5, 3], ['×2', 2, 6]],   // [rótulo, a pie y manejando, en metro, cable, tranvía o bus]
   escala(st) { const R = this.RITMOS[clamp(Save.d.settings.ritmo | 0, 0, 2)]; return st.mode === 'ride' ? R[2] : R[1]; },

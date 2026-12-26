@@ -1,5 +1,15 @@
 /* IDIOMAS (4.0) · la interfaz. Clave: la frase en español (las cifras son «#»). «t»: lo esencial en los doce idiomas. «en»: el resto en inglés. */
 const IDIOMAS = { orden: ['en', 'pt', 'fr', 'de', 'it', 'ru', 'tr', 'id', 'ja', 'zh', 'ko'], t: `
+Así se ve la ciudad~How the city looks~Como a cidade aparece~L’aspect de la ville~So sieht die Stadt aus~Come si vede la città~Как выглядит город~Şehrin görünümü~Tampilan kota~街の見え方~城市画面~도시 모습
+Dibujada~Drawn~Desenhada~Dessinée~Gezeichnet~Disegnata~Рисованный~Çizim~Gambar~イラスト~手绘~그림
+En 3D~In 3D~Em 3D~En 3D~In 3D~In 3D~В 3D~3D~3D~3D~3D~3D
+Liviana~Light~Leve~Légère~Schlank~Leggera~Лёгкий~Hafif~Ringan~軽い~轻便~가벼움
+Maqueta~Model~Maquete~Maquette~Modell~Plastico~Макет~Maket~Maket~ジオラマ~模型~디오라마
+El valle en 3D~The valley in 3D~O vale em 3D~La vallée en 3D~Das Tal in 3D~La valle in 3D~Долина в 3D~Vadi 3D~Lembah dalam 3D~3Dの谷~3D山谷~3D 계곡
+Preparando la ciudad…~Getting the city ready…~Preparando a cidade…~Préparation de la ville…~Die Stadt wird vorbereitet…~Preparo la città…~Готовим город…~Şehir hazırlanıyor…~Menyiapkan kota…~街を準備中…~正在准备城市…~도시 준비 중…
+Interfaz~Interface~Interface~Interface~Oberfläche~Interfaccia~Интерфейс~Arayüz~Antarmuka~画面表示~界面~화면
+Completa~Full~Completa~Complète~Vollständig~Completa~Полный~Tam~Lengkap~フル~完整~전체
+Limpia~Clean~Limpa~Épurée~Aufgeräumt~Pulita~Чистый~Sade~Bersih~すっきり~简洁~깔끔하게
 La campaña: cien niveles~The campaign: a hundred levels~A campanha: cem fases~La campagne : cent niveaux~Die Kampagne: hundert Level~La campagna: cento livelli~Кампания: сто уровней~Hikâye: yüz bölüm~Kampanye: seratus level~キャンペーン:全100レベル~战役:一百关~캠페인: 100개 레벨
 La Línea Cien~The Hundred Line~A Linha Cem~La Ligne Cent~Die Linie Hundert~La Linea Cento~Линия Сто~Yüzüncü Hat~Jalur Seratus~百号線~百号线~100호선
 Ciudad Libre~Free City~Cidade Livre~Ville Libre~Freie Stadt~Città Libera~Свободный город~Serbest Şehir~Kota Bebas~フリーシティ~自由城市~자유 도시
@@ -108,6 +118,16 @@ Importar partidas~Import saves~Importar jogos~Importer les parties~Spielstände 
 Buenos días~Good morning~Bom dia~Bonjour~Guten Morgen~Buongiorno~Доброе утро~Günaydın~Selamat pagi~おはよう~早上好~좋은 아침이에요
 Medellín y el Valle de Aburrá en metro, tranvía, cable y bus~Medellín and the Aburrá Valley by metro, tram, cable car and bus~Medellín e o Vale de Aburrá de metrô, bonde, teleférico e ônibus~Medellín et la vallée d'Aburrá en métro, tram, téléphérique et bus~Medellín und das Aburrá-Tal mit Metro, Tram, Seilbahn und Bus~Medellín e la valle di Aburrá in metro, tram, funivia e bus~Медельин и долина Абурра на метро, трамвае, канатке и автобусе~Metro, tramvay, teleferik ve otobüsle Medellín ve Aburrá Vadisi~Medellín dan Lembah Aburrá dengan metro, trem, kereta gantung, dan bus~メトロ、路面電車、ロープウェイ、バスでめぐるメデジンとアブラ谷~乘地铁、电车、缆车和巴士游历麦德林与阿布拉山谷~지하철, 트램, 케이블카, 버스로 만나는 메데인과 아부라 계곡
 `, en: `
+La ciudad en 3D se dibuja con Three.js, © Three.js Authors, licencia MIT, incluido dentro del juego.~The 3D city is drawn with Three.js, © Three.js Authors, MIT licence, bundled inside the game.
+Windows, macOS y Linux~Windows, macOS and Linux
+El juego completo, gratis y sin internet, con la ciudad en 3D.~The full game, free and offline, with the 3D city.
+El Valle de Aburrá entero, a tu ritmo. ● sube o aborda, 👁 acerca y aleja, ⏫ deja fijo el acelerador, 📋 abre los modos y tu diario, y el minimapa te lleva a donde quieras.~The whole Aburrá Valley at your own pace. ● gets on or boards, 👁 zooms in and out, ⏫ holds the throttle, 📋 opens the modes and your journal, and the minimap takes you anywhere.
+Así se ve la ciudad (Ciudad Libre y buses)~How the city looks (Free City and buses)
+Cómo se ve la ciudad~How the city looks
+Este aparato no puede mostrar el 3D~This device can’t show 3D
+No se pudo abrir el 3D aquí: sigues en la ciudad dibujada~3D couldn’t open here: you’re still in the drawn city
+Sin internet para traer esta parte en 3D: sigues en la ciudad dibujada~No internet to load this part in 3D: you’re still in the drawn city
+¿Va lento? En Pausa puedes pasar a la ciudad dibujada~Running slow? Switch to the drawn city from Pause
 Jugar~Play
 Menú principal~Main menu
 Elige tu viaje~Choose your trip

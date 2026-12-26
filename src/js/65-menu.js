@@ -141,6 +141,7 @@ const Menu = EM.menu = {
     UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.</p>
       <h3>Datos del mapa</h3><ul class="m" style="padding-left:18px;margin:0">
         <li>Letra de rótulo, letra de historieta y señales: «El Metro Rótulo», «El Metro Viñeta» y «El Metro Señales», hechas para este juego. Letra de lectura: Alegreya Sans, © The Alegreya Sans Project Authors (Huerta Tipográfica), licencia SIL Open Font 1.1.</li>
+        <li>La ciudad en 3D se dibuja con Three.js, © Three.js Authors, licencia MIT, incluido dentro del juego.</li>
         <li>Calles, río y relieve: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps; relieve SRTM / NASA (AWS Terrain Tiles); mapa base de “Juega EnCicla”.</li>
         <li>Fuente: Portal de Datos Abiertos Subsecretaria de Catastro del Municipio de Medellín, Colombia www.medellin.gov.co/geomedellin (lotes, febrero de 2026; pisos de las construcciones de Popular, El Poblado y Robledo).</li>
         <li>Casas y edificios: huellas de Overture Maps Foundation (© colaboradores de OpenStreetMap, ODbL; Microsoft ML Buildings, ODbL; Google Open Buildings, CC BY 4.0). Pisos oficiales o de OpenStreetMap donde existen; en el resto, estimados por zona. Canchas, piscinas y campus: OpenStreetMap vía Overture.</li>

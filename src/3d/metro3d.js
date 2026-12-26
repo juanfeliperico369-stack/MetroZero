@@ -1,4 +1,4 @@
-/* El Metro 3D · la entrada. El juego es El Metro, entero y sin cambios: su portada, la historia, los modos, sus textos, su música
+/* La ciudad en 3D · la entrada. Desde la 5.0 es una opción del mismo juego (src/js/98y-mapa.js la carga al elegir «En 3D»): su portada, la historia, los modos, sus textos, su música
    y su guardado (elmetro.v1). Lo único que cambia es el mapa jugable de los dos modos que andan por la ciudad, Ciudad Libre y Bus:
    ahí el mundo es el valle 3D (mundo3d.js), todo lo que se mueve en él es 3D (actores.js) y la cámara es la «3D Cenital» de
    El Metro puesta sobre el valle (camara.js). Los demás modos siguen como siempre. El tablero, el minimapa, los letreros, los
@@ -15,8 +15,8 @@ import { Mundo3D, Z_NORTE, aValle } from './mundo3d.js';
 import { CamaraM3D } from './camara.js';
 import { Actores } from './actores.js';
 import { instalarFisica } from './fisica3d.js';
-import { CalleViva } from '../rc/juego/src/calle-viva.js';
-import { Personas } from '../rc/juego/src/personas.js';
+import { CalleViva } from './valle/juego/src/calle-viva.js';
+import { Personas } from './valle/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle (x y z del valle), por si no se encuentra San Antonio
 const TANF = Math.tan(0.44);      // la mitad del campo de visión de la cámara (0,88 rad, el de El Metro)
@@ -30,13 +30,11 @@ const calidad = (() => {
 })();
 
 const M3D = window.METRO3D = { activo: false, listo: false, error: null, cuadros: 0, ms: 0, calidad, version: 1 };
-/* (14‑dic) la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
 try {
   if (typeof Libre === 'undefined' || typeof Bus === 'undefined' || typeof Game === 'undefined') console.warn('El Metro 3D: no encontré el juego');
   else if (!hayWebGL) sinWebGL();
   else instalar();
 } catch (e) { M3D.error = String((e && e.message) || e); console.error('El Metro 3D:', e); }
-finally { document.documentElement.setAttribute('data-m3d', M3D.error ? 'no' : 'si'); }
 
 /* sin WebGL el juego sigue entero con su mapa de siempre; se avisa una vez, al entrar a la ciudad */
 function sinWebGL() {
@@ -52,7 +50,7 @@ function instalar() {
   let ultimoT = performance.now(), esperando = false, pausaMia = false, yUlt = 0;
   /* el valle empieza a cargar en San Antonio (donde arranca Ciudad Libre) mientras se está en la portada */
   const inicio = (() => { try { const h = (NET.stations || []).find(s => s.name === 'San Antonio'); if (h) return aValle(h.x, h.y); } catch { } return BERRIO; })();
-  const abierto = M3.abrir(...inicio, p => carga.avance(p)).then(() => {
+  let abierto; const abrir = () => { M3.error = null; abierto = M3.abrir(...inicio, p => carga.avance(p)).then(() => {
     M3D.listo = M3.listo; M3D.error = M3.error && String(M3.error.message || M3.error);
     /* (13‑dic, B4) de la calle viva de Run Scooter, la gente que trota, patina y monta en bici por las ciclorrutas, con sus perros.
        Los puestos no: El Metro ya pone sus carretas, sus toldos y sus perros. Solo se ve: la interfaz de El Metro no cambia */
@@ -60,18 +58,21 @@ function instalar() {
     /* (13‑dic, B5) la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, conversa en
        las esquinas y ve el partido en las canchas. La que camina, espera el bus y cruza sigue siendo la de El Metro, con sus semáforos
        y sus paraderos (andan: false, paraderos: false). Solo se ve: la interfaz no cambia */
-    if (M3.listo && M3.mundo) fetch('rc/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
+    if (M3.listo && M3.mundo) fetch('personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
       if (P) try { M3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, andan: false, paraderos: false }); } catch (e) { console.warn('El Metro 3D, la gente:', e); }
     });
-  });
+  }); };
+  abrir(); M3D.reabrir = () => { if (M3.error) abrir(); };   // (5.0) si faltó internet, volver a elegir «En 3D» lo intenta otra vez
 
   /* ¿va el valle en este modo? No en el duelo de mesa, ni sin pantalla, ni si el valle no pudo abrir */
-  const usable = M => Game.mode === M && !Game.duel && !M3.error && !EM.headless;
+  const usable = M => Game.mode === M && !Game.duel && !M3.error && !EM.headless && EM.mapa.en3d();   // (5.0) solo si se eligió «En 3D»
   for (const M of [L, B]) {
     const gl0 = M.gl;
     M.gl = function (st) {
-      if (usable(M)) { if (M === L && st && st.vista3 !== 'cen3d') st.vista3 = 'cen3d'; return true; }   // la «3D Cenital»: sus acercamientos, gestos y palanca
+      if (usable(M)) { if (M === L && st && st.vista3 !== 'cen3d') { st.vista3 = 'cen3d'; st.zoomObj = 0; st.zoomU = 1; L.updCtl(st); } return true; }   // la «3D Cenital»: sus acercamientos, gestos y palanca
+      if (M3.error && Game.mode === M && EM.mapa.en3d()) EM.mapa.no(String(M3.error.message || M3.error));
       if (estado.capa === M) suelta();
+      if (M === L && st && st.vista3 === 'cen3d') { st.vista3 = null; st.cyo = st.cpo = st.zoomObj = 0; st.zoomU = 1; L.updCtl(st); }   // (5.0) de vuelta a la ciudad dibujada, con su cámara
       return gl0 ? gl0.call(this, st) : false;
     };
   }
@@ -92,7 +93,7 @@ function instalar() {
     carga.mostrar();
     if (esperando) return; esperando = true;
     if (!Game.paused) { Game.paused = true; pausaMia = true; }
-    abierto.then(() => M3.asegurar(X, Z, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; M3D.error = String(e && e.message || e); }).finally(() => { esperando = false; });
+    abierto.then(() => M3.asegurar(X, Z, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; M3D.error = String(e && e.message || e); }).finally(() => { esperando = false; if (!estado.capa) carga.ocultar(); });
   }
   function soltarPausa() { if (pausaMia && !esperando) { pausaMia = false; Game.paused = false; Game.last = now(); } if (!esperando) carga.ocultar(); }
   /* (14‑dic) armado pero aún sin vestir (las fachadas y el decorado se hacen por partes): la espera sigue, ahora con todo el tiempo
@@ -108,6 +109,7 @@ function instalar() {
   const fis = instalarFisica({ M3D, M3, en3D: (M, st) => estado.capa === M && !M3.error && M3.armado(...aValle(st.x, st.y)) });
 
   /* ---------- un cuadro ---------- */
+  let lento = 0, dicho = false;
   function cuadro(M, g, st, vp) {
     const t0 = performance.now(), dt = Math.min(0.1, Math.max(0.001, (t0 - ultimoT) / 1000)); ultimoT = t0;
     const cv = g.canvas, W = vp.w, H = vp.h, dpr = W / Math.max(1, cv.clientWidth || W), ancho = W / dpr, alto = H / dpr, bus = M === B;
@@ -137,6 +139,8 @@ function instalar() {
       encima(M, g, st, vp, W, H, dpr, F, yj);
     } catch (e) { if (!M3D._err) { M3D._err = 1; try { EM.errors.push('El Metro 3D: ' + e.message); } catch { } console.error(e); } }
     M3D.ms = M3D.ms * 0.9 + (performance.now() - t0) * 0.1;
+    /* (5.0) si el aparato va justo (menos de 14 cuadros por segundo durante 8 s) se cuenta una vez dónde se cambia */
+    lento = !Game.paused && Game.ft > 0.07 ? lento + dt : 0; if (lento > 8 && !dicho) { dicho = true; try { UI.gmsg('¿Va lento? En Pausa puedes pasar a la ciudad dibujada', 'y'); } catch { } }
   }
   /* ¿el bus va por el tablero de un puente? (lo mismo que mira el Bus para dibujarse encima: un puente en su mismo sentido) */
   function enPuente(st) {
@@ -214,7 +218,7 @@ function instalar() {
   const PALE = () => (typeof PAL !== 'undefined' ? PAL : { mostaza: '#F6C538', negro: '#141414', mante: '#fbe7b0', rojo: '#EC343A' });
   /* lo que dice la gente: el globo de siempre, sobre su cabeza */
   function globos(g, P, suelo, dpr, tapa) {
-    const C = PALE(); g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, sans-serif'; g.textAlign = 'center';
+    const C = PALE(); g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center';
     for (const b of Ciudad.bubbles || []) {
       const q = P(b.x, b.y, suelo(b.x, b.y) + 2.2); if (!q) continue;
       const w = g.measureText(b.txt).width + 10 * dpr, h = 16 * dpr, y = q.y - 8 * dpr - h; if (tapa(q.x, y + h, w, h)) continue;
@@ -235,10 +239,10 @@ function instalar() {
       if (!p.client || Math.abs(p.x - st.x) > 320 || Math.abs(p.y - st.y) > 320) continue;
       const q = P(p.x, p.y, suelo(p.x, p.y) + 2.4); if (!q || tapa(q.x, q.y + 2 * dpr, 16 * dpr, 16 * dpr)) continue;
       g.fillStyle = C.mostaza; g.strokeStyle = C.negro; g.lineWidth = 1.5 * dpr; g.beginPath(); g.arc(q.x, q.y - 6 * dpr, 7 * dpr, 0, DOS_PI); g.fill(); g.stroke();
-      g.fillStyle = C.negro; g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, sans-serif'; g.fillText('!', q.x, q.y - 2 * dpr);
+      g.fillStyle = C.negro; g.font = '700 ' + Math.round(11 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText('!', q.x, q.y - 2 * dpr);
     }
     if (M === L) {
-      g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, sans-serif';
+      g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, Senales, sans-serif';
       if (typeof Gente !== 'undefined' && Gente.todos) for (const p of Gente.todos(st)) { if (Math.hypot(p.x - st.x, p.y - st.y) > 40) continue; const q = P(p.x, p.y, suelo(p.x, p.y) + 2.4); if (q) rot(p.G.n + ((Save.d.gente || {})[p.G.id] || p.tur ? '' : ' 💬'), q.x, q.y); }
       for (const h of (typeof NET !== 'undefined' && NET.stations) || []) {
         if (Math.abs(h.x - st.x) > 500 || Math.abs(h.y - st.y) > 500) continue;
@@ -250,14 +254,14 @@ function instalar() {
         if (n.done || Math.abs(n.x - st.x) > 220 || Math.abs(n.y - st.y) > 220) continue;
         const q = P(n.x, n.y, suelo(n.x, n.y) + 2.5); if (!q) continue;
         const txt = n.who === 'Pasajero' ? 'Pasajero' : n.who, fh = Math.round(16 * dpr), bob = Math.sin(st.t * 4 + n.x) * 3 * dpr;
-        g.font = '800 ' + Math.round(11 * dpr) + 'px Cuerpo, sans-serif'; const w = g.measureText(txt).width + 10 * dpr; if (tapa(q.x, q.y, Math.max(w, 18 * dpr), fh + 24 * dpr)) continue;
+        g.font = '800 ' + Math.round(11 * dpr) + 'px Cuerpo, Senales, sans-serif'; const w = g.measureText(txt).width + 10 * dpr; if (tapa(q.x, q.y, Math.max(w, 18 * dpr), fh + 24 * dpr)) continue;
         g.fillStyle = 'rgba(12,37,51,.88)'; g.fillRect(q.x - w / 2, q.y - fh, w, fh); g.fillStyle = C.mostaza; g.fillText(txt, q.x, q.y - fh * 0.28);
         g.fillStyle = n.mark === '?' ? '#7ab648' : C.mostaza; g.strokeStyle = C.negro; g.lineWidth = 2 * dpr; g.beginPath(); g.arc(q.x, q.y - fh - 12 * dpr + bob, 9 * dpr, 0, DOS_PI); g.fill(); g.stroke();
-        g.fillStyle = C.negro; g.font = '900 ' + Math.round(12 * dpr) + 'px Cuerpo, sans-serif'; g.fillText(n.mark || '!', q.x, q.y - fh - 8 * dpr + bob);
+        g.fillStyle = C.negro; g.font = '900 ' + Math.round(12 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.fillText(n.mark || '!', q.x, q.y - fh - 8 * dpr + bob);
       }
       /* las zonas de actividades (36c): sus alturas son las del mapa de El Metro; aquí, las mismas sobre el suelo del valle */
       if (EM.mundoRPG && EM.mundoRPG.hud3D) {
-        g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, sans-serif';
+        g.font = '700 ' + Math.round(12 * dpr) + 'px Cuerpo, Senales, sans-serif';
         const elev = (x, y) => (typeof MAP !== 'undefined' && MAP.elevM ? MAP.elevM(x, y) : 0);
         EM.mundoRPG.hud3D(g, st, (x, y, z) => P(x, y, suelo(x, y) + (z - elev(x, y))), rot, dpr);
       }
@@ -277,7 +281,7 @@ function instalar() {
   /* Bus: el nombre de la parada anterior, la de ahora (en mostaza) y las tres siguientes, sobre su andén o su paradero */
   function paradas(g, st, P, suelo, dpr, tapa) {
     const line = NET.byId[st.line]; if (!line) return; const C = PALE();
-    g.font = '700 ' + Math.round(13 * dpr) + 'px Cuerpo, sans-serif'; g.textAlign = 'center';
+    g.font = '700 ' + Math.round(13 * dpr) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center';
     for (let i = Math.max(0, st.ni - 1); i < Math.min(st.stops.length, st.ni + 4); i++) {
       const q0 = B.stopPos(line, st.stopS[i], st.dir, st.kind), q = P(q0.x, q0.y, suelo(q0.x, q0.y) + 4.4); if (!q) continue;
       const nm = line.st[st.stops[i]].name, cur = i === st.ni; if (tapa(q.x, q.y + 4 * dpr, g.measureText(nm).width + 6 * dpr, 17 * dpr)) continue;
@@ -292,7 +296,7 @@ function instalar() {
     const an = Math.PI + Math.PI * Math.max(0, Math.min(1, v / V.vmax)); g.strokeStyle = v > V.vmax * 0.96 ? C.rojo : '#fff'; g.lineWidth = 2.5 * dpr;
     g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(an) * R * 0.8, cy + Math.sin(an) * R * 0.8); g.stroke();
     g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '700 ' + (R * 0.4) + 'px Titulos, sans-serif'; g.fillText(Math.round(v * 3.6), cx, cy - R * 0.18);
-    g.fillStyle = C.mante; g.font = '700 ' + (R * 0.16) + 'px Cuerpo, sans-serif'; g.fillText('KM/H · MÁX ' + Math.round(V.vmax * 3.6 * 0.96), cx, cy - R * 0.02); g.textAlign = 'left';
+    g.fillStyle = C.mante; g.font = '700 ' + (R * 0.16) + 'px Cuerpo, Senales, sans-serif'; g.fillText('KM/H · MÁX ' + Math.round(V.vmax * 3.6 * 0.96), cx, cy - R * 0.02); g.textAlign = 'left';
   }
   /* Bus: el fantasma de tu mejor vuelta (48a): cuánto te lleva o le llevas, en el borde izquierdo, y su marca en el valle */
   function fantasma(g, st, vp, P, suelo, dpr, tapa) {
@@ -303,7 +307,7 @@ function instalar() {
     for (let k = Math.max(0, i0 - 600), k1 = Math.min(Fr.length - 1, i0 + 600); k <= k1; k++) { const ex = Fr[k][0] - qx, ey = Fr[k][1] - qy, d = ex * ex + ey * ey; if (d < db) { db = d; kb = k; } }
     const lejos = db > 250000, dif = trial.t - kb * 0.1, s1 = Math.abs(dif).toFixed(1).replace('.', ','), gap = Math.hypot(pos.x - ghost.x, pos.y - ghost.y);
     const txt = lejos ? '👻 a ' + Math.round(gap) + ' m' : Math.abs(dif) < 0.15 ? '👻 a la par' : dif > 0 ? '👻 te lleva ' + s1 + ' s' : '👻 le llevas ' + s1 + ' s';
-    g.save(); g.font = '700 ' + Math.round(13 * dpr) + 'px Cuerpo, system-ui, sans-serif';
+    g.save(); g.font = '700 ' + Math.round(13 * dpr) + 'px Cuerpo, Senales, sans-serif';
     const bx = 8 * dpr, by = Math.round(vp.h * 0.4), bw = Math.ceil(g.measureText(txt).width) + 20 * dpr, bh = 26 * dpr;
     g.globalAlpha = 0.84; g.fillStyle = lejos || Math.abs(dif) < 0.15 ? '#154a80' : dif > 0 ? '#8a2a2e' : '#2f6b3c'; g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, bh, bh / 2); else g.rect(bx, by, bw, bh); g.fill();
     g.globalAlpha = 1; g.fillStyle = '#f1ece0'; g.textAlign = 'left'; g.fillText(txt, bx + 10 * dpr, by + bh * 0.69);
@@ -313,7 +317,7 @@ function instalar() {
 
   /* el valle sigue cargando hacia donde estás aunque el juego no dibuje (el mapa grande lo congela) */
   setInterval(() => {
-    const st = Game.st; if (!M3.listo || esperando || !st || !Number.isFinite(st.x) || (Game.mode !== L && Game.mode !== B)) return;
+    const st = Game.st; if (!M3.listo || esperando || !st || !Number.isFinite(st.x) || (Game.mode !== L && Game.mode !== B) || !EM.mapa.en3d()) return;
     if (estado.capa && Game.raf) return;   // si el juego dibuja, el cuadro ya lo lleva
     M3.mundo.actualizar(...aValle(st.x, st.y), 3);
   }, 500);
@@ -330,7 +334,7 @@ function cargador() {
   let caja = null, barra = null, n = 0;
   const armar = () => {
     if (caja) return; caja = document.createElement('div'); caja.id = 'm3dCarga'; caja.setAttribute('role', 'status'); caja.setAttribute('aria-live', 'polite');
-    caja.innerHTML = '<div class="m3d-c"><b>El Metro 3D</b><span>Preparando el valle…</span><i><u></u></i></div>';
+    caja.innerHTML = '<div class="m3d-c"><b>El valle en 3D</b><span>Preparando la ciudad…</span><i><u></u></i></div>';
     barra = caja.querySelector('u'); (document.getElementById('game') || document.body).appendChild(caja);
   };
   /* (14‑dic) la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */

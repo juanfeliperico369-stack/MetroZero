@@ -85,3 +85,10 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
 - **Cómo se dibuja ahora:** todo sale del mismo trazo. Gente y retratos: `98a1-gente-tinta.js`. Escenas: `EM.comic.escena` en `98b-vinetas.js`. Medallas, postales e íconos de modo: `98b1-atlas-tinta.js` (un id nuevo se suma a sus tablas). No volver a meter láminas ni emojis de color.
 - **Letras:** `python tools/tipografia/hacer.py CARPETA_ALEGREYA` (necesita `fonttools` y `brotli`, y las Alegreya Sans 500 y 800 en woff2). Una señal nueva se dibuja en `signos.py`. En un lienzo, la fuente termina en `, Senales`.
 - **Firma:** la llave privada la tiene solo el autor; nunca se pide por el chat ni entra al repositorio. Una APK firmada con ella no se instala sobre las viejas: hay que exportar las partidas y desinstalar una vez.
+
+## 9. La 5.0.0, un solo juego (26‑dic‑2026). Manda sobre los puntos 4 y 5 del § 4 (dos ediciones y 3D aparte)
+- **Estado:** terminada y probada en la rama. Falta el visto bueno del autor para publicarla.
+- **Cómo funciona:** `98y-mapa.js` elige la vista y carga el 3D solo si se pide. `tools/valle3d.mjs` mete los módulos en el HTML y escribe `dist/valle/`. La capa 3D es `src/3d/metro3d.js`.
+- **No editar** `src/3d/valle/` ni `src/3d/datos/`: se renuevan con `node tools/traer-valle.mjs`.
+- **Prueba:** `node tools/test-mapa.mjs` (página, carpeta sin servidor y copia sin `valle/`).
+- **Publicar:** unir a `main` publica la página. La APK va firmada con la llave del autor.

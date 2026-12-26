@@ -35,7 +35,7 @@ jobs:
       # Si dist/ no está en el repo, se construye el juego. Ajusta el comando si cambia.
       - name: Construir el juego (si falta dist/index.html)
         run: |
-          if [ ! -f dist/index.html ]; then
+          if [ ! -f dist/index.html ] || [ ! -d dist/valle ]; then
             if [ -f package-lock.json ]; then npm ci; fi
             if [ -f tools/build.mjs ]; then
               node tools/build.mjs
@@ -67,18 +67,11 @@ jobs:
             args+=("-Pelmetro.versionName=$ver")
           fi
           tools/apk.sh "${args[@]}"
-          # la Edición Claude: el mismo juego con su firma, instalable al lado (co.metrozero.elmetro.claude)
-          cp dist/el-metro.apk "$RUNNER_TEMP/original.apk"
-          node tools/build.mjs --edicion claude
-          tools/apk.sh "${args[@]}" -Pelmetro.distDir=../dist/edicion-claude -Pelmetro.applicationId=co.metrozero.elmetro.claude "-Pelmetro.appName=El Metro EC"
-          mv dist/el-metro.apk dist/el-metro-edicion-claude.apk; mv "$RUNNER_TEMP/original.apk" dist/el-metro.apk
 
       - uses: actions/upload-artifact@v7
         with:
           name: el-metro-apk
-          path: |
-            dist/el-metro.apk
-            dist/el-metro-edicion-claude.apk
+          path: dist/el-metro.apk
           if-no-files-found: error
 
       - name: Adjuntar a la release (la etiqueta del empuje o, a mano, v + elmetro.versionName; el flujo la crea si no existe)
@@ -87,4 +80,4 @@ jobs:
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then tag="$GITHUB_REF_NAME"; else tag="v$(sed -n 's/^elmetro.versionName=//p' android/gradle.properties)"; fi
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title "El Metro $tag" --generate-notes
-          gh release upload "$tag" dist/el-metro.apk dist/el-metro-edicion-claude.apk --clobber
+          gh release upload "$tag" dist/el-metro.apk --clobber

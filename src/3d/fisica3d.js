@@ -13,7 +13,7 @@
    ladera más empinada que el tope del vehículo es una pared (70 % o el del vehículo, si es mayor). Siempre se puede bajar.
    Y si al llegar a un punto (al empezar, al bajarte del tren, con 🆘 o con «Ir aquí» del mapa) quedas dentro de una fachada del
    valle, sales al punto libre más cercano: lo hacía El Metro con su ciudad al ponerte en un punto (Libre.libre). */
-import { muroDePendiente, pendienteMaxima } from '../rc/motor/src/fisica/seguridad.js';
+import { muroDePendiente, pendienteMaxima } from './valle/motor/src/fisica/seguridad.js';
 import { aValle, aMetro } from './mundo3d.js';
 import { enVia } from './actores.js';
 

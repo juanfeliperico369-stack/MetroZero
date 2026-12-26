@@ -1,0 +1,18 @@
+{
+ "nota": "De dónde salió la ciudad 3D del valle que El Metro lleva adentro (src/3d/valle y src/3d/datos). Solo hace falta para renovarla: node tools/traer-valle.mjs.",
+ "repo": "juanfeliperico369-stack/run-city",
+ "commit": "5ee823da29617594ce452cc1670bd44e6e546fe7",
+ "ciudad": "mundo/valle/ciudad",
+ "sueltos": [
+  "indice.json",
+  "rieles.json",
+  "cables.json"
+ ],
+ "datos": [
+  "contenido/run-city/zonas.json",
+  "contenido/run-city/hitos-valle.json",
+  "contenido/run-city/tipologias-medellin.json",
+  "contenido/run-city/arte-barrios-valle.json",
+  "contenido/run-city/personalidades-valle.json"
+ ]
+}
