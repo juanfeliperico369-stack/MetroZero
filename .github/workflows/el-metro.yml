@@ -40,6 +40,9 @@ jobs:
       - name: Autotest y partidas del bot
         run: node tools/test.mjs 20
 
+      - name: Ninguna partida se pierde
+        run: node tools/test-guardado.mjs
+
       - name: Un solo juego, dos maneras de ver la ciudad
         # por partes: aquí el 3D se dibuja sin tarjeta gráfica, y tres recorridos a la vez ahogan la máquina
         run: |

@@ -1,5 +1,11 @@
 # Bitácora · El Metro
 
+## 26-dic-2026 · El guardado ya no se pierde (rama `arreglo/guardado-20261226`, sin unir)
+- **Pedido:** seguir con lo primero de la auditoría total (H01, H03 y H04).
+- **Hecho:** copia de la última partida buena (`elmetro.v1.ok`) y de la que no se pueda leer (`.roto`); aviso si no se pudo leer o guardar; los números raros de campaña y Ciudad Libre se corrigen.
+- **Probado:** `node tools/test-guardado.mjs` (nueva, también en el flujo de GitHub) y `node tools/test.mjs 100`.
+- **Falta:** que el autor lo una a `main`; probar en un celular; la llave de firma (H02).
+
 ## 26-dic-2026 · 5.0.0 (versionCode 54) · Un solo juego (sección de El Metro)
 - **Pedido:** no tener varias versiones; una definitiva que una la original y la 3D, con el tipo de mapa a elección, y todo propio y completo.
 - **Hecho:**

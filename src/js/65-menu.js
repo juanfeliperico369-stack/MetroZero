@@ -126,7 +126,8 @@ const Menu = EM.menu = {
       <div class="pag">⏫ Acelerador fijo al subir</div><div class="tg" data-fx="crucero"><button data-v="0" class="${s.crucero ? '' : 'on'}">No</button><button data-v="1" class="${s.crucero ? 'on' : ''}">Sí</button></div>
       <div class="pag">✨ Gráficos 3D (Motor City 4.9 Realismo)</div><div class="tg" data-fx="realismo"><button data-v="1" class="${s.realismo !== 0 ? 'on' : ''}">Realista (ladrillo, asfalto y tono)</button><button data-v="0" class="${s.realismo === 0 ? 'on' : ''}">Clásico liviano</button></div>
       <div class="pag">🔠 Tamaño de botones</div><div class="tg" data-fx="uiTam">${EM.iconos ? EM.iconos.TAM.map(([n], i) => `<button data-v="${i}" class="${EM.iconos.tam() === i ? 'on' : ''}">${n}</button>`).join('') : ''}</div>
-      <div class="row" style="margin-top:8px"><button class="btn pri" id="sOk">Listo</button><button class="btn sm gh" id="sReset">Borrar progreso</button></div></div>`);
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="sOk">Listo</button><button class="btn sm gh" id="sReset">Borrar progreso</button>${Save.copiaRota() ? '<button class="btn sm gh" id="sRota">Descargar partida dañada</button>' : ''}</div></div>`);
+    if ($('#sRota')) $('#sRota').onclick = () => Save.bajarRota();
     $$('#mBody .tg[data-k] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; s[k] = +b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Snd.apply(); if (k === 'mus') { if (s.mus) Music.play('menu'); } Save.write(); });
     $$('#mBody .tg[data-vl] button').forEach(b => b.onclick = () => { s.vistaL = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-c] button').forEach(b => b.onclick = () => { s.ciclo = b.dataset.v; Mundo.h0 = null; Mundo.t0 = now(); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
@@ -135,7 +136,7 @@ const Menu = EM.menu = {
     /* 3.3 · ⚙ Flexibilidad */
     $$('#mBody .tg[data-fx] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.fx, v = b.dataset.v; s[k] = k === 'manejo' ? v : k === 'zurdo' || k === 'crucero' ? (v === '1') : +v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); if (k === 'zurdo') document.body.classList.toggle('zurdo', !!s.zurdo); if (k === 'uiTam' && EM.iconos) EM.iconos.ponTam(); Save.write(); });
     $('#sOk').onclick = () => { Save.d.name = ($('#sName').value || 'Aprendiz').trim().slice(0, 16); Save.write(); UI.close(); UI.refresh(); };
-    $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.d = newSave(); Save.write(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
+    $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.borrar(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
   },
   credits() {
     UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.</p>

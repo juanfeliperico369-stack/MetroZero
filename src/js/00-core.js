@@ -54,10 +54,24 @@ function newSave() {
 }
 const Save = EM.save = {
   d: null,
+  /* Copias: KEY.ok es la última partida que abrió bien; KEY.roto guarda tal cual la que no se pudo leer. Nada se pisa sin copia. */
+  lee(txt) { try { const d = JSON.parse(txt); return d && typeof d === 'object' && !Array.isArray(d) && d.v === 1 ? d : null; } catch (e) { return null; } },
   load() {
-    let d = null;
-    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    let raw = null, ok = null, d = null;
+    this.aviso = ''; this.bloqueado = false; this.fallo = false;
+    try { raw = localStorage.getItem(KEY); ok = localStorage.getItem(KEY + '.ok'); } catch (e) { }
+    if (raw !== null) d = this.lee(raw);
+    if (d) { try { localStorage.setItem(KEY + '.ok', raw); } catch (e) { } }
+    else if (raw !== null) {
+      let copiado = false;
+      try { const ya = localStorage.getItem(KEY + '.roto'); localStorage.setItem(KEY + (ya === null || ya === raw ? '.roto' : '.roto2'), raw); copiado = true; } catch (e) { }
+      this.bloqueado = !copiado;
+      d = this.lee(ok);
+      this.aviso = (d ? 'Tu partida guardada no se pudo leer. Recuperé la última que abrió bien.' : 'Tu partida guardada no se pudo leer. Empiezas de cero.') +
+        (copiado ? ' Dejé una copia de la que falló: la puedes descargar desde Ajustes.' : ' No pude copiarla, así que en esta sesión no voy a guardar encima de ella.');
+    }
     this.d = this.sanitize(d);
+    if (raw !== null && d && this.aviso) this.write();
     return this.d;
   },
   sanitize(d) {
@@ -71,6 +85,8 @@ const Save = EM.save = {
     for (const k in b.stats) if (typeof d.stats[k] !== 'number' || !isFinite(d.stats[k])) d.stats[k] = 0;
     if (!isFinite(d.wallet) || d.wallet < 0) d.wallet = 0;
     if (!Array.isArray(d.log)) d.log = []; if (!d.libre || typeof d.libre !== 'object') d.libre = b.libre; if (!d.libre.visited || typeof d.libre.visited !== 'object') d.libre.visited = {};
+    for (const k of ['x', 'y', 'h', 'jobs', 'km']) if (typeof d.libre[k] !== 'number' || !isFinite(d.libre[k])) d.libre[k] = b.libre[k];
+    if (d.camp.sig !== undefined) d.camp.sig = Number(d.camp.sig) >= 0 && isFinite(d.camp.sig) ? Math.floor(Number(d.camp.sig)) : 0;
     if (!d.rpg || typeof d.rpg !== 'object') d.rpg = b.rpg;
     if (!d.rpg.xp || typeof d.rpg.xp !== 'object') d.rpg.xp = b.rpg.xp;
     for (const k in b.rpg.xp) if (typeof d.rpg.xp[k] !== 'number' || !isFinite(d.rpg.xp[k])) d.rpg.xp[k] = 0;
@@ -83,7 +99,19 @@ const Save = EM.save = {
     for (const k in d.rpg.barrios) if (typeof d.rpg.barrios[k] !== 'number' || !isFinite(d.rpg.barrios[k])) d.rpg.barrios[k] = 0;
     return d;
   },
-  write() { if (EM.headless) return; try { localStorage.setItem(KEY, JSON.stringify(this.d)); } catch (e) { } },
+  write() {
+    if (EM.headless || this.bloqueado) return;
+    try { localStorage.setItem(KEY, JSON.stringify(this.d)); this.fallo = false; }
+    catch (e) { if (!this.fallo) { this.fallo = true; UI.toast('No pude guardar. Exporta tus partidas desde Ajustes.'); } }
+  },
+  copiaRota() { try { return localStorage.getItem(KEY + '.roto2') || localStorage.getItem(KEY + '.roto'); } catch (e) { return null; } },
+  bajarRota() {
+    const txt = this.copiaRota(); if (!txt) return;
+    const name = 'el-metro-partida-danada.json';
+    if (window.AndroidBridge && AndroidBridge.saveFile) { try { AndroidBridge.saveFile(name, 'application/json', txt); return; } catch (e) { } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  },
+  borrar() { try { for (const s of ['.ok', '.roto', '.roto2']) localStorage.removeItem(KEY + s); } catch (e) { } this.bloqueado = false; this.d = newSave(); this.write(); },
   stars(mode, lv) { return ((this.d.stars[mode] || {})[lv]) | 0; },
   totalStars(mode) { const o = this.d.stars[mode] || {}; let t = 0; for (const k in o) t += o[k] | 0; return t; },
   record(mode, lv, r) {
@@ -103,7 +131,7 @@ const Save = EM.save = {
   },
   importFile(file) {
     const fr = new FileReader();
-    fr.onload = () => { try { const d = JSON.parse(fr.result); delete d.exportado; delete d.juego; if (d.v !== 1) throw 0; this.d = this.sanitize(d); this.write(); UI.toast('Partidas importadas ✓'); UI.refresh(); } catch (e) { UI.toast('Ese archivo no es de El Metro'); } };
+    fr.onload = () => { try { const d = JSON.parse(fr.result); delete d.exportado; delete d.juego; if (d.v !== 1) throw 0; this.d = this.sanitize(d); this.bloqueado = false; this.write(); UI.toast('Partidas importadas ✓'); UI.refresh(); } catch (e) { UI.toast('Ese archivo no es de El Metro'); } };
     fr.readAsText(file);
   }
 };

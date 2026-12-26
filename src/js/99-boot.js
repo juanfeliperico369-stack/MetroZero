@@ -7,6 +7,7 @@ async function boot() {
   Game.bind(); Menu.bind(); RedView.bind(); Story.bind(); Multi.bind();
   $('#gPause').onclick = () => Game.pause(true);
   Menu.cover();
+  if (Save.aviso) { UI.modal(`<h2>Sobre tu partida</h2><p class="m">${Save.aviso}</p><div class="row"><button class="btn pri" id="avOk">Entendido</button></div>`); $('#avOk').onclick = () => UI.close(); }
   try { await MAP.load(); } catch (e) { EM.errors.push('mapa: ' + e.message); }
   try { await VC.init(); } catch (e) { EM.errors.push('ciudad vectorial: ' + e.message); console.error(e); }
   try { NET.build(); } catch (e) { EM.errors.push('red: ' + e.message); console.error(e); }
