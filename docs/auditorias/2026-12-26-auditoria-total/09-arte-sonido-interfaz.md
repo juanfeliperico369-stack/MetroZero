@@ -17,7 +17,8 @@ Capturas: `img/arte.jpg` (16 pantallas), `img/peq.jpg` (320 px), `img/land.jpg` 
 
 ## Sonido
 **No puedo oír.** Revisé el código (`src/js/00-core.js`): todo se genera al vuelo, sin archivos; música por secuenciador; avisos de estación con la voz del teléfono (`es-CO`). Ventaja: no pesa ni tiene licencias. Riesgo (sospecha): suena sintético y la voz cambia según el aparato.
-**Calificación: sin nota** (una nota sin oírlo sería inventada). Pídaselo a tres personas con audífonos.
+**Lo que muestra el código:** 16 efectos (toque, cambio de aguja, choque, moneda, estrella, ganar, perder, puertas, timbre, pito, aviso, freno y otros), cinco músicas (portada, conducir, puzle, tensión e historia), interruptores separados para sonido y música, y silencio al salir de la app (probado por `tools/test.mjs`). No hay control de volumen, solo encendido o apagado.
+**Calificación: 5/10, provisional y solo por código.** No mide si suena bien. Tres cambios: (1) volumen regulable; (2) probarlo con tres personas y audífonos; (3) un sonido propio de tren y de cable, no solo tonos.
 
 ## Interfaz y accesibilidad
 | Tema | Resultado |
@@ -34,3 +35,13 @@ Capturas: `img/arte.jpg` (16 pantallas), `img/peq.jpg` (320 px), `img/land.jpg` 
 | Primer minuto | La campaña guía bien; Ciudad Libre abruma |
 
 **Calificación: 5/10.** Tres cambios: (1) botones de 44 px y menos a la vez; (2) una sola tarjeta de aviso en pantalla; (3) permitir zoom en menús y poner nombre accesible a los botones de icono.
+
+## Segunda pasada (accesibilidad)
+| Qué probé | Resultado |
+|---|---|
+| Letra del sistema al 200 % (Chromium) | El juego la ignora: los textos siguen en el mismo tamaño (S3). En la app Android falta probarlo |
+| Tabulador en la portada | Recorre los 12 botones en orden. No probé todas las pantallas |
+| Nombres para lector de pantalla en Ciudad Libre | 19 de 19 botones visibles tienen nombre o `title`. Corrige mi sospecha anterior; falta oírlo con un lector real |
+| Daltonismo (deuteranopia simulada), mapa de la red | Los cables y el tranvía quedan en tonos casi iguales (`img/daltonismo.jpg`) (S3) |
+| Tableta 800×1280 | Sin errores; la portada queda con letra pequeña y mucho espacio libre |
+| Conducir con la tarjeta de historia abierta | Tapa cerca de un tercio de la pantalla, sobre la vía (S3) |

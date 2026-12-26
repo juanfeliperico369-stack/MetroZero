@@ -51,3 +51,14 @@ La automatización que publica (`.github/workflows/el-metro.yml`) **no corre la 
 | Texto inyectado en el nombre | No se ejecuta. Bien |
 
 **Calificación: 6/10.** Tres cambios: (1) llave de publicación nueva y guardada fuera del repositorio antes de cualquier tienda; (2) usar el correo anónimo de GitHub de ahora en adelante; (3) validar el guardado.
+
+## Donde los documentos y el juego no coinciden
+| Documento | Dice | En el juego |
+|---|---|---|
+| `docs/BIBLIA-EL-METRO.md` (línea 121) | «Doce: la interfaz completa» | En diez idiomas sale mezclada con inglés y español |
+| `README.md` (línea 3) y `docs/LANZAMIENTO.md` | doce idiomas | Igual que arriba |
+| `README.md` | se juega sin internet | La ciudad dibujada sí; la 3D necesita red la primera vez en la web |
+| `docs/LANZAMIENTO.md` | compras por conectar | Coincide: aún no existen |
+
+## La ciudad 3D propia
+`src/3d/` (sin `valle/`) son 5 archivos y 1.185 líneas, sin errores callados. No revisé línea por línea ni medí fugas solo de la 3D.

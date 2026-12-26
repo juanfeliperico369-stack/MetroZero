@@ -27,12 +27,17 @@ Recorrí portada, modos, ajustes, red, jugar juntos, colección y tienda en cada
 
 La lista completa por idioma sale de `EM.idioma.falta` al recorrer las pantallas.
 
-## Muestra de los otros idiomas
-| Idioma | Frase | Texto actual | Problema | Arreglo |
+## Revisión de las 117 frases en los diez idiomas
+Leí la tabla completa. Criterio aceptable en portugués, francés, italiano y alemán; **débil** en ruso, turco, indonesio, japonés, chino y coreano, donde no vi errores claros pero necesitan una persona nativa.
+
+| Idioma | Frase en español | Texto actual | Problema | Arreglo |
 |---|---|---|---|---|
-| pt | Importar partidas | «Importar jogos» | dice «importar juegos» | «Importar progresso salvo» |
-| fr | Deshacer | «Annuler l'arrêt» | suena a «anular la parada»; revisar el contexto | «Annuler», si no es sobre paradas |
-| resto de la muestra | — | — | no vi errores graves | revisión por nativos |
+| pt | Camina, monta y maneja por el valle | «Ande, pedale e dirija» | «pedale» es pedalear; «monta» aquí es subirse | «Ande, embarque e dirija» |
+| pt | Exportar / Importar partidas | «Exportar jogos» / «Importar jogos» | dice «juegos» | «Exportar / Importar partidas salvas» |
+| pt | Una maleta, una postal… | «um postal» | forma de Portugal; el resto está en portugués de Brasil | «um cartão-postal» |
+
+**Retiro** la observación anterior sobre el francés «Annuler l'arrêt»: en el gestor de rutas quitar la última parada es justamente eso.
+En japonés, los botones de manejo («Accelerate», «Brake», «Open») salen en inglés.
 
 ## Español
 La escritura es natural y colombiana; no encontré faltas de ortografía en la campaña, las cinemáticas ni la memoria (lectura mía, sin corrector automático; **no leí cada botón del juego**). Los personajes hablan de usted y el narrador de tú: funciona, salvo el caso de Doña Luz (ver `07`).

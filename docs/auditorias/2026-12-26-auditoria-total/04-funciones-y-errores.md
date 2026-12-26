@@ -54,3 +54,14 @@ Tres cambios: (1) guardar copia del guardado dañado y avisar; (2) avisar si no 
 
 **Calificación de funciones: 6/10.** Hay muchísimo y abre todo. Sobra variedad y falta explicación: un juego como *Mini Metro* hace una sola cosa y se entiende en un minuto; aquí hay catorce modos.
 Tres cambios: (1) una pista de una línea la primera vez en cada modo; (2) esconder los botones que no se usan en ese momento; (3) decidir 4 o 5 modos principales y dejar el resto como «extras».
+
+## Segunda pasada
+| Qué hice | Qué pasó | Juicio |
+|---|---|---|
+| Adelantar el reloj 9 h y abrir «Tu red», tres veces | +11.376 pasajes **cada vez** (0 → 34.128) | S3: se fabrica plata sin jugar |
+| Acelerar y girar el volante con dos dedos (simulados) | Los dos responden a la vez | Bien |
+| Cambiar entre ciudad dibujada y 3D cuatro veces seguidas | 0 errores | Bien |
+| «Jugar juntos» con dos pestañas | Anfitrión e invitado entran al mismo Despacho | Bien |
+| Enlace directo (WebRTC) entre dos sesiones de este computador | Conecta | Bien; **falta probar dos teléfonos y leer el QR con la cámara** |
+
+Con esto, «Jugar juntos» funciona en lo básico y ya no lo doy por candidato a sobrar solo por falta de prueba.

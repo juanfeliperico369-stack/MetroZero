@@ -225,3 +225,59 @@ S1: pierde partidas, expone datos o riesgo grave · S2: algo no funciona o enga�
 - **Por qué importa:** Confunde.
 - **Arreglo propuesto:** Un solo verbo.
 - **Esfuerzo:** horas · **Certeza:** comprobado
+
+## H29 · S3 · F juego · Adelantar el reloj fabrica pasajes
+- **Qué pasa:** Cada vez que se adelanta la hora, «Tu red» paga otra vez hasta 8 horas.
+- **Cómo repetirlo:** Adelantar 9 h y abrir Tu red; repetir.
+- **Prueba:** +11.376 tres veces seguidas. src/js/60-mapa.js, collect().
+- **Por qué importa:** Rompe la economía.
+- **Arreglo propuesto:** Guardar la última hora vista y no pagar si el reloj saltó sin sentido; o aceptarlo.
+- **Esfuerzo:** horas · **Certeza:** comprobado
+
+## H30 · S3 · L interfaz · El juego ignora la letra grande del sistema
+- **Qué pasa:** Los textos no crecen.
+- **Cómo repetirlo:** Poner la letra base al 200 %.
+- **Prueba:** Texto igual (15 px).
+- **Por qué importa:** Quien ve poco no puede leer.
+- **Arreglo propuesto:** Usar unidades relativas o un ajuste de tamaño de texto.
+- **Esfuerzo:** días · **Certeza:** comprobado
+
+## H31 · S3 · L interfaz · Con daltonismo, los cables y el tranvía no se distinguen en el mapa
+- **Qué pasa:** Quedan en tonos casi iguales.
+- **Cómo repetirlo:** Simular deuteranopia en La red.
+- **Prueba:** img/daltonismo.jpg.
+- **Por qué importa:** No se sabe qué línea es cuál.
+- **Arreglo propuesto:** Letra de línea sobre el trazo o patrones.
+- **Esfuerzo:** días · **Certeza:** comprobado
+
+## H32 · S3 · G lógica · Algunos datos de la red difieren del informe oficial de 2023
+- **Qué pasa:** Longitud de L y P; estaciones y fechas de Metroplús 2 y Línea O.
+- **Cómo repetirlo:** Comparar red.js con el informe.
+- **Prueba:** Tabla en 06.
+- **Por qué importa:** Un local o la empresa lo notan.
+- **Arreglo propuesto:** Confirmar con el Metro y corregir, con fecha de los datos.
+- **Esfuerzo:** horas · **Certeza:** comprobado
+
+## H33 · S4 · H historia · Dos datos imprecisos o sin respaldo
+- **Qué pasa:** Trenes «fabricados en México»; «veintiséis pueblos» del cabildo.
+- **Cómo repetirlo:** Ver 07.
+- **Prueba:** Fuentes enlazadas en 07.
+- **Por qué importa:** Resta credibilidad.
+- **Arreglo propuesto:** Reescribir las dos frases.
+- **Esfuerzo:** horas · **Certeza:** comprobado
+
+## H34 · S3 · B archivos · Los documentos prometen la interfaz completa en doce idiomas
+- **Qué pasa:** No es así.
+- **Cómo repetirlo:** BIBLIA línea 121 frente al juego.
+- **Prueba:** 03 y 08.
+- **Por qué importa:** El plan de negocio puede contar con algo que no existe.
+- **Arreglo propuesto:** Corregir el documento.
+- **Esfuerzo:** horas · **Certeza:** comprobado
+
+## H35 · S3 · L interfaz · La tarjeta de historia tapa la vista al manejar
+- **Qué pasa:** Ocupa cerca de un tercio de la pantalla sobre la vía.
+- **Cómo repetirlo:** Al volante, al pasar por una parada.
+- **Prueba:** Captura propia, 412×860.
+- **Por qué importa:** Puede causar choques.
+- **Arreglo propuesto:** Mostrarla solo detenido o en pequeño.
+- **Esfuerzo:** horas · **Certeza:** comprobado

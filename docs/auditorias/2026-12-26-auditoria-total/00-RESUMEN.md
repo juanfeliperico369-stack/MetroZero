@@ -11,10 +11,10 @@ La historia y el cariño por el valle son de primera. Alrededor sobran modos, id
 | A código | 5 | H historia y cultura | 8 |
 | B archivos | 4 | I idiomas | 4 |
 | C errores | 6 | J arte | 6 |
-| D funciones | 6 | K sonido | sin nota (no puedo oír) |
+| D funciones | 6 | K sonido | 5 (solo por código) |
 | E rendimiento | 6 | L interfaz | 5 |
 | F juego | 6 | M seguridad | 6 |
-| G lógica | 8 | N derechos | 5 |
+| G lógica | 7 | N derechos | 5 |
 | | | O negocio | 3 |
 
 ## Los diez problemas más serios
@@ -42,4 +42,4 @@ La historia y el cariño por el valle son de primera. Alrededor sobran modos, id
 3. **Antes de invitar gente:** dejar español e inglés, una pista por modo, menos botones.
 4. **Después:** 100 personas jugando y decidir con datos.
 
-Detalle: `02-hallazgos.md` (28 hallazgos). Lo no comprobado: `12-no-pude-comprobar.md`.
+Detalle: `02-hallazgos.md` (35 hallazgos). Lo no comprobado: `12-no-pude-comprobar.md`.

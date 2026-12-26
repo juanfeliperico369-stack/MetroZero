@@ -32,7 +32,7 @@ Marcas: sin marca 84, débil 9, sin probar 4, injusto 2, repetido 1.
 Las líneas A, B, T, los cables, sus colores y el orden de estaciones los lee el juego de `src/data/red.js`; los que revisé coinciden. La prueba del proyecto cuenta 31 líneas y 159 estaciones sin avisos (eso mide coherencia interna, no verdad). El tranvía sobre llantas con riel central es correcto. Las velocidades de arranque vistas (metro 82 km/h, tranvía 41, cable 18) son creíbles. El reloj del juego (~3:00) no cuadra con la historia que empieza a las 4:30.
 
 **Calificación juego: 6/10.** Tres cambios: (1) que cada temporada estrene una regla nueva, no solo más de lo mismo; (2) acortar las caminatas o darles algo que hacer; (3) una razón diaria para volver (un reto del día con su historia).
-**Calificación lógica: 8/10.** Tres cambios: reloj coherente con la historia, mostrar la fecha de los datos de la red, revisión por alguien que opere o use a diario cada modo.
+**Calificación lógica: 7/10** (ver la tabla de la red al final). Tres cambios: reloj coherente con la historia, mostrar la fecha de los datos de la red, revisión por alguien que opere o use a diario cada modo.
 
 ## Los cien niveles
 | N.º | Nombre | Modo | Mapa o meta | Marca | Nota |
@@ -137,3 +137,20 @@ Las líneas A, B, T, los cables, sus colores y el orden de estaciones los lee el
 | 98 | Un día que sale bien | operación | `op:red` | repetido | mismo mapa que el 42 |
 | 99 | Cien estaciones | gestor | `gs:12` | sin marca | pide planear: salto de dificultad para quien viene a manejar (opinión) |
 | 100 | La casilla cien | metro | `A:0-20` | sin marca |  |
+
+## La red frente a fuentes (segunda pasada, 26-dic-2026)
+Fuente principal: [informe periódico 2023 del Metro de Medellín](https://www.metrodemedellin.gov.co/hubfs/Inversionistas/informe-periodico-fin-de-dejrcicio-2023.pdf) (leído en parte). Es de 2023: lo que cambió después puede diferir. Colores, orden de estaciones, velocidades y distancias entre estaciones **no** los contrasté con una fuente.
+
+| Línea | En el juego (`src/data/red.js`) | Fuente | ¿Coincide? |
+|---|---|---|---|
+| A | 25,8 km, 21 estaciones, 30-nov-1995 | igual | Sí |
+| B | 5,5 km, 7, 29-feb-1996 | igual | Sí |
+| T | 4,2 km, 9, 31-mar-2016 | igual | Sí |
+| K, J, H, M | longitud, estaciones y fecha | igual | Sí |
+| L | 4,5 km | 4,6 km | **No** |
+| P | 2,7 km | 2,8 km | **No** |
+| Metroplús 1 | 12,5 km, 20, 22-dic-2011 | igual | Sí |
+| Metroplús 2 | 13,5 km, **21** estaciones, **26**-abr-2013 | 13,5 km, **15**, **22**-abr-2013 | **No** (el juego puede incluir paradas posteriores: confirmar) |
+| Línea O | 9,2 km, **14** paradas, **2-dic**-2019 | 9,2 km, **27**, **30-nov**-2019 | **No** (27 puede contar paradas por sentido: confirmar) |
+
+Por estas diferencias, **la nota de lógica baja de 8 a 7**.

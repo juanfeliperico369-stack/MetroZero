@@ -58,3 +58,12 @@ Las cifras son estimación mía, sin datos de este juego.
 No soltarlo: la historia y la memoria valen. No seguir igual: cada modo nuevo resta. Elegir campaña, Ciudad Libre y 3 o 4 modos; dos idiomas; un nombre propio; y salir a que lo jueguen.
 
 **El mejor argumento en contra:** los catorce modos son la gracia —un parque entero del valle en un archivo— y recortar mata lo que lo hace distinto; además, con costo casi cero, no hay razón para renunciar a nada antes de ver datos. Si la beta muestra que la gente salta entre modos y vuelve por eso, el equivocado soy yo.
+
+## Cada área frente a juegos reales (opinión)
+| Área | Referencia | Distancia |
+|---|---|---|
+| Juego y funciones | *Mini Metro* | una sola idea pulida, frente a catorce modos desiguales |
+| Conducción | *Train Sim World* | muy lejos en fidelidad; no conviene competir ahí |
+| Historia | *A Short Hike* | cercana en calidez; le gana en que la gente y los lugares son reales |
+| Arte | *Alto's Odyssey* | un estilo en todas las pantallas, que aquí solo tiene la portada |
+| Interfaz | *Mini Motorways* | pocos botones y se aprende sin leer |
