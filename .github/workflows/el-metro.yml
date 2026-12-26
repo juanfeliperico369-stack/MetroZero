@@ -41,7 +41,18 @@ jobs:
         run: node tools/test.mjs 20
 
       - name: Un solo juego, dos maneras de ver la ciudad
-        run: node tools/test-mapa.mjs
+        # por partes: aquí el 3D se dibuja sin tarjeta gráfica, y tres recorridos a la vez ahogan la máquina
+        run: |
+          node tools/test-mapa.mjs --solo=web --capturas
+          node tools/test-mapa.mjs --solo=carpeta,sola
+
+      - name: Si falló, lo que se veía
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: tools/out-3d/
+          if-no-files-found: ignore
 
       - name: La descarga de computador
         run: node tools/paquetes.mjs

@@ -22,6 +22,8 @@ const pagina = async () => { const ctx = await b.newContext({ viewport: { width:
 const foto = async (p, n) => { if (CAPTURAS) await p.screenshot({ path: path.join(OUT, 'mapa-' + n + '.png') }); };
 const espera = (p, fn, arg, ms = 240000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 250 }).then(() => true, () => false);
 /* si el juego abre un aviso de bienvenida, se cierra con su botón, como lo haría una persona */
+/* qué había en la pantalla cuando algo se detuvo */
+const parte = p => p.evaluate(() => ({ pantalla: UI.cur, pila: UI.stack, pausa: Game.paused, modo: Game.mode && Game.mode.id, aviso: document.getElementById('modal').hidden ? '' : document.getElementById('mBody').innerText.slice(0, 160), en3d: !!(window.METRO3D && METRO3D.activo), cuadros: window.METRO3D && METRO3D.cuadros, errores: EM.errors.slice(0, 4) })).catch(e => e.message);
 const avisos = async p => { for (let i = 0; i < 4 && await p.evaluate(() => !document.getElementById('modal').hidden); i++) { const bt = await p.$('#modal button.pri, #modal button'); if (!bt) break; await bt.click(); await p.waitForTimeout(150); } };
 const listo = p => espera(p, () => window.EM && EM.ready && !document.getElementById('bPlay').disabled, null, 90000);
 const en3d = (p, modo) => espera(p, m => window.METRO3D && (METRO3D.error || (METRO3D.estado.capa === EM.modes[m] && METRO3D.cuadros > 30 && !Game.paused)), modo);
@@ -80,15 +82,16 @@ async function web() {
     /* las direcciones de antes */
     await p.evaluate(() => localStorage.clear()); await p.goto(url + '3d/'); ok(await listo(p) && await p.evaluate(() => Save.d.settings.mapa === '3d' && location.pathname === '/' && !location.search), '/3d/ lleva al juego único con el 3D puesto');
     await p.goto(url + 'edicion-claude/'); ok(await listo(p) && await p.evaluate(() => document.body.classList.contains('limpia') && document.getElementById('cvMapa').nextElementSibling.id === 'bReto'), 'la dirección de la otra edición, con la interfaz limpia');
-  } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0]); await foto(p, 'error').catch(() => {}); } finally { srv.close(); srv.closeAllConnections(); }
+  } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0], await parte(p)); await foto(p, 'error').catch(() => {}); } finally { srv.close(); srv.closeAllConnections(); }
 }
 async function carpeta() {
   const ok = di('computador'), p = await pagina();
-  try { await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await en3d(p, 'libre') && !(await p.evaluate(() => METRO3D.error)), 'con doble clic, sin servidor, el 3D abre'); ok(await anda(p, 4), 'con ⬆ caminas'); ok(!p.errores.length, 'sin errores', p.errores.slice(0, 5)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0]); }
+  try { await p.goto(pathToFileURL(path.join(DIR, 'index.html')).href); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await en3d(p, 'libre') && !(await p.evaluate(() => METRO3D.error)), 'con doble clic, sin servidor, el 3D abre'); ok(await anda(p, 4), 'con ⬆ caminas'); ok(!p.errores.length, 'sin errores', p.errores.slice(0, 5)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0], await parte(p)); }
 }
 async function sola() {
   const ok = di('sin valle/'), { srv, url } = await servir(true), p = await pagina();
-  try { await p.goto(url); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => window.METRO3D && METRO3D.error && !EM.mapa.en3d() && !METRO3D.activo && !Game.paused && !document.getElementById('tapa3d'), null, 60000) && await anda(p, 4), 'avisa y sigues jugando en la dibujada', await p.evaluate(() => document.getElementById('toast').textContent)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0]); } finally { srv.close(); srv.closeAllConnections(); }
+  try { await p.goto(url); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => window.METRO3D && METRO3D.error && !EM.mapa.en3d() && !METRO3D.activo && !Game.paused && !document.getElementById('tapa3d'), null, 60000) && await anda(p, 4), 'avisa y sigues jugando en la dibujada', await p.evaluate(() => document.getElementById('toast').textContent)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0], await parte(p)); } finally { srv.close(); srv.closeAllConnections(); }
 }
-await Promise.all([web(), carpeta(), sola()]); await b.close();
+const SOLO = (process.argv.find(a => a.startsWith('--solo=')) || '').slice(7);   // --solo=web,carpeta,sola: solo esas partes
+await Promise.all(Object.entries({ web, carpeta, sola }).filter(([n]) => !SOLO || SOLO.split(',').includes(n)).map(([, f]) => f())); await b.close();
 console.log(fallas ? '\n✗ ' + fallas + ' FALLAS (' + seg() + ')' : '\n✓ Un solo juego, dos maneras de verlo: todo en verde (' + seg() + ')'); process.exit(fallas ? 1 : 0);
