@@ -19,13 +19,16 @@ const Menu = EM.menu = {
   cover() {
     UI.show('cover', false); Music.play('menu'); const cv = $('#cvArt'), g = cv.getContext('2d');
     // ilustración de portada; si falta o no carga, sigue la portada procedural animada
+    /* 4.1: la portada se dibuja a tinta, con la luz de la hora y tu personaje */
+    const tinta = EM.comic && EM.comic.escena, pinta = () => { const q = cv.parentElement.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), h = new Date().getHours(), k = h + '|' + (q.width | 0) + '|' + (q.height | 0) + JSON.stringify(Perfil.ped()); if (!q.width || cv._k === k) return; cv._k = k; cv.width = q.width * d; cv.height = q.height * d; EM.comic.escena(cv, 'portada', h < 5 || h >= 19 ? 8 : h < 9 ? 9 : h < 16 ? 1 : 0, 41); };
+    if (tinta) { cv.hidden = false; cv.classList.add('dib'); const v = $('#cvImg'); if (v) v.remove(); pinta(); }
     let pic = $('#cvImg');
-    if (!pic && Atlas.has('portada')) { pic = document.createElement('img'); pic.id = 'cvImg'; pic.className = 'cart'; pic.alt = 'Un metro sobre el viaducto al atardecer, con el metrocable y las laderas de Medellín'; pic.onerror = () => { pic.remove(); cv.hidden = false; }; pic.src = Atlas.url('portada'); cv.after(pic); cv.hidden = true; }
+    if (!tinta && !pic && Atlas.has('portada')) { pic = document.createElement('img'); pic.id = 'cvImg'; pic.className = 'cart'; pic.alt = 'Un metro sobre el viaducto al atardecer, con el metrocable y las laderas de Medellín'; pic.onerror = () => { pic.remove(); cv.hidden = false; }; pic.src = Atlas.url('portada'); cv.after(pic); cv.hidden = true; }
     const fd = $('#cvFiesta'), deco = Atlas.fiesta(); if (fd) fd.innerHTML = deco; else (pic || cv).insertAdjacentHTML('afterend', `<div id="cvFiesta">${deco}</div>`);
     this.tren($('#bPlay'), true);
     let last = '';
     const loop = () => {
-      if (UI.cur !== 'cover') return; requestAnimationFrame(loop); const h = new Date().getHours(); if (!cv.hidden) Art.cover(g, 320, 200, now(), h < 6 || h >= 19);
+      if (UI.cur !== 'cover') return; requestAnimationFrame(loop); const h = new Date().getHours(); if (tinta) { if (cv._k0 !== innerWidth + '|' + innerHeight + h) { cv._k0 = innerWidth + '|' + innerHeight + h; pinta(); } } else if (!cv.hidden) Art.cover(g, 320, 200, now(), h < 6 || h >= 19);
       const abierto = serviceOpen(), t = clockStr() + abierto; if (t === last) return; last = t;
       const el = $('#cvClock'); el.classList.toggle('cerrado', !abierto); el.textContent = abierto ? 'En servicio, ' + clockStr() : 'Cerrado, abre a las ' + abreTxt().replace(' a. m.', '');
     };
@@ -83,7 +86,7 @@ const Menu = EM.menu = {
   storyList() {
     this.mode = '__story'; UI.show('levels'); $('#lTitle').textContent = 'La última vuelta'; $('#lStars').textContent = CAPS.length + ' capítulos abiertos';
     const T = Save.d.trama || { c: 0, s: 0 }, tc = Math.min(TRAMA.length, (T.c || 0) + 1);
-    $('#lBody').innerHTML = `${Atlas.tag('carga', 'sthero', 'Rosalba de espaldas en el andén, al atardecer')}<div class="boxed" style="margin-bottom:14px;border-left:8px solid var(--lH)"><div class="spaced" style="font-size:12px">Nuevo · la historia en la ciudad</div><p class="m"><b>La última vuelta, jugada en el mapa real:</b> camina, toma el metro, los cables y los buses, habla con Rosalba y su gente, orienta pasajeros y pasa a manejar cada vehículo.</p><div class="row"><button class="btn pri" id="stCity">${T.fin ? '🏙️ Volver a la ciudad' : T.started ? '▶ Seguir · Cap. ' + tc + '/' + TRAMA.length : '▶ Empezar en Niquía'}</button>${T.started ? '<button class="btn sm gh" id="stCityR">↺ Empezar de nuevo</button>' : ''}</div></div><div class="spaced" style="font-size:12px;margin:4px 0 8px">Capítulos clásicos · todos abiertos desde el principio</div>` + `<div class="boxed" style="margin-bottom:14px"><div class="spaced" style="font-size:12px">Sesión 1 : la ciudad y su gente</div><p class="m">Rosalba manejó el primer tren de Medellín. En su última semana te enseña todos los oficios de la red. Puedes abrir cualquier capítulo sin esperar.</p></div><div class="tramos">` +
+    $('#lBody').innerHTML = `${Atlas.tag('carga', 'sthero', 'Rosalba de espaldas en el andén, al atardecer')}<div class="boxed" style="margin-bottom:14px"><div class="spaced" style="font-size:12px">Nuevo · la historia en la ciudad</div><p class="m"><b>La última vuelta, jugada en el mapa real:</b> camina, toma el metro, los cables y los buses, habla con Rosalba y su gente, orienta pasajeros y pasa a manejar cada vehículo.</p><div class="row"><button class="btn pri" id="stCity">${T.fin ? '🏙 Volver a la ciudad' : T.started ? '▶ Seguir · Cap. ' + tc + '/' + TRAMA.length : '▶ Empezar en Niquía'}</button>${T.started ? '<button class="btn sm gh" id="stCityR">↺ Empezar de nuevo</button>' : ''}</div></div><div class="spaced" style="font-size:12px;margin:4px 0 8px">Capítulos clásicos · todos abiertos desde el principio</div>` + `<div class="boxed" style="margin-bottom:14px"><div class="spaced" style="font-size:12px">Sesión 1 : la ciudad y su gente</div><p class="m">Rosalba manejó el primer tren de Medellín. En su última semana te enseña todos los oficios de la red. Puedes abrir cualquier capítulo sin esperar.</p></div><div class="tramos">` +
       CAPS.map((c, i) => `<button class="tramo" data-c="${i}"><span class="badge" style="background:var(--rojo)">${i + 1}</span><span class="tx"><b>${esc(c.t)}</b><small>${c.go ? esc(EM.modes[c.go[0]].name) : 'Final'}</small></span><span>${i < Save.d.story.ch ? '✓' : '▶'}</span></button>`).join('') + '</div>';
     $$('#lBody [data-c]').forEach(b => b.onclick = () => { Story.open(+b.dataset.c); });
     $('#stCity').onclick = () => { Snd.init(); Game.start('libre', 'lb:trama', {}); };
@@ -114,7 +117,7 @@ const Menu = EM.menu = {
       <div class="pag">Reloj del juego (día y noche)</div><div class="tg" data-c>${[['rapido', '×30 (1 min = media hora)'], ['real', 'Hora real'], ['dia', 'Siempre de día'], ['noche', 'Siempre de noche']].map(([k, n]) => `<button data-v="${k}" class="${(s.ciclo || 'rapido') === k ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">Ángulo de la cámara (Ciudad Libre y mapas)</div><div class="tg" data-ang>${VC.ANGULOS.map((A, i) => `<button data-v="${i}" class="${(s.angulo | 0) === i ? 'on' : ''}">${A.n}</button>`).join('')}</div>
       <div class="pag">Calidad gráfica</div><div class="tg" data-q><button data-v="auto" class="${s.q !== 'low' ? 'on' : ''}">Normal</button><button data-v="low" class="${s.q === 'low' ? 'on' : ''}">Celular modesto</button></div>
-      <h3 style="margin:12px 0 0">⚙️ Flexibilidad</h3>
+      <h3 style="margin:12px 0 0">⚙ Flexibilidad</h3>
       <div class="pag">Manejo de los modos</div><div class="tg" data-fx="arcade"><button data-v="1" class="${s.arcade !== 0 ? 'on' : ''}">🎮 Arcade</button><button data-v="0" class="${s.arcade === 0 ? 'on' : ''}">🎓 Realista</button></div>
       <div class="pag">Mano (Ciudad Libre)</div><div class="tg" data-fx="zurdo"><button data-v="0" class="${s.zurdo ? '' : 'on'}">Diestra</button><button data-v="1" class="${s.zurdo ? 'on' : ''}">Zurda: joystick a la derecha</button></div>
       <div class="pag">Joystick (Ciudad Libre)</div><div class="tg" data-fx="manejo"><button data-v="facil" class="${s.manejo !== 'clasico' ? 'on' : ''}">Fácil: apunta hacia donde vas</button><button data-v="clasico" class="${s.manejo === 'clasico' ? 'on' : ''}">Clásico: los lados giran</button></div>
@@ -129,7 +132,7 @@ const Menu = EM.menu = {
     $$('#mBody .tg[data-c] button').forEach(b => b.onclick = () => { s.ciclo = b.dataset.v; Mundo.h0 = null; Mundo.t0 = now(); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-ang] button').forEach(b => b.onclick = () => { s.angulo = +b.dataset.v; VC.angulo(s.angulo); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-q] button').forEach(b => b.onclick = () => { s.q = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
-    /* 3.3 · ⚙️ Flexibilidad */
+    /* 3.3 · ⚙ Flexibilidad */
     $$('#mBody .tg[data-fx] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.fx, v = b.dataset.v; s[k] = k === 'manejo' ? v : k === 'zurdo' || k === 'crucero' ? (v === '1') : +v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); if (k === 'zurdo') document.body.classList.toggle('zurdo', !!s.zurdo); if (k === 'uiTam' && EM.iconos) EM.iconos.ponTam(); Save.write(); });
     $('#sOk').onclick = () => { Save.d.name = ($('#sName').value || 'Aprendiz').trim().slice(0, 16); Save.write(); UI.close(); UI.refresh(); };
     $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.d = newSave(); Save.write(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
@@ -137,6 +140,7 @@ const Menu = EM.menu = {
   credits() {
     UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.</p>
       <h3>Datos del mapa</h3><ul class="m" style="padding-left:18px;margin:0">
+        <li>Letra de rótulo, letra de historieta y señales: «El Metro Rótulo», «El Metro Viñeta» y «El Metro Señales», hechas para este juego. Letra de lectura: Alegreya Sans, © The Alegreya Sans Project Authors (Huerta Tipográfica), licencia SIL Open Font 1.1.</li>
         <li>Calles, río y relieve: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps; relieve SRTM / NASA (AWS Terrain Tiles); mapa base de “Juega EnCicla”.</li>
         <li>Fuente: Portal de Datos Abiertos Subsecretaria de Catastro del Municipio de Medellín, Colombia www.medellin.gov.co/geomedellin (lotes, febrero de 2026; pisos de las construcciones de Popular, El Poblado y Robledo).</li>
         <li>Casas y edificios: huellas de Overture Maps Foundation (© colaboradores de OpenStreetMap, ODbL; Microsoft ML Buildings, ODbL; Google Open Buildings, CC BY 4.0). Pisos oficiales o de OpenStreetMap donde existen; en el resto, estimados por zona. Canchas, piscinas y campus: OpenStreetMap vía Overture.</li>

@@ -1,5 +1,20 @@
 # Bitácora · El Metro
 
+## 25-dic-2026 · 4.1.0 (versionCode 52) · Hecha a mano (sección de El Metro)
+- **Pedido:** que los diseños no parezcan hechos por una IA, con tipografías nuevas y dibujos más originales; terminar lo que falte, optimizar y volver a entregar todo.
+- **Hecho:**
+  - letras propias: rótulo, viñeta y 162 señales (`tools/tipografia/`, genera `src/fonts.css`); lectura con Alegreya Sans;
+  - gente y retratos a tinta (`98a1-gente-tinta.js`), con los mismos rasgos y el peinado que elige el jugador;
+  - portada dibujada por código y ocho escenas nuevas: la espera, las escaleras de la 13, los silleteros, los alumbrados, las velitas, Arví, el tango y el centro;
+  - el Atlas a tinta (`98b1-atlas-tinta.js`): `arte.js` solo lleva los once adornos de fiesta;
+  - interfaz nueva: tiquetes, cenefa de chiva, placas y tablero.
+- **Arreglos:** el rótulo de la ciclorruta tapaba el marcador en el corredor; el título se salía en horizontal.
+- **Guardado:** sin cambios; `elmetro.v1` no se toca.
+- **Probado:** el bot gana los 100 niveles; 100 partidas al azar (288 151 pasos) con 0 errores; pantallas, escenas y las doce cinemáticas revisadas una por una.
+- **También:** la APK bajó de 19 MB a 6,1 MB (llevaba por dentro una carpeta de entrega); El Metro 3D compila y pasa su prueba con esta versión.
+- **Publicado:** 25‑dic en `gh-pages`, con el visto bueno del autor.
+- **Falta:** la historia en los otros diez idiomas, las cuentas de las tiendas, probar los paquetes en Windows y Mac, y iOS.
+
 ## 25-dic-2026 · 4.0.0 (versionCode 51) · La Línea Cien: el juego completo (sección de El Metro)
 - **Pedido:** dejar el juego terminado: campaña, cinemáticas, administrador del metro, idiomas, negocio, tiendas, documentos. Durante la ronda pidió un guía que acompañe, mucha historia y cultura de Medellín sin exclusiones, y una ciudad más moderna y fiel.
 - **Hecho:**

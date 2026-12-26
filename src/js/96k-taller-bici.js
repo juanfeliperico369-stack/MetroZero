@@ -23,19 +23,19 @@
     esBici(st) { return !!(st && st.mode === 'veh' && st.veh && st.veh.kind === 'bici'); },
     fallar(st, tipo) {
       if (!this.esBici(st) || st._falla) return false; st._falla = tipo === 'cadena' ? 'cadena' : 'llanta';
-      if (!EM.headless && !st.auto && L.msg) L.msg(st, st._falla === 'llanta' ? '🛞 ¡Pinchazo! La bici rueda a media velocidad: toca 🔧 «arreglar»' : '⛓️ ¡Se salió la cadena! Casi no tracciona: toca 🔧 «arreglar»', 'y');
+      if (!EM.headless && !st.auto && L.msg) L.msg(st, st._falla === 'llanta' ? '🛞 ¡Pinchazo! La bici rueda a media velocidad: toca 🔧 «arreglar»' : '⛓ ¡Se salió la cadena! Casi no tracciona: toca 🔧 «arreglar»', 'y');
       if (typeof Snd !== 'undefined' && !st.auto) Snd.play('lose');
       return true;
     },
     reparar(st, premio) {
       if (!st || !st._falla) return; const t = st._falla; st._falla = null;
-      if (premio) { Save.d.wallet = (Save.d.wallet | 0) + PREMIO; Save.write(); if (EM.jugo) EM.jugo.pop(st, (t === 'llanta' ? '🛞' : '⛓️') + ' +' + PREMIO + ' 🎫', 'g'); }
+      if (premio) { Save.d.wallet = (Save.d.wallet | 0) + PREMIO; Save.write(); if (EM.jugo) EM.jugo.pop(st, (t === 'llanta' ? '🛞' : '⛓') + ' +' + PREMIO + ' 🎫', 'g'); }
     },
     /* el minijuego en una ventana: un lienzo de 360 × 240 con su propio ciclo mientras esté abierto */
     abrir(st) {
       const tipo = st && st._falla; if (!tipo || EM.headless) return;
       const llanta = tipo === 'llanta';
-      UI.modal(`<div class="pag">🔧 Taller en la calle</div><h2>${llanta ? '🛞 Infla la llanta' : '⛓️ Encarrila la cadena'}</h2>
+      UI.modal(`<div class="pag">🔧 Taller en la calle</div><h2>${llanta ? '🛞 Infla la llanta' : '⛓ Encarrila la cadena'}</h2>
         <p class="m" id="tbSub" style="margin:4px 0">${llanta ? 'Arrastra el mango de la bomba hacia abajo y sostén la aguja en la franja verde (50–62 PSI).' : 'Arrastra la punta de la cadena por los tres dientes del piñón, en orden.'}</p>
         <canvas id="tbCv" width="360" height="240" style="width:100%;max-width:360px;aspect-ratio:3/2;touch-action:none;border-radius:12px;background:#0f2a45;display:block;margin:6px auto"></canvas>
         <div class="row"><button class="btn sm gh" id="tbX" style="min-width:48px;min-height:48px">✕ Salir</button></div>`);
@@ -69,7 +69,7 @@
       };
       cv.onpointerup = cv.onpointercancel = () => { J.drag = false; };
       const x = document.getElementById('tbX'); if (x) x.onclick = () => { cerrar(); UI.close(); };
-      const F = 'px Cuerpo, system-ui, sans-serif';
+      const F = 'px Cuerpo, Senales, system-ui, sans-serif';
       const dibuja = () => {
         g.fillStyle = '#0f2a45'; g.fillRect(0, 0, 360, 240);
         g.fillStyle = 'rgba(241,236,224,.18)'; g.fillRect(12, 10, 336, 6); g.fillStyle = t > DUR - 4 ? '#EC343A' : '#F6C538'; g.fillRect(12, 10, 336 * Math.max(0, 1 - t / DUR), 6);

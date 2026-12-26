@@ -399,12 +399,12 @@ const MAP = EM.map = {
     // calles (a pie, en bici o en carro): con la ciudad vectorial, sobre la vía dibujada y girados con ella
     if (kc >= .75 && VC.on) {
       const fs = clamp(kc * 5.2, 9, 13) * dpr, R = 320, x0 = mx - W / 2 / k, y0 = my - H / 2 / k, x1 = mx + W / 2 / k, y1 = my + H / 2 / k;
-      for (let cy = Math.floor(y0 / R); cy <= Math.floor(y1 / R); cy++) for (let cx = Math.floor(x0 / R); cx <= Math.floor(x1 / R); cx++) for (const r of VC.rotulos(cx, cy)) { if (r.len < (r.pri >= 2 ? 50 : 60)) continue; const [x, y] = S(r.x, r.y); texto(r.pri === 3 ? r.t.toUpperCase() : r.t, x, y, r.a, (r.pri >= 2 ? '800 ' : '700 ') + (r.pri === 3 ? fs * .95 : fs) + 'px Cuerpo, sans-serif', r.pri === 3 ? (night > .4 ? '#ffd27a' : '#5a3a12') : ink, halo, 3.2 * dpr); }
+      for (let cy = Math.floor(y0 / R); cy <= Math.floor(y1 / R); cy++) for (let cx = Math.floor(x0 / R); cx <= Math.floor(x1 / R); cx++) for (const r of VC.rotulos(cx, cy)) { if (r.len < (r.pri >= 2 ? 50 : 60)) continue; const [x, y] = S(r.x, r.y); texto(r.pri === 3 ? r.t.toUpperCase() : r.t, x, y, r.a, (r.pri >= 2 ? '800 ' : '700 ') + (r.pri === 3 ? fs * .95 : fs) + 'px Cuerpo, Senales, sans-serif', r.pri === 3 ? (night > .4 ? '#ffd27a' : '#5a3a12') : ink, halo, 3.2 * dpr); }
     } else if (kc >= .75) {
       const fs = clamp(kc * 5.2, 9, 13) * dpr, CHm = this.CH * TM, x0 = mx - W / 2 / k, y0 = my - H / 2 / k, x1 = mx + W / 2 / k, y1 = my + H / 2 / k;
       for (let cy = Math.floor(y0 / CHm); cy <= Math.floor(y1 / CHm); cy++) for (let cx = Math.floor(x0 / CHm); cx <= Math.floor(x1 / CHm); cx++) {
         if (cx < 0 || cy < 0 || cx * this.CH >= MW || cy * this.CH >= MH || (this.prisa && !this.chunks.has(cx + ',' + cy))) continue; const c = this.chunk(cx, cy); if (!c.rot) c.rot = this.rotulosTrozo(cx, cy);
-        for (const r of c.rot) { if (r.len < (r.pri === 3 ? 60 : 40)) continue; const [x, y] = S(r.x, r.y); texto(r.pri === 3 ? r.t.toUpperCase() : r.t, x, y, r.a, (r.pri >= 2 ? '800 ' : '700 ') + (r.pri === 3 ? fs * .95 : fs) + 'px Cuerpo, sans-serif', r.pri === 3 ? (night > .4 ? '#ffd27a' : '#5a3a12') : ink, halo, 3.2 * dpr); }
+        for (const r of c.rot) { if (r.len < (r.pri === 3 ? 60 : 40)) continue; const [x, y] = S(r.x, r.y); texto(r.pri === 3 ? r.t.toUpperCase() : r.t, x, y, r.a, (r.pri >= 2 ? '800 ' : '700 ') + (r.pri === 3 ? fs * .95 : fs) + 'px Cuerpo, Senales, sans-serif', r.pri === 3 ? (night > .4 ? '#ffd27a' : '#5a3a12') : ink, halo, 3.2 * dpr); }
       }
     }
     // arquitectura icónica (de cerca), sobre su volumen
@@ -416,13 +416,13 @@ const MAP = EM.map = {
       if (L[1] === 'verde' && (kc < 1.4 || L[4] < 8)) continue; if (kc < 1 && L[4] < 30) continue;
       const [x, y] = S(L[2] / 4 * TM, L[3] / 4 * TM); if (x < -80 || y < -40 || x > W + 80 || y > H + 40) continue;
       const met = L[1] === 'metro' || L[1] === 'historia';
-      texto((met ? '■ ' : L[1] === 'plaza' || L[1] === 'plazoleta' ? '◆ ' : L[1] === 'mirador' ? '▲ ' : '♣ ') + L[0], x, y, 0, 'italic 700 ' + clamp(kc * 4.6, 9, 12) * dpr + 'px Cuerpo, sans-serif', met ? (night > .4 ? '#a9cdf2' : '#1C5C9C') : night > .4 ? '#b9e6a0' : '#245a2a', halo, 3 * dpr);
+      texto((met ? '■ ' : L[1] === 'plaza' || L[1] === 'plazoleta' ? '◆ ' : L[1] === 'mirador' ? '▲ ' : '♣ ') + L[0], x, y, 0, 'italic 700 ' + clamp(kc * 4.6, 9, 12) * dpr + 'px Cuerpo, Senales, sans-serif', met ? (night > .4 ? '#a9cdf2' : '#1C5C9C') : night > .4 ? '#b9e6a0' : '#245a2a', halo, 3 * dpr);
     }
     // barrios: a media distancia, en mayúsculas espaciadas
     if (kc >= .14 && kc < 1.6) for (const B of this.barriosL || CIUDAD.barrios) {
       if (!B[6] && kc < .9) continue; if (B[5] < (kc < .3 ? 60 : kc < .6 ? 18 : 4)) continue;
       const [x, y] = S(B[3] / 4 * TM, B[4] / 4 * TM); if (x < -120 || y < -30 || x > W + 120 || y > H + 30) continue;
-      texto(B[0].toUpperCase().split('').join(String.fromCharCode(8202)), x, y, 0, '800 ' + clamp(kc * 9, 9, 14) * dpr + 'px Cuerpo, sans-serif', night > .4 ? 'rgba(255,236,190,.92)' : 'rgba(35,45,70,.78)', halo, 3.4 * dpr);
+      texto(B[0].toUpperCase().split('').join(String.fromCharCode(8202)), x, y, 0, '800 ' + clamp(kc * 9, 9, 14) * dpr + 'px Cuerpo, Senales, sans-serif', night > .4 ? 'rgba(255,236,190,.92)' : 'rgba(35,45,70,.78)', halo, 3.4 * dpr);
     }
     g.restore();
   },

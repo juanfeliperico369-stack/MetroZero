@@ -210,7 +210,7 @@ const QR = EM.qr = {
     catch (e) { err('Este navegador no puede leer códigos QR con la cámara. Escribe el código a mano.'); return false; }
     const ov = document.createElement('div');
     ov.className = 'qrScan';
-    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0a2342;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;box-sizing:border-box;text-align:center;font:600 17px system-ui,sans-serif';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#0a2342;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;box-sizing:border-box;text-align:center;font:600 17px Cuerpo, Senales, sans-serif';
     ov.innerHTML = '<div>Apunta la cámara al código QR</div>'
       + '<div style="width:min(82vw,62vh,440px);aspect-ratio:1;border:3px solid #fff;border-radius:14px;overflow:hidden;background:#000">'
       + '<video playsinline muted autoplay style="width:100%;height:100%;object-fit:cover;display:block"></video></div>'

@@ -48,7 +48,7 @@
       C.draw.call(this, g, st, vp); if (!st.cruces) return;
       const c = st.cruces.find(q => q.on && !q.hecho && (q.s - st.s) * st.dir < 160); if (!c) return;
       const W = vp.w, d = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), dist = Math.max(0, Math.round((c.s - st.s) * st.dir)), txt = '🚶 Gente en el cruce · ' + dist + ' m' + (st.campana > c.t0 ? ' · 🔔' : ' · toca 🔔');
-      g.save(); g.font = '800 ' + Math.round(14 * d) + 'px Cuerpo, sans-serif'; const w = g.measureText(txt).width + 24 * d, x = W / 2 - w / 2, y = 196 * d;
+      g.save(); g.font = '800 ' + Math.round(14 * d) + 'px Cuerpo, Senales, sans-serif'; const w = g.measureText(txt).width + 24 * d, x = W / 2 - w / 2, y = 196 * d;
       g.fillStyle = 'rgba(15,34,56,.9)'; g.fillRect(x, y, w, 30 * d); g.fillStyle = dist < 40 && st.v > 3 ? '#ff6b5a' : '#F6C538'; g.fillRect(x, y, 6 * d, 30 * d); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, W / 2 + 3 * d, y + 15 * d); g.restore();
     },
     result(st) {

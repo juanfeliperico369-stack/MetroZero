@@ -51,7 +51,7 @@
 | Estética de novela gráfica, ruda y cambiante | Viñetas en tinta y paleta por temporada | Completado |
 | Editor y administrador del metro | «Tu red» (`49-gestor.js`) | Completado |
 | Guía que acompaña y muestra las estaciones | `98h-guia.js`: cuatro guías, rutas por línea, pasaporte | Completado |
-| Historia, arte y cultura de Medellín sin exclusiones | 91 historias en 12 temas (es y en); en las estaciones, al conducir y en la campaña | Completado. Dos datos por confirmar: `docs/FUENTES.md` |
+| Historia, arte y cultura de Medellín sin exclusiones | 91 historias en 12 temas (es y en); en las estaciones, al conducir y en la campaña | Completado; los datos por confirmar quedaron con fuente (`docs/FUENTES.md`) |
 | Diseños de la ciudad modernos y más fieles | Fachadas, azoteas, árboles por especie, río y horizonte por zona real | Completado en 2D. En 3D solo cambia la paleta |
 | Muchos idiomas | Doce: la interfaz; la historia, en español e inglés | En proceso: traducir la historia a los otros diez |
 | Unir lo de la otra IA | Unido el 25‑dic | Completado |
@@ -62,3 +62,17 @@
 | Documento de historia para leer | `docs/HISTORIA-PARA-LEER.md` (`node tools/historia.mjs`) | Completado, espera los comentarios del autor |
 | Historias de amigos, editor de carreras y comida en EnCicla | Es de la sección de EnCicla; queda avisada | Pasado a su sección |
 | Publicar la 4.0 en la página | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |
+
+## Fase E · La 4.1, hecha a mano (25‑dic‑2026)
+| Pedido del autor | Qué se hizo | Estado |
+|---|---|---|
+| Que los diseños no parezcan hechos por una IA | Fuera las láminas y los íconos sueltos: todo sale de un mismo trazo de tinta, dibujado por código | Completado |
+| Tipografías nuevas | Tres propias (rótulo, viñeta y 162 señales en lugar de emojis) y Alegreya Sans para leer (licencia OFL). `tools/tipografia/` | Completado |
+| Dibujos más originales, detallando y no cambiando todo | Gente y retratos con cara de medio perfil (`98a1-gente-tinta.js`); portada viva con la luz de la hora y tu personaje; ocho escenas nuevas de Medellín (`98b-vinetas.js`); medallas como fichas de pasaje (`98b1-atlas-tinta.js`) | Completado |
+| Interfaz con carácter propio | Tiquetes de cartón, cenefa de chiva, placas con filete (`src/style.css`, bloque «4.1») | Completado |
+| Optimizar | 590 KB menos de láminas; portada lista en 1,6 s con el procesador 4 veces más lento; multitudes con estampillas | Completado |
+| Publicar la 4.1 | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |
+| Unir la 4.1 a `main` | La hace esta sección por PR, con el visto bueno del autor | En proceso |
+| Los diez repositorios del reel (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2, The‑Forge) | Son para motores nativos o Godot; El Metro va sin dependencias. El único útil es meshoptimizer, como herramienta para aligerar los modelos 3D de Run City (licencia MIT) | Revisado: ninguno entra en El Metro |
+| Historia en los otros diez idiomas | Espera los comentarios del autor a la historia, para no traducir dos veces | No completado |
+| Personajes del 3D con el mismo trazo | El corredor y El Metro 3D conservan sus modelos | Idea |

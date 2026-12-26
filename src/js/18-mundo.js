@@ -84,7 +84,7 @@ const Mundo = EM.mundo = {
   decoOverlay(g, W, H, t, L) {
     const d = this.deco(); if (!d) return;
     if (d === 'fuegos' && L.night > .4) for (let i = 0; i < 3; i++) { const p = (t * .35 + i * .37) % 1, x = W * (.2 + .6 * h2(i, Math.floor(t * .35 + i * .37), 1)), y = H * (.12 + .2 * h2(i, 2, Math.floor(t * .35))), r = p * Math.min(W, H) * .12; for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; g.fillStyle = ['#EC343A', '#F6C538', '#59AB42', '#1C5C9C', '#EB318E'][(i + k) % 5]; g.globalAlpha = 1 - p; g.fillRect(x + Math.cos(a) * r, y + Math.sin(a) * r, 3, 3); } g.globalAlpha = 1; }
-    if (d === 'corazones') for (let i = 0; i < 8; i++) { const x = h2(i, 1, 4) * W, y = H - ((t * 30 + h2(i, 2, 4) * H) % H); g.fillStyle = 'rgba(236,52,58,.55)'; g.font = '16px sans-serif'; g.fillText('❤', x, y); }
+    if (d === 'corazones') for (let i = 0; i < 8; i++) { const x = h2(i, 1, 4) * W, y = H - ((t * 30 + h2(i, 2, 4) * H) % H); g.fillStyle = 'rgba(236,52,58,.55)'; g.font = '16px Cuerpo, Senales, sans-serif'; g.fillText('❤', x, y); }
     if (d === 'banderines') { const n = 18; for (let i = 0; i < n; i++) { const x = W * i / n, y = 4 + Math.sin(i * 1.3) * 3; g.fillStyle = ['#1C5C9C', '#E38835', '#59AB42', '#F6C538', '#EB318E', '#743D90', '#EC343A'][i % 7]; g.beginPath(); g.moveTo(x, y); g.lineTo(x + W / n * .8, y); g.lineTo(x + W / n * .4, y + 12); g.fill(); } }
   }
 };

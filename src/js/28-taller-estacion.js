@@ -48,7 +48,7 @@
    if(figura==='postal'){g.strokeRect(8,22,62,44);trazo([8,62],[30,42],[45,53],[60,37]);}
    if(fin){g.fillStyle='#fbe7b0';punto(65,68,13);g.strokeStyle='#154a80';trazo([58,68],[63,73],[73,61]);}
    g.restore();g.fillStyle='#154a80';g.textAlign='left';
-   g.font='bold 22px Titulos,sans-serif';g.fillText(titulo,109,47,w-117);
-   g.font='16px Cuerpo,sans-serif';g.fillText(String(valor || (fin?'Recorrido completo':'Comenzar')),109,77,w-117);g.restore();
+   g.font='bold 22px Titulos, Senales,sans-serif';g.fillText(titulo,109,47,w-117);
+   g.font='16px Cuerpo, Senales,sans-serif';g.fillText(String(valor || (fin?'Recorrido completo':'Comenzar')),109,77,w-117);g.restore();
  };
 })();

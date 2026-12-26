@@ -287,7 +287,7 @@
         g.fillStyle = '#F6C538'; g.fillRect(q.x + 1.5 * k, q.y - 1 * k, 5.5 * k, .8 * k);
         g.fillStyle = '#E38835'; g.fillRect(q.x - 4 * k, q.y + 3 * k, 5 * k, 1.1 * k);
         if (k > 1.2 && !st.far) {
-          g.font = '700 ' + Math.round(clamp(k * 4, 10, 13)) + 'px Cuerpo, sans-serif';
+          g.font = '700 ' + Math.round(clamp(k * 4, 10, 13)) + 'px Cuerpo, Senales, sans-serif';
           g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.92)';
           g.strokeText('🛹 ' + z.n, q.x, q.y - r - 4);
           g.fillStyle = '#0E6F76'; g.fillText('🛹 ' + z.n, q.x, q.y - r - 4);

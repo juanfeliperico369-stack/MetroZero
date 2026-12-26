@@ -306,7 +306,7 @@ const Carrera = EM.modes.carrera = {
   },
   hud(st) { return [['🎫', st.pasajes], ['❤', Math.max(0, st.vidas)], [this.V(st).ico, Math.round(st.v * 3.6) + ' km/h'], ...(st.combo > 1 ? [['★', '×' + st.combo]] : [])]; },
   marcador(g, st, W, H) {
-    const d = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), f = n => Math.round(n * d) + 'px Cuerpo, sans-serif', km = Math.round(st.v * 3.6);
+    const d = W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W), f = n => Math.round(n * d) + 'px Cuerpo, Senales, sans-serif', km = Math.round(st.v * 3.6);
     g.textAlign = 'left'; g.fillStyle = 'rgba(15,34,56,.84)'; g.fillRect(8 * d, 56 * d, 196 * d, 62 * d);
     g.fillStyle = '#fff'; g.font = '800 ' + f(17); g.fillText(Math.round(st.pts) + ' pts' + (st.combo > 1 ? '  ×' + st.combo : ''), 16 * d, 76 * d);
     g.font = '700 ' + f(12); g.fillText('🎫 ' + st.pasajes + '  ' + '❤'.repeat(Math.max(0, st.vidas)) + '  ' + km + ' km/h' + (st.iman > 0 ? ' 🧲' : '') + (st.turbo > 0 ? ' ⚡' : '') + (st.escudo ? ' 🛡' : ''), 16 * d, 95 * d);

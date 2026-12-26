@@ -123,13 +123,13 @@
       return dd < 2704 ? { k: 'refuerzo', i: best } : null;
     },
     draw(g, st, vp) {
-      const w = vp.w, h = vp.h, B = this.caja(vp), P = s => [B.x0 + s.x * B.w, B.y0 + s.y * B.h], hora = st.t / 60, pico = this.peak(hora), F = 'px Cuerpo, system-ui, sans-serif';
+      const w = vp.w, h = vp.h, B = this.caja(vp), P = s => [B.x0 + s.x * B.w, B.y0 + s.y * B.h], hora = st.t / 60, pico = this.peak(hora), F = 'px Cuerpo, Senales, system-ui, sans-serif';
       g.fillStyle = '#0f2a45'; g.fillRect(0, 0, w, h);
       g.strokeStyle = 'rgba(241,236,224,.05)'; g.lineWidth = 1; for (let x = 0; x < w; x += 24) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, h); g.stroke(); } for (let y = 0; y < h; y += 24) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(w, y + .5); g.stroke(); }
       /* tablero de turno (debajo de la barra de arriba): jornada, reloj, la franja del día con sus horas pico y las fichas */
       g.fillStyle = 'rgba(21,74,128,.92)'; g.fillRect(10, 56, w - 20, 54);
       g.fillStyle = '#f1ece0'; g.font = '700 15' + F; g.textAlign = 'left'; g.fillText('Jornada ' + st.day + ' de 7 · ' + pad2(Math.floor(st.t / 60)) + ':' + pad2(st.t % 60), 20, 76);
-      g.textAlign = 'right'; g.font = '700 13' + F; g.fillStyle = '#F6C538'; g.fillText('🎟️ ' + st.credits + ' fichas', w - 20, 76); g.textAlign = 'left';
+      g.textAlign = 'right'; g.font = '700 13' + F; g.fillStyle = '#F6C538'; g.fillText('🎟 ' + st.credits + ' fichas', w - 20, 76); g.textAlign = 'left';
       const bx = 20, bw = w - 40, by = 88; g.fillStyle = 'rgba(241,236,224,.18)'; g.fillRect(bx, by, bw, 10);
       for (let i = 0; i < 60; i++) { const hh = 4.5 + i * 18.5 / 60, p = this.peak(hh); if (p > 2) { g.fillStyle = 'rgba(236,52,58,' + Math.min(.75, (p - 2) * .8 + .2) + ')'; g.fillRect(bx + i * bw / 60, by, bw / 60 + .5, 10); } }
       const f = clamp((st.t - 270) / (1380 - 270), 0, 1); g.fillStyle = '#F6C538'; g.fillRect(bx + f * bw - 2, by - 3, 4, 16);

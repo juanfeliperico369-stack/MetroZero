@@ -81,7 +81,7 @@
     },
     fin(a, r) {
       const ok = r.win || (r.stars | 0) > 0, earn = Save.record(a.m, a.lv, r), M = EM.modes[a.m];
-      UI.modal(`<div class="pag">${esc(M.name)}</div><h2>${ok ? '¡Bien hecho!' : 'Casi…'}</h2><div style="font-size:30px;color:var(--mostaza)">${'★'.repeat(r.stars | 0)}${'☆'.repeat(3 - (r.stars | 0))}</div><div class="kv" style="margin:10px 0">${(r.lines || []).map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}<b>Pasajes</b><span>+${earn} 🎫</span></div>${r.fact ? `<div class="film" style="margin:10px 0">Dato · ${esc(r.fact)}</div>` : ''}<div class="row"><button class="btn pri" id="acCity">🏙️ Volver a la ciudad</button><button class="btn sm" id="acOtra">↻ Otra vez</button></div>`);
+      UI.modal(`<div class="pag">${esc(M.name)}</div><h2>${ok ? '¡Bien hecho!' : 'Casi…'}</h2><div style="font-size:30px;color:var(--mostaza)">${'★'.repeat(r.stars | 0)}${'☆'.repeat(3 - (r.stars | 0))}</div><div class="kv" style="margin:10px 0">${(r.lines || []).map(([k, v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}<b>Pasajes</b><span>+${earn} 🎫</span></div>${r.fact ? `<div class="film" style="margin:10px 0">Dato · ${esc(r.fact)}</div>` : ''}<div class="row"><button class="btn pri" id="acCity">🏙 Volver a la ciudad</button><button class="btn sm" id="acOtra">↻ Otra vez</button></div>`);
       $('#acCity').onclick = () => { UI.close(); this.volver(); };
       $('#acOtra').onclick = () => { UI.close(); Game.stop(); this.lanzar(a); };
     },

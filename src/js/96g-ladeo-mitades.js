@@ -6,7 +6,7 @@
      Cero llamadas extra de dibujo y cero vértices nuevos.
    - GA-36-2 (de Motor City 4.8, MC.Controles): pantalla en mitades en el 3D de Ciudad Libre
      (mitad superior = cámara con arrastre, pellizco y doble toque para centrar; mitad inferior
-     = manejo/joystick sin soltarse al mover la cámara). Conmutable en Ajustes → ⚙️ Flexibilidad.
+     = manejo/joystick sin soltarse al mover la cámara). Conmutable en Ajustes → ⚙ Flexibilidad.
    ===================================================================== */
 (function () {
   const L = EM.modes.libre, Cr = EM.modes.carrera, T = EM.taller;
@@ -246,7 +246,7 @@
     };
   }
 
-  /* Ajustes → ⚙️ Flexibilidad: opción «✂️ Pantalla en 3D» */
+  /* Ajustes → ⚙ Flexibilidad: opción «✂ Pantalla en 3D» */
   if (typeof Menu !== 'undefined' && Menu.settings && !Menu._conPantalla3d) {
     Menu._conPantalla3d = 1;
     const set0 = Menu.settings;
@@ -259,7 +259,7 @@
       if (!ancla) return r;
       const s = Save.d.settings, cur = s.pantalla === 'clasica' ? 'clasica' : 'mitades';
       const wrap = document.createElement('div');
-      wrap.innerHTML = `<div class="pag">✂️ Pantalla en 3D (Ciudad Libre)</div><div class="tg" id="sPant3d"><button data-v="mitades" class="${cur === 'mitades' ? 'on' : ''}">En mitades: arriba cámara, abajo manejo</button><button data-v="clasica" class="${cur === 'clasica' ? 'on' : ''}">Clásica: joystick amplio</button></div>`;
+      wrap.innerHTML = `<div class="pag">✂ Pantalla en 3D (Ciudad Libre)</div><div class="tg" id="sPant3d"><button data-v="mitades" class="${cur === 'mitades' ? 'on' : ''}">En mitades: arriba cámara, abajo manejo</button><button data-v="clasica" class="${cur === 'clasica' ? 'on' : ''}">Clásica: joystick amplio</button></div>`;
       ancla.after(wrap);
       for (const b of wrap.querySelectorAll('#sPant3d button')) {
         b.onclick = () => {

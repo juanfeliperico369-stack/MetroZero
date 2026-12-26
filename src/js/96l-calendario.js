@@ -9,7 +9,7 @@
   const L = EM.modes.libre, R = EM.mundoRPG; if (!L || typeof Mundo === 'undefined' || !Mundo.fiestas) return;
   const EV = {
     feria: { n: 'Feria de las Flores', ico: '🌸', col: '#EB318E', obj: 'flores para la silleta', dato: ['En agosto los silleteros bajan de Santa Elena con sus silletas llenas de flores.', 'El primer Desfile de Silleteros fue en 1957; la silleta era una silla de madera con la que antes se cargaban personas y mercancía por las lomas.'] },
-    velitas: { n: 'Noche de Velitas', ico: '🕯️', col: '#F6C538', obj: 'velitas', dato: ['El 7 de diciembre se encienden velas y faroles en andenes y balcones.', 'Es la víspera de la fiesta de la Inmaculada Concepción, que la Iglesia proclamó como dogma en 1854.'] },
+    velitas: { n: 'Noche de Velitas', ico: '🕯', col: '#F6C538', obj: 'velitas', dato: ['El 7 de diciembre se encienden velas y faroles en andenes y balcones.', 'Es la víspera de la fiesta de la Inmaculada Concepción, que la Iglesia proclamó como dogma en 1854.'] },
     novena: { n: 'Novena de aguinaldos', ico: '🍩', col: '#E38835', obj: 'buñuelos', dato: ['Del 16 al 24 de diciembre se reza la novena con buñuelos y natilla.', 'La novena la escribió fray Fernando de Jesús Larrea en el siglo XVIII; los gozos que se cantan los agregó después la madre María Ignacia.'] },
     alumbrados: { n: 'Alumbrados', ico: '✨', col: '#F6C538', obj: 'luces del alumbrado', dato: ['En diciembre el río y los barrios de Medellín se llenan de luces.', 'Los alumbrados que organiza EPM vienen de finales de los años sesenta; cada año cambian de tema y muchas figuras las arman artesanos de la ciudad durante meses.'] },
     ciclovia: { n: 'Ciclovía', ico: '🚲', col: '#59AB42', obj: 'sellos de la ciclovía', rueda: true, dato: ['Los domingos y festivos algunas vías se cierran para bicis, patines y peatones.', 'La ciclovía recreativa nació en Bogotá en 1974 y la idea se llevó a ciudades de todo el mundo.'] }
@@ -73,14 +73,14 @@
         const q = S(p.x, p.y), rr = Math.max(11, 3 * k) * (1 + .12 * Math.sin(t * 4 + p.x));
         g.globalAlpha = .35; g.fillStyle = K.ev.col; g.beginPath(); g.arc(q.x, q.y, rr * 1.8, 0, TAU); g.fill();
         g.globalAlpha = 1; g.beginPath(); g.arc(q.x, q.y, rr, 0, TAU); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
-        g.font = Math.round(rr * 1.2) + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(K.ev.ico, q.x, q.y + 1);
+        g.font = Math.round(rr * 1.2) + 'px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(K.ev.ico, q.x, q.y + 1);
       }
       if (cerca && (cerca.x < x0 || cerca.x > x1 || cerca.y < y0 || cerca.y > y1)) {
         const c = S(st.x, st.y), a = Math.atan2(cerca.y - st.y, cerca.x - st.x), W = (x1 - x0) * k, H = (y1 - y0) * k, m = 46;
         const tx = clamp(c.x + Math.cos(a) * 1e4, m, W - m), ty = clamp(c.y + Math.sin(a) * 1e4, m + 60, H - m - 120);
         g.translate(tx, ty); g.rotate(a); g.fillStyle = K.ev.col; g.strokeStyle = '#fff'; g.lineWidth = 3;
         g.beginPath(); g.moveTo(18, 0); g.lineTo(-10, -12); g.lineTo(-4, 0); g.lineTo(-10, 12); g.closePath(); g.fill(); g.stroke();
-        g.rotate(-a); g.fillStyle = '#fff'; g.font = '700 11px Cuerpo, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(dc) + ' m', 0, 26);
+        g.rotate(-a); g.fillStyle = '#fff'; g.font = '700 11px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.fillText(Math.round(dc) + ' m', 0, 26);
       }
       g.restore(); return r;
     };

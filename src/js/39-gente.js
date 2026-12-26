@@ -107,8 +107,8 @@ const Gente = EM.gente = {
     for (const p of this.todos(st)) { if (p.x < x0 - 6 || p.x > x1 + 6 || p.y < y0 - 6 || p.y > y1 + 6) continue;
       items.push({ x: p.x, y: p.y, r: .5, a: 1.8, f: () => { Ciudad.ped(g, Object.assign({ x: p.x, y: p.y, a: p.a, ph: p.v > .1 ? p.ph : 0, seed: 3, stun: 0 }, p.look), S, k, sh);
         const q = S(p.x, p.y), dj = dist(p.x, p.y, st.x, st.y), yy = q.y - 12 * Math.max(.6, k * .4) - 6;
-        if (p.tur === 1 && !(st.tur && st.tur.ok) || (!p.tur && !visto[p.G.id])) { const r = 8; g.fillStyle = p.tur ? PAL.mostaza : '#fff'; g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, yy, r, 0, TAU); g.fill(); g.stroke(); g.fillStyle = PAL.negro; g.font = '700 11px Cuerpo, sans-serif'; g.textAlign = 'center'; g.fillText(p.tur ? '?' : '…', q.x, yy + 4); g.textAlign = 'left'; }
-        if (dj < 14 && k > 1) { g.font = '700 12px Cuerpo, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.92)'; const t = p.G.n; g.strokeText(t, q.x, yy - 12); g.fillStyle = '#0f2238'; g.fillText(t, q.x, yy - 12); g.textAlign = 'left'; } } }); }
+        if (p.tur === 1 && !(st.tur && st.tur.ok) || (!p.tur && !visto[p.G.id])) { const r = 8; g.fillStyle = p.tur ? PAL.mostaza : '#fff'; g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.beginPath(); g.arc(q.x, yy, r, 0, TAU); g.fill(); g.stroke(); g.fillStyle = PAL.negro; g.font = '700 11px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.fillText(p.tur ? '?' : '…', q.x, yy + 4); g.textAlign = 'left'; }
+        if (dj < 14 && k > 1) { g.font = '700 12px Cuerpo, Senales, sans-serif'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.92)'; const t = p.G.n; g.strokeText(t, q.x, yy - 12); g.fillStyle = '#0f2238'; g.fillText(t, q.x, yy - 12); g.textAlign = 'left'; } } }); }
   },
   /* la charla: retrato, nombre y oficio, y lo que cuenta (marcado: lo que todos saben / lo que pocos saben) */
   hablar(st, p) {
