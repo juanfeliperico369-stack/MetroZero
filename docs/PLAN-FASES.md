@@ -72,7 +72,7 @@
 | Interfaz con carácter propio | Tiquetes de cartón, cenefa de chiva, placas con filete (`src/style.css`, bloque «4.1») | Completado |
 | Optimizar | 590 KB menos de láminas; portada lista en 1,6 s con el procesador 4 veces más lento; multitudes con estampillas | Completado |
 | Publicar la 4.1 | 25‑dic, con el visto bueno del autor: raíz, `/edicion-claude/`, `/descargas/` y las dos APK | Completado |
-| Unir la 4.1 a `main` | La hace la otra IA, por pedido del autor (`.ai-coord/buzon/20261225-elmetro-4.1.0.md`) | En proceso |
+| Unir la 4.1 a `main` | La hace esta sección por PR, con el visto bueno del autor | En proceso |
 | Los diez repositorios del reel (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2, The‑Forge) | Son para motores nativos o Godot; El Metro va sin dependencias. El único útil es meshoptimizer, como herramienta para aligerar los modelos 3D de Run City (licencia MIT) | Revisado: ninguno entra en El Metro |
 | Historia en los otros diez idiomas | Espera los comentarios del autor a la historia, para no traducir dos veces | No completado |
 | Personajes del 3D con el mismo trazo | El corredor y El Metro 3D conservan sus modelos | Idea |

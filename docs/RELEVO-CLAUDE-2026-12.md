@@ -81,6 +81,6 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
   - si Maven Central responde 429, usar su espejo con un `init.gradle`.
 
 ## 8. La 4.1.0, hecha a mano (25‑dic‑2026)
-- **Estado:** terminada, probada y publicada el 25‑dic. Falta unirla a `main`: el autor pidió que lo haga la otra IA.
+- **Estado:** terminada, probada y publicada el 25‑dic. Falta unirla a `main` por PR, con el visto bueno del autor.
 - **Cómo se dibuja ahora:** todo sale del mismo trazo. Gente y retratos: `98a1-gente-tinta.js`. Escenas: `EM.comic.escena` en `98b-vinetas.js`. Medallas, postales e íconos de modo: `98b1-atlas-tinta.js` (un id nuevo se suma a sus tablas). No volver a meter láminas ni emojis de color.
 - **Letras:** `python tools/tipografia/hacer.py CARPETA_ALEGREYA` (necesita `fonttools` y `brotli`, y las Alegreya Sans 500 y 800 en woff2). Una señal nueva se dibuja en `signos.py`. En un lienzo, la fuente termina en `, Senales`.
