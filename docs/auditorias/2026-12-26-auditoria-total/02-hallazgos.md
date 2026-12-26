@@ -1,6 +1,6 @@
 # Hallazgos (S1 a S4)
 
-S1: pierde partidas, expone datos o riesgo grave · S2: algo no funciona o engaña · S3: molesta o se ve mal · S4: detalle. Versión 5.0.0, commit `1666511`.
+S1: pierde partidas, expone datos o riesgo grave · S2: algo no funciona o engaña · S3: molesta o se ve mal · S4: detalle. Versión 5.0.0, commit `1666511`. Antes de entregar volví a comprobar los S1 y S2: ninguno se cayó (H07 sigue como sospecha).
 
 ## H01 · S1 · C errores · Un guardado dañado borra todo el avance
 - **Qué pasa:** Si el texto guardado está cortado, o es de otra versión, el juego empieza de cero y lo sobrescribe sin avisar.
