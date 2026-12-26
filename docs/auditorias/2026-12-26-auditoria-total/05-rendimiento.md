@@ -45,3 +45,16 @@ Batería, calor, consumo de datos en la calle y fluidez al tacto: hacen falta te
 **6 / 10.** Arranca rápido y los modos en 2D van bien. Pesa poco para lo que trae. Ciudad Libre y la carrera ya caen en una máquina modesta, y la 3D no está comprobada en ningún teléfono por esta auditoría.
 
 **Tres cambios que más la subirían:** (1) medir en tres teléfonos reales y elegir la vista sola según el resultado; (2) bajar el costo de dibujar Ciudad Libre en sitios densos como San Antonio; (3) decir en pantalla cuánto pesa la 3D y cuándo no está disponible sin internet.
+
+## Memoria en 20 minutos (medido)
+Cambiando de modo cada minuto (Ciudad Libre, metro, al volante, carrera, despacho, cable, bus). Es la memoria de JavaScript, no la total del aparato.
+
+| Momento | Memoria | Elementos | Escuchas |
+|---|---|---|---|
+| Menú | 17 MB | 493 | 69 |
+| Minuto 1 | 34 MB | 665 | 114 |
+| Minuto 10 | 39 MB | 948 | 119 |
+| Minuto 14 | 52 MB | 907 | 111 |
+| Minuto 20 | 53 MB | 935 | 119 |
+
+Sube un escalón hacia el minuto 14 y se estabiliza. **No vi fuga** en 20 minutos.
