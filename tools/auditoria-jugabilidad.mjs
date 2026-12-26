@@ -7,7 +7,7 @@
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const raiz = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), SOLO = process.argv[2] || '', OUT = process.argv[3] || '';
-const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, hasTouch: true })).newPage();
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] }); const p = await (await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, hasTouch: true })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.goto('file://' + path.join(raiz, 'dist/index.html')); await p.waitForFunction(() => window.EM && EM.ready && (typeof VC === 'undefined' || VC.on), null, { timeout: 120000 });
 await p.evaluate(() => { const s = EM.save.d.settings; s.voz = 0; s.snd = 0; s.mus = 0; s.ciclo = 'dia'; window.__f = 0; const r = () => { window.__f++; requestAnimationFrame(r); }; requestAnimationFrame(r); });

@@ -87,7 +87,8 @@ Subir versión: `src/js/00-core.js` (`version`) y `android/gradle.properties` (v
 - **Firma:** la llave privada la tiene solo el autor; nunca se pide por el chat ni entra al repositorio. Una APK firmada con ella no se instala sobre las viejas: hay que exportar las partidas y desinstalar una vez.
 
 ## 9. La 5.0.0, un solo juego (26‑dic‑2026). Manda sobre los puntos 4 y 5 del § 4 (dos ediciones y 3D aparte)
-- **Estado:** terminada y probada en la rama. Falta el visto bueno del autor para publicarla.
+- **Estado:** terminada, probada y publicada el 26‑dic (PR n.º 42).
+- **Etiquetas:** una etiqueta `v*` arma y sube la APK desde GitHub. Mientras el autor no guarde allá su llave, saldría con la de desarrollo: no etiquetar la 5.0 hasta entonces.
 - **Cómo funciona:** `98y-mapa.js` elige la vista y carga el 3D solo si se pide. `tools/valle3d.mjs` mete los módulos en el HTML y escribe `dist/valle/`. La capa 3D es `src/3d/metro3d.js`.
 - **No editar** `src/3d/valle/` ni `src/3d/datos/`: se renuevan con `node tools/traer-valle.mjs`.
 - **Prueba:** `node tools/test-mapa.mjs` (página, carpeta sin servidor y copia sin `valle/`).

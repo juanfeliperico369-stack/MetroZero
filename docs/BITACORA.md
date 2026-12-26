@@ -9,7 +9,8 @@
   - el 3D toma la tinta del juego: color entero, trazo grueso, cámara más abierta, ventanas y faroles de noche.
 - **Guardado:** `elmetro.v1`, con `settings.mapa` y `settings.limpia` nuevos.
 - **Probado:** 100 partidas con 0 errores; 100 de 100 niveles; `test-mapa.mjs` en verde.
-- **Falta:** publicarla; probar en aparatos reales.
+- **Publicado:** 26‑dic, con el visto bueno del autor.
+- **Falta:** probar en aparatos reales; la auditoría total; la mudanza al repositorio privado.
 
 ## 25-dic-2026 · 4.1.0 (versionCode 52) · Hecha a mano (sección de El Metro)
 - **Pedido:** que los diseños no parezcan hechos por una IA, con tipografías nuevas y dibujos más originales; terminar lo que falte, optimizar y volver a entregar todo.

@@ -86,5 +86,8 @@
 | Todo dentro del proyecto | La ciudad 3D vive aquí (25 MB); ya no se construye con otro repositorio | Completado |
 | El 3D con la tinta del juego | Firma `vineta`, cámara a 84 m, ventanas y faroles de noche | Completado |
 | Una APK y una descarga de computador | 46 MB y 43 MB, con el 3D adentro | Completado |
-| Publicar la 5.0 | Unir a `main` publica la página (`el-metro.yml`); la APK se sube aparte | Espera el visto bueno del autor |
+| Publicar la 5.0 | 26‑dic, con el visto bueno del autor: PR n.º 42; `el-metro.yml` publica la página y la APK se sube aparte | Completado |
 | Probar en un celular, un Windows y un Mac reales | Aquí se probó en Chromium | No completado |
+| Auditoría total por otra IA | El prompt está en `docs/auditorias/PROMPT-AUDITORIA-TOTAL.md`; deja sus notas en `docs/auditorias/` | Listo para usar |
+| Plan de negocios y simulación definitivos | Se hacen con lo que mida la auditoría | No completado |
+| Mudar el proyecto a un repositorio privado | El código, los documentos y la historia pasan al privado; la página, la APK y las descargas siguen públicas | No completado |
