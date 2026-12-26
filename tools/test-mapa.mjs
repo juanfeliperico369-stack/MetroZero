@@ -18,9 +18,10 @@ const pedidos = [], servir = sinValle => new Promise(res => {
   }).listen(0, '127.0.0.1', () => res({ srv, url: 'http://127.0.0.1:' + srv.address().port + '/' }));
 });
 const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
-const pagina = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.errores = []; p.on('pageerror', e => p.errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errores.push(m.text().slice(0, 300)); }); return p; };
+const pagina = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), p = await ctx.newPage(); p.setDefaultTimeout(150000); p.errores = []; p.on('pageerror', e => p.errores.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errores.push(m.text().slice(0, 300)); }); return p; };
 const foto = async (p, n) => { if (CAPTURAS || n === 'error') await p.screenshot({ path: path.join(OUT, 'mapa-' + n + '.png') }); };
-/* espera por reloj y no por cuadros (waitForSelector mira en cada cuadro): sin tarjeta gráfica, el navegador puede pasar muchos segundos sin pintar */
+/* los plazos son largos a propósito: en GitHub no hay tarjeta gráfica y abrir el 3D puede tomar minutos. Si algo no llega, falla igual.
+   Espera por reloj y no por cuadros (waitForSelector mira en cada cuadro): sin tarjeta gráfica, el navegador puede pasar muchos segundos sin pintar */
 const espera = (p, fn, arg, ms = 240000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 250 }).then(() => true, () => false);
 /* si el juego abre un aviso de bienvenida, se cierra con su botón, como lo haría una persona */
 /* qué había en la pantalla cuando algo se detuvo */
@@ -29,7 +30,7 @@ const avisos = async p => { for (let i = 0; i < 4 && await p.evaluate(() => !doc
 const listo = p => espera(p, () => window.EM && EM.ready && !document.getElementById('bPlay').disabled, null, 90000);
 const en3d = (p, modo) => espera(p, m => window.METRO3D && (METRO3D.error || (METRO3D.estado.capa === EM.modes[m] && METRO3D.cuadros > 30 && !Game.paused)), modo);
 const elige = async (p, v) => { await p.click('#gPause'); await p.click('#pzMapa [data-mapa="' + v + '"]'); };
-const anda = async (p, m) => { const a = await p.evaluate(() => ({ x: Game.st.x, y: Game.st.y })); await p.keyboard.down('ArrowUp'); const r = await espera(p, ([a, m]) => Math.hypot(Game.st.x - a.x, Game.st.y - a.y) > m, [a, m], 60000); await p.keyboard.up('ArrowUp'); return r; };
+const anda = async (p, m) => { const a = await p.evaluate(() => ({ x: Game.st.x, y: Game.st.y })); await p.keyboard.down('ArrowUp'); const r = await espera(p, ([a, m]) => Math.hypot(Game.st.x - a.x, Game.st.y - a.y) > m, [a, m], 150000); await p.keyboard.up('ArrowUp'); return r; };
 /* ¿hay algo 2D pintado encima de ti? Lee el lienzo del juego (#gcv) en un cuadro de 16 px CSS alrededor de tu cuerpo o del centro
    de tu bus. La lluvia (sus rayas, rgb 210 228 240) cae sobre todo y no cuenta */
 /* los destellos de pantalla completa (la foto o la llegada de la historia: Game.st.flash; un acierto o un choque: EM.jugo; el relámpago
@@ -41,7 +42,7 @@ const sinDestello = p => espera(p, () => {
   const st = Game.st || {}; let tormenta = false; try { tormenta = !!Mundo.weather().storm; } catch { /* sin clima */ }
   const f = ((st.t || 0) % 9 + 9) % 9, relampago = tormenta && (f < 0.42 || f > 8.7);
   return !Game.paused && !(st.flash > 0) && !relampago && !(EM.jugo && EM.jugo.flashC && performance.now() / 1000 - EM.jugo.flashT < EM.jugo.flashD);
-}, null, 30000);
+}, null, 120000);
 const encima = p => sinDestello(p).then(() => p.evaluate(Z_NORTE => {
   const st = Game.st, bus = Game.mode === EM.modes.bus, c = Math.cos(st.h || 0), s = Math.sin(st.h || 0);
   const x = bus ? st.x + c * 2.4 : st.x, y = bus ? st.y + s * 2.4 : st.y, q = METRO3D.camara.pantalla(x, METRO3D.yj + (bus ? 1.6 : 0.9), y - Z_NORTE);
@@ -62,7 +63,7 @@ async function web() {
     await p.goto(url); ok(await listo(p), 'el juego arranca');
     const s = await p.evaluate(() => { const B = [...document.querySelectorAll('#cvMapa [data-mapa]')].map(b => { const r = b.getBoundingClientRect(); return { v: b.dataset.mapa, on: b.classList.contains('on'), h: Math.round(r.height), dentro: r.left >= 0 && r.right <= innerWidth }; }); return { B, titulo: document.title, capa: !!window.METRO3D }; });
     ok(s.B.length === 2 && s.B[0].on && !s.B[1].on && s.B.every(b => b.h >= 44 && b.dentro) && !s.capa, 'la portada ofrece las dos y arranca en «Dibujada», sin cargar el 3D', s); await foto(p, '1-portada');
-    await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => Game.mode === EM.modes.libre && !Game.paused, null, 60000) && await anda(p, 4), 'Ciudad Libre dibujada: con ⬆ caminas'); await foto(p, '2-dibujada');
+    await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => Game.mode === EM.modes.libre && !Game.paused, null, 150000) && await anda(p, 4), 'Ciudad Libre dibujada: con ⬆ caminas'); await foto(p, '2-dibujada');
     ok(!pedidos.some(q => q.startsWith('/valle/')), 'dibujada, no se pide ni un dato del 3D');
     const antes = await p.evaluate(() => { window._st = Game.st; return { x: Game.st.x, y: Game.st.y, w: Save.d.wallet }; });
     await elige(p, '3d'); ok(await en3d(p, 'libre'), 'desde la Pausa pasa a 3D'); await avisos(p);
@@ -71,13 +72,13 @@ async function web() {
     const e = await encima(p); ok(e.px === 0 && e.llamadas > 15, 'nada 2D pintado encima de ti', e);
     ok(await anda(p, 5), 'en 3D con ⬆ caminas'); const yo = await p.evaluate(Z => { const st = Game.st, r = METRO3D.actores.jug.modelo.raiz; return r.visible ? +Math.hypot(r.position.x - st.x, r.position.z - (st.y - Z)).toFixed(2) : 99; }, Z_NORTE); ok(yo < 2, 'la persona 3D va contigo', yo); await foto(p, '3-en3d');
     ok(!(await p.evaluate(() => /Orbe|Run City/i.test(document.body.innerText))), 'sin nombres de otros juegos a la vista');
-    await elige(p, 'dibujo'); ok(await espera(p, () => !METRO3D.activo && !Game.st.vista3 && !document.body.classList.contains('m3d-on') && document.getElementById('m3d').style.display === 'none' && !Game.paused, null, 20000), 'y de vuelta a la dibujada'); ok(await anda(p, 4), 'sigues caminando'); await foto(p, '4-vuelta');
-    await elige(p, '3d'); ok(await espera(p, () => METRO3D.activo && !Game.paused, null, 60000), 'otra vez a 3D, ya sin volver a cargar');
-    await p.click('#gPause'); await p.click('#pzX'); await espera(p, () => !METRO3D.activo, null, 20000);
+    await elige(p, 'dibujo'); ok(await espera(p, () => !METRO3D.activo && !Game.st.vista3 && !document.body.classList.contains('m3d-on') && document.getElementById('m3d').style.display === 'none' && !Game.paused, null, 120000), 'y de vuelta a la dibujada'); ok(await anda(p, 4), 'sigues caminando'); await foto(p, '4-vuelta');
+    await elige(p, '3d'); ok(await espera(p, () => METRO3D.activo && !Game.paused, null, 150000), 'otra vez a 3D, ya sin volver a cargar');
+    await p.click('#gPause'); await p.click('#pzX'); await espera(p, () => !METRO3D.activo, null, 120000);
     if (await p.evaluate(() => UI.cur === 'levels')) await p.click('#lBack'); if (await p.evaluate(() => UI.cur === 'cover')) await p.click('#bModos');
-    ok(await espera(p, () => UI.cur === 'menu', null, 60000), 'de la partida a todos los modos'); await p.click('#mList .modo[data-m="bus"]'); await espera(p, () => UI.cur === 'levels' && document.querySelector('#lBody [data-l]'), null, 60000); await p.click('#lBody [data-l]'); await avisos(p);
+    ok(await espera(p, () => UI.cur === 'menu', null, 150000), 'de la partida a todos los modos'); await p.click('#mList .modo[data-m="bus"]'); await espera(p, () => UI.cur === 'levels' && document.querySelector('#lBody [data-l]'), null, 150000); await p.click('#lBody [data-l]'); await avisos(p);
     ok(await en3d(p, 'bus') && !(await p.evaluate(() => METRO3D.error)), 'el bus, en 3D'); await avisos(p); const eb = await encima(p); ok(eb.px === 0, 'nada 2D encima del bus', eb); ok(await anda(p, 12), 'el bus arranca y avanza'); await foto(p, '5-bus');
-    await elige(p, 'dibujo'); ok(await espera(p, () => !METRO3D.activo && !Game.paused, null, 20000) && await anda(p, 5), 'el bus sigue en la dibujada'); await elige(p, '3d');
+    await elige(p, 'dibujo'); ok(await espera(p, () => !METRO3D.activo && !Game.paused, null, 120000) && await anda(p, 5), 'el bus sigue en la dibujada'); await elige(p, '3d');
     const fin = await p.evaluate(() => ({ em: EM.errors.slice(0, 5), claves: Object.keys(localStorage), mapa: JSON.parse(localStorage.getItem('elmetro.v1')).settings.mapa, ms: +METRO3D.ms.toFixed(1) }));
     ok(!fin.em.length && !p.errores.length, 'sin errores', fin.em.concat(p.errores.slice(0, 5))); ok(fin.mapa === '3d' && fin.claves.every(k => k.startsWith('elmetro')), 'la elección queda en la partida de siempre', fin);
     /* las direcciones de antes */
@@ -91,7 +92,7 @@ async function carpeta() {
 }
 async function sola() {
   const ok = di('sin valle/'), { srv, url } = await servir(true), p = await pagina();
-  try { await p.goto(url); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => window.METRO3D && METRO3D.error && !EM.mapa.en3d() && !METRO3D.activo && !Game.paused && !document.getElementById('tapa3d'), null, 60000) && await anda(p, 4), 'avisa y sigues jugando en la dibujada', await p.evaluate(() => document.getElementById('toast').textContent)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0], await parte(p)); } finally { srv.close(); srv.closeAllConnections(); }
+  try { await p.goto(url); await listo(p); await p.click('#cvMapa [data-mapa="3d"]'); await p.click('#bPlay'); await avisos(p); ok(await espera(p, () => window.METRO3D && METRO3D.error && !EM.mapa.en3d() && !METRO3D.activo && !Game.paused && !document.getElementById('tapa3d'), null, 150000) && await anda(p, 4), 'avisa y sigues jugando en la dibujada', await p.evaluate(() => document.getElementById('toast').textContent)); } catch (e) { ok(false, 'se detuvo: ' + e.message.split('\n')[0], await parte(p)); } finally { srv.close(); srv.closeAllConnections(); }
 }
 const SOLO = (process.argv.find(a => a.startsWith('--solo=')) || '').slice(7);   // --solo=web,carpeta,sola: solo esas partes
 await Promise.all(Object.entries({ web, carpeta, sola }).filter(([n]) => !SOLO || SOLO.split(',').includes(n)).map(([, f]) => f())); await b.close();
