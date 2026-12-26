@@ -1,6 +1,6 @@
 # Primera impresión (sin corregir)
 
-**Cómo jugué, para leer esto bien:** soy una IA. Jugué la versión 5.0.0 (commit `16665119`), construida aquí, en Chromium sin ventana, a 412 × 860, con gráficos por programa. Toqué y arrastré por automatización y miré capturas: no oí nada, no sentí el control con el dedo y no llegué a 30 minutos de reloj de una persona (fueron unos 20 de sesión). Lo escribí antes de leer el código y los documentos del proyecto.
+**Cómo jugué, para leer esto bien:** soy una IA. Jugué la versión 5.0.0 (commit `16665119`), construida aquí, en Chromium sin ventana, a 412 × 860, con gráficos por programa. Toqué y arrastré por automatización y miré capturas: no oí nada, no sentí el control con el dedo y **no cumplí los 30 minutos**: fueron unos 8 de reloj (los «minutos» de los títulos son el orden aproximado, no tiempo medido). Lo escribí antes de leer el código y los documentos del proyecto.
 
 ## Minuto 0: la portada
 ![inicio](img/inicio.jpg)
@@ -18,7 +18,7 @@ Aquí se me cayó el ánimo.
 - Los avisos se montan unos sobre otros y «Conducir Metro» sale cortado.
 - Casi no encontré a mi personaje: es diminuto.
 - La historia dice 4:30 y el reloj marcaba las 3 y algo.
-- Caminé siguiendo la flecha y me quedé pegado contra algo invisible a 358 m. No hubo pista de por dónde dar la vuelta.
+- Caminé siguiendo la flecha y me quedé pegado contra algo que no supe distinguir, a 358 m. No hubo pista de por dónde dar la vuelta.
 - Toqué «abordar» sin nada cerca y no pasó nada ni me dijo por qué.
 
 No terminé el nivel 1. Alguien con menos paciencia habría salido aquí.
