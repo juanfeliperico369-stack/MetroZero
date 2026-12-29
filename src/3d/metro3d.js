@@ -171,7 +171,7 @@ function instalar() {
     try {
       const h = Mundo.hour(), s = SKY.at(h), w = Mundo.weather(h) || {}; espesa = w.fog ? 1 : 0;
       const nb = espesa ? s.fog.map((c, i) => c * 0.45 + [0.88, 0.9, 0.92][i] * 0.55) : s.fog;
-      M3.luz(SKY.hex(s.top), SKY.hex(nb), Mundo.light(h).night);
+      const l = Mundo.light(h); M3.luz(SKY.hex(s.top), SKY.hex(nb), l.night, { dir: s.sun.dir, lluvia: !!w.rain, niebla: espesa, nubes: w.clouds || 0.35, dorada: l.golden || 0 });
     } catch { }
     M3.niebla(cam.D, espesa);
   }

@@ -5,7 +5,7 @@
 const GUION = {
   personajes: [
     { id: 'ec_luz', n: 'Doña Luz', o: 'usuaria de EnCicla desde 2011', en: ['est', 'San Antonio'], look: { piel: 1, peinado: 1, colPelo: 5, camisa: 6, pantalon: 2, zapatos: 0, gorro: 0, colGorro: 0, accesorio: 2 },
-      f: [[0, 'En San Antonio se encuentran las líneas A y B.'], [1, 'También puedes seguir por el tranvía hacia Oriente: sale de aquí mismo.'], [2, 'Ponga el papel contra la luz. ¿Sí ve el radio que le falta a la rueda?']],
+      f: [[0, 'En San Antonio se encuentran las líneas A y B.'], [1, 'También puede seguir por el tranvía hacia Oriente: sale de aquí mismo.'], [2, 'Ponga el papel contra la luz. ¿Sí ve el radio que le falta a la rueda?']],
       frag: 'Fragmento EnCicla 2/6 · Doña Luz dobla la esquina del pasaje para marcar dónde empezó el viaje.' },
     { id: 'ec_santi', n: 'Santi', o: 'anfitrión de estación EnCicla', en: ['est', 'Floresta'], look: { piel: 2, peinado: 0, colPelo: 0, camisa: 1, pantalon: 0, zapatos: 0, gorro: 1, colGorro: 2, accesorio: 0 },
       f: [[0, 'Por Floresta pasa la línea B.'], [1, 'Desde aquí llegas a San Antonio sin bajarte del tren.'], [2, 'Doblé el papel para que no se saliera de la libreta.']],

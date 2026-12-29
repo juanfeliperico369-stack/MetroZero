@@ -46,26 +46,44 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D T;uniform vec4 R;uniform vec4 hole;uniform vec3 sun;uniform vec3 amb;uniform vec3 sunc;uniform vec3 fogc;uniform float fogd;uniform float night;uniform float time;uniform vec4 tint;uniform vec3 camPos;uniform float uReal;
+uniform sampler2D T;uniform vec4 R;uniform vec4 hole;uniform vec3 sun;uniform vec3 amb;uniform vec3 sunc;uniform vec3 fogc;uniform float fogd;uniform float night;uniform float time;uniform vec4 tint;uniform vec3 camPos;uniform float uReal;uniform vec3 cenit;uniform float moja;
 varying vec3 vc;varying float vk;varying vec3 vn;varying vec3 wp;varying float vd;varying vec2 vuv;varying float vh;varying vec3 vw;
 float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 float ruido2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-vec3 neutralTM(vec3 c){float x=min(c.r,min(c.g,c.b));float o=x<.08?x-6.25*x*x:.04;c=max(c-o,0.);float pk=max(c.r,max(c.g,c.b));if(pk<.76)return c;float d=.24;float np=1.-d*d/(pk+d-.76);c*=np/max(pk,.0001);float g=1.-1./(.15*(pk-np)+1.);return mix(c,vec3(np),g);}
+/* 5.1 · tonos ACES y el etalonaje de la novela gráfica: sombras moradas y luces de papel, los mismos de la ciudad en 3D */
+vec3 aces(vec3 c){c=pow(max(c,0.),vec3(2.2))*(1.75+1.2*(1.-sunc.r)*(1.-night));c=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.432951)+.238081);c=pow(clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.),vec3(.4545));
+float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(.93,.92,1.86)*l,.3*(1.-smoothstep(.05,.5,l)));return c*mix(vec3(1.),vec3(1.03,1.,.94),smoothstep(.5,.95,l));}
 void main(){vec3 base=mix(vc,tint.rgb,tint.a);
-vec3 N=normalize(vn);vec3 V=normalize(camPos-wp);
+vec3 N=normalize(vn);vec3 V=normalize(camPos-wp);vec3 sunc0=sunc;float fino5=0.,charco=0.;
+if(uReal>.5){float ns=ruido2(wp.xz/420.+time*.02)*.62+ruido2(wp.xz/150.+time*.034)*.38;sunc0*=1.-.4*smoothstep(.5,.7,ns)*(1.-night);
+if(vk>=2.&&vk<3.&&vd<240.){float k=1.-vd/240.;vec2 q=vw.xz*1.9;float a=ruido2(q);N=normalize(N+vec3(a-ruido2(q+vec2(.35,0.)),0.,a-ruido2(q+vec2(0.,.35)))*.5*k*(1.-.7*moja));}
+charco=moja*smoothstep(.9,.98,normalize(vn).y);if(charco>0.)fino5=smoothstep(.45,.7,ruido2(vw.xz*.13));}
 if(vk>=2.&&vk<3.){if(vh>.5)discard;base=texture2D(T,vuv+.5).rgb;if(uReal>.5){float fino=.93+.07*h(floor(vw.xz*6.5));float mancha=.92+.11*ruido2(vw.xz*.06)+.04*ruido2(vw.xz*.42);base*=fino*mancha;}}
 else if(vk<1.9&&uReal>.5){float muro=1.-smoothstep(.35,.6,abs(N.y));float grano=.94+.06*h(floor(vw.xz*5.+vw.y*3.1));float ladr=step(.07,base.r-base.g)*step(base.b,base.g+.03);float junta=muro*ladr*(1.-smoothstep(0.,.09,fract(vw.y*3.5)))*.22;base*=mix(1.,grano,muro)*(1.-junta);}
 float hemi=N.y*.5+.5;vec3 skyBounce=mix(amb*vec3(.78,.73,.68),amb*vec3(.96,1.05,1.16),hemi);
 float d=max(dot(N,sun),0.);vec3 H=normalize(sun+V);float sp=pow(max(dot(N,H),0.),26.);
-vec3 col=base*(skyBounce+sunc*d)+sunc*sp*(vk>.5&&vk<1.5?.08:vk>=2.?.05:.16)*(1.-night);
+vec3 col=base*(1.-.34*charco)*(skyBounce+sunc0*d)+sunc0*sp*(vk>.5&&vk<1.5?.08:vk>=2.?.05+.4*charco:.16)*(1.-night);
+if(uReal>.5){float nv=max(dot(N,V),0.);vec3 R=reflect(-V,N);vec3 ci=mix(fogc,cenit,clamp(R.y*1.4,0.,1.));float ver=clamp((base.g-max(base.r,base.b))*7.,0.,1.);
+col+=base*base*sunc0*ver*(.3*(1.-d)+.9*pow(max(dot(-V,sun),0.),3.));col+=ci*pow(1.-nv,4.)*.16*(vk<2.?1.:.3);col=mix(col,ci,charco*(.1+.62*pow(1.-nv,3.))*(.35+.65*fino5));}
 if(vk>=2.&&vk<3.&&night>0.){float u=vk-2.;float farL=smoothstep(160.,480.,vd);vec2 cl=floor(vw.xz/7.);float r=h(cl);float on=step(1.-u*.6,r)*(.65+.35*sin(time*1.7+r*50.));col+=night*farL*on*vec3(1.,.74,.38)*1.3;}
 if(vk>.5&&vk<1.5){vec2 q=vec2((vw.x+vw.z)/3.4,vw.y/3.1);vec2 f=fract(q);float w=step(.2,f.x)*step(f.x,.8)*step(.24,f.y)*step(f.y,.8);float lit=step(.42,h(floor(q)+floor(vw.xz*.02)));vec3 dayWin=mix(vec3(.2,.32,.44),vec3(.56,.74,.86),hemi)+sunc*sp*.45;vec3 winCol=mix(dayWin,vec3(1.,.84,.48),night*lit);col=mix(col,mix(col*.45,winCol,.85),w*.86);}
 if(vk>3.5)col=base*(.85+.18*night);
-if(uReal>.5)col=neutralTM(col);
+if(uReal>.5)col=aces(col);
 float fg=clamp(1.-exp(-vd*fogd),0.,1.);float sAmt=max(dot(-V,sun),0.);vec3 fCol=mix(fogc,sunc*1.05+vec3(.18,.15,.1),pow(sAmt,6.)*.32*(1.-night));
-gl_FragColor=vec4(mix(col,fCol,fg),1.);}`;
+vec3 ex=uReal>.5?exp(-vd*fogd*vec3(.75,1.,1.4)):vec3(1.-fg);gl_FragColor=vec4(col*ex+fCol*(1.-ex),1.);}`;
 const SVS = `attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,.9999,1.);}`;
-const SFS = `precision mediump float;uniform vec3 top;uniform vec3 bot;uniform vec3 sc;uniform vec3 sp;varying vec2 v;void main(){vec3 c=mix(bot,top,clamp(v.y*.5+.5,0.,1.));float d=length((v-sp.xy)*vec2(sp.z,1.));c+=sc*(smoothstep(.06,.04,d)+.35*smoothstep(.45,0.,d));gl_FragColor=vec4(c,1.);}`;
+const SFS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 top;uniform vec3 bot;uniform vec3 sc;uniform vec3 sp;uniform vec3 ade;uniform vec3 der;uniform vec3 arr;uniform vec4 nub;varying vec2 v;
+float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
+float r2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fb(vec2 p){return r2(p)*.5+r2(p*2.1+7.)*.27+r2(p*4.3+3.)*.15+r2(p*8.7)*.08;}
+void main(){vec3 c=mix(bot,top,clamp(v.y*.5+.5,0.,1.));
+/* 5.1 · las nubes, con su lado claro hacia el sol, y las estrellas */
+if(nub.z>.5){vec3 d=normalize(ade+der*v.x+arr*v.y);if(d.y>.01){vec2 p=d.xz/(d.y+.12)*1.5+nub.x*vec2(.012,.006);float n=fb(p),cb=mix(.56,.36,nub.y),a=smoothstep(cb,cb+.2,n)*smoothstep(.01,.14,d.y),b=smoothstep(cb,cb+.26,fb(p+vec2(.16,.1)));if(nub.w>.05)c+=step(.997,h(floor(d.xz/(d.y+.3)*170.)))*nub.w*.8*smoothstep(.05,.3,d.y);c=mix(c,mix(mix(bot,vec3(1.),.6)*(1.-.7*nub.w),mix(top,bot,.5)*.82,b*.8),a*.9);}}float d=length((v-sp.xy)*vec2(sp.z,1.));c+=sc*(smoothstep(.06,.04,d)+.35*smoothstep(.45,0.,d));gl_FragColor=vec4(c,1.);}`;
 /* constructor de mallas (triángulos sin índices, sombreado plano estilo low‑poly) */
 class MB {
   constructor() { this.parts = []; this.a = []; }
@@ -364,12 +382,13 @@ const G3 = EM.g3 = {
     const S = this.S, sd = sky.sun.dir, sp = M4.xf(VP, cam.eye[0] + sd[0] * 2e4, cam.eye[1] + sd[1] * 2e4, cam.eye[2] + sd[2] * 2e4);
     for (const k in this.P.a) if (this.P.a[k] >= 0) gl.disableVertexAttribArray(this.P.a[k]);
     const sl = gl.getAttribLocation(S.p, 'p'); gl.useProgram(S.p); gl.bindBuffer(gl.ARRAY_BUFFER, this.quadB); gl.enableVertexAttribArray(sl); gl.vertexAttribPointer(sl, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform3fv(S.u.top, sky.top); gl.uniform3fv(S.u.bot, sky.bot); gl.uniform3fv(S.u.sp, [sp[3] > 0 ? sp[0] : 9, sp[3] > 0 ? sp[1] : 9, w / h]); gl.uniform3fv(S.u.sc, sky.sun.el > -.05 ? [1, .85 * (.6 + .4 * sky.day), .6 * sky.day + .2] : [.5, .55, .7]);
+    gl.uniform3fv(S.u.top, sky.top); gl.uniform3fv(S.u.bot, sky.bot); gl.uniform3fv(S.u.sp, [sp[3] > 0 ? sp[0] : 9, sp[3] > 0 ? sp[1] : 9, w / h]); { const tx = 1 / Pm[0], ty = 1 / Pm[5], s3 = !G3.simple && !(Save.d && Save.d.settings && Save.d.settings.realismo === 0); gl.uniform3f(S.u.ade, -V[2], -V[6], -V[10]); gl.uniform3f(S.u.der, V[0] * tx, V[4] * tx, V[8] * tx); gl.uniform3f(S.u.arr, V[1] * ty, V[5] * ty, V[9] * ty); gl.uniform4f(S.u.nub, now() % 3600, opts.rain ? 1 : .35, s3 ? 1 : 0, sky.night); }
+    gl.uniform3fv(S.u.sc, sky.sun.el > -.05 ? [1, .85 * (.6 + .4 * sky.day), .6 * sky.day + .2] : [.5, .55, .7]);
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(sl);
     gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT);
     const P = this.P; gl.useProgram(P.p); const u = P.u;
     gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform3fv(u.sun, sky.sun.el > 0 ? sd : [-sd[0], .3, -sd[2]]); gl.uniform3fv(u.amb, sky.amb); gl.uniform3fv(u.sunc, sky.sunc); gl.uniform3fv(u.fogc, opts.fog || sky.fog); if (u.camPos) gl.uniform3fv(u.camPos, cam.eye); if (u.uReal) gl.uniform1f(u.uReal, (G3.simple || (Save.d && Save.d.settings && Save.d.settings.realismo === 0)) ? 0 : 1);   // 3.6: el regulador de 96d-rendimiento.js también lo apaga
-    gl.uniform1f(u.fogd, (opts.fogd || 1 / 9000) * (opts.rain ? 2.2 : 1)); gl.uniform1f(u.night, sky.night); gl.uniform1f(u.time, now()); gl.uniform4fv(u.tint, [0, 0, 0, 0]); gl.uniform1i(u.T, 0); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform3fv(u.cenit, sky.top); gl.uniform1f(u.moja, opts.rain ? 1 : 0); gl.uniform1f(u.fogd, (opts.fogd || 1 / 9000) * (opts.rain ? 2.2 : 1)); gl.uniform1f(u.night, sky.night); gl.uniform1f(u.time, now()); gl.uniform4fv(u.tint, [0, 0, 0, 0]); gl.uniform1i(u.T, 0); gl.activeTexture(gl.TEXTURE0);
     const I = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); gl.uniformMatrix4fv(u.M, false, I);
     const run = (b, mode = gl.TRIANGLES) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); const st = 40; gl.enableVertexAttribArray(P.a.p); gl.vertexAttribPointer(P.a.p, 3, gl.FLOAT, false, st, 0); gl.enableVertexAttribArray(P.a.n); gl.vertexAttribPointer(P.a.n, 3, gl.FLOAT, false, st, 12); gl.enableVertexAttribArray(P.a.c); gl.vertexAttribPointer(P.a.c, 3, gl.FLOAT, false, st, 24); gl.enableVertexAttribArray(P.a.k); gl.vertexAttribPointer(P.a.k, 1, gl.FLOAT, false, st, 36); gl.drawArrays(mode, 0, b.n); };
     /* 3.9 (Claude) · recorte por lo que ve la cámara (G3.vis) y orden de adelante hacia atrás: primero lo que se levanta (la red y los

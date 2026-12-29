@@ -9,7 +9,7 @@ const CINE = [
   ['anden', 'Nadie en la estación la ha oído nombrar.||Toda la vida aquí. Y nadie te la había nombrado.', { s: 'whoosh', yo: 1 }],
   ['mapa', 'En el mapa hay metro, tranvía, cable y bus. No hay una línea cien.', { n: 0, s: 'switch' }]] },
  { id: 'once', t: 'Once de la noche', d: 21, tem: 8, m: 'story', p: [
-  ['tren', 'Hace treinta años el último tren llegaba a las once.', { noche: 1, s: 'horn' }],
+  ['tren', 'Desde hace treinta años el último tren llega a las once.', { noche: 1, s: 'horn' }],
   ['anden', 'Las puertas se cerraban. La gente quedaba al pie de la loma, a oscuras.', { noche: 1, vacio: 1, s: 'door' }],
   ['loma', 'Entonces alguien prendió una linterna y dijo: vamos subiendo.', { n: 2 }],
   ['loma', 'Al otro día fueron cuatro. Al mes, los perros ya no les ladraban.', { n: 7, c: [40, -50, 1.1, 1] }]] },
