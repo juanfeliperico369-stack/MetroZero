@@ -1,5 +1,7 @@
 # Relevo · El Metro (al día: 29‑dic‑2026, 5.1.0)
 
+> **Sección cerrada el 29‑dic por pedido del autor.** Sigue la IA central: `docs/entregas/2026-12-29/ENTREGA-EL-METRO-5.1.0.md`.
+>
 > **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fase G. Qué documento manda: `docs/LEEME.md`.
 
 - **Qué hay:** un solo juego (5.1.0, versionCode 55), con la ciudad dibujada o en 3D. Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`.
