@@ -666,3 +666,42 @@ img.sthero,.fiesta-ban,.trcard .in{border-radius:2px;border:2.5px solid var(--ti
 #cvMapa{margin:-4px 0 14px 62px;max-width:330px}#cvMapa .mapa-el button{background:transparent;color:inherit;border-color:currentColor}#cvMapa .mapa-el .on{background:var(--mostaza);color:var(--ti);border-color:var(--ti)}
 #pzMapa{margin-top:12px}
 #tapa3d{position:absolute;inset:0;z-index:31;display:grid;place-content:center;justify-items:center;gap:6px;background:#0f2a45;color:#fdfbf5;font:600 16px Cuerpo,sans-serif}#tapa3d b{font:700 26px Titulos,sans-serif;color:var(--mostaza)}
+
+/* ---------- 5.1 · lo que pidió la auditoría: letra a tu medida, nada de menos de 44 px, nada cortado, un aviso a la vez ---------- */
+:root{--letra:1}
+.scroll,.mbox,#guia,#gmsg .gm,#game .trtalk,#game .jobbar,#gPista{zoom:var(--letra)}
+#ghud .gt{flex:1 1 92px;min-width:92px;padding:3px 8px 6px 12px}
+#ghud .gt b{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:15.5px;line-height:1.02;overflow-wrap:break-word}
+#ghud .chips{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;gap:3px 5px;padding:3px 4px 6px;font-size:11px;min-width:0;max-width:calc(100% - 142px)}
+#ghud .chips .chip{padding:2px 6px}
+#ghud .chips{align-content:center}
+@media (max-width:480px){#ghud .chips .chip{padding:1px 5px;line-height:1.35}}
+@media (max-width:380px){#ghud .gt{flex-basis:76px;min-width:76px;padding-left:8px;padding-right:4px}#ghud .gt b{font-size:13.5px}#ghud .chips{max-width:calc(100% - 124px);gap:2px 3px;font-size:10.5px}#ghud .chips .chip{padding:1px 4px}}
+#game .gbtns .btn,#rChips button{min-height:44px}
+#ghud .ib{min-width:48px;min-height:48px}
+@media (max-width:520px){#ghud .gt small{display:none}}
+#game .vsel{gap:3px}
+#game .vsel button{width:52px;height:51px;min-width:52px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#game .vsel button[style*="display: none"]{display:none!important}
+#game #lbView button small{position:static;display:block;font-size:10.5px;line-height:1;margin:0;letter-spacing:-.01em;white-space:nowrap}
+#game #lbView button small[hidden]{display:none}
+#game #lbView button svg.ico{width:21px;height:21px;margin:0}
+#lbMas svg{fill:currentColor}
+#lbView:not(.todo) .sec{display:none!important}
+#game .vsel:not(#lbView){flex-wrap:wrap;justify-content:flex-end;max-width:calc((100vw - 60px)/var(--uiz))}
+.tg button,.guia-tabs button{min-height:44px}
+input[type=range]{width:100%;height:44px;accent-color:var(--lA)}
+.camui button,.campanel button{min-width:44px;min-height:44px}
+.actbar{flex-wrap:wrap}
+.actbar button{min-height:46px;white-space:normal;text-align:center;line-height:1.05;font-size:11.5px;text-overflow:clip;padding:4px 5px;overflow-wrap:anywhere}
+@media (max-width:350px){.actbar{right:146px}.actbar button{flex:1 1 100%;min-height:44px}}
+/* un aviso a la vez: la charla manda, luego el guía, luego la barra y el letrero del lugar */
+#game:has(.trtalk:not(.hide)) #guia,#game:has(.trtalk:not(.hide)) .actbar,#game:has(#guia:not([hidden])) .actbar,#game:has(#guia:not([hidden])) .lugar,#game:has(#gPista) #guia{display:none!important}
+#gmsg .gm:not(:last-child){display:none}
+/* el guía en marcha: una línea bajo la señal, no una tarjeta sobre la vía */
+#guia.mini{left:10px;right:auto;top:calc(196px + var(--sat));bottom:auto;padding:5px 44px 5px 6px;gap:7px;max-width:min(300px,72vw);align-items:center;box-shadow:2px 3px 0 #141018}
+#guia.mini>img{width:34px;height:34px;border-width:2px}#guia.mini small{display:none}#guia.mini b{font-size:13.5px;margin:0}#guia.mini p{font-size:12px;line-height:1.15;max-height:2.4em;overflow:hidden}
+/* la pista de la primera vez */
+#gPista{position:absolute;z-index:15;left:10px;right:10px;top:calc(60px + var(--sat));max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff7e2;color:#141018;border:3px solid #141018;border-radius:4px 16px 6px 14px;box-shadow:4px 5px 0 #141018;animation:guiaE .22s ease-out}
+#gPista p{margin:0;flex:1;font:600 14px/1.32 Cuerpo,Senales,sans-serif}#gPista .btn{min-height:44px;flex:0 0 auto}
+@media (orientation:landscape) and (max-height:540px){#game #lbView{flex-wrap:wrap-reverse}#game #lbView.todo{right:92px}#game .vsel button{width:51px;height:51px}#gPista{right:auto;width:min(440px,60vw)}#guia.mini{top:calc(104px + var(--sat))}.cabgrid{grid-template-columns:repeat(4,44px);grid-auto-rows:44px}}

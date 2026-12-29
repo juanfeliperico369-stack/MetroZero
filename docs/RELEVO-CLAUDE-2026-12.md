@@ -1,3 +1,17 @@
+# Relevo · El Metro (al día: 29‑dic‑2026, 5.1.0)
+
+> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fase G. Qué documento manda: `docs/LEEME.md`.
+
+- **Qué hay:** un solo juego (5.1.0, versionCode 55), con la ciudad dibujada o en 3D. Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`.
+- **El aspecto 3D:** `src/3d/render3d.js` (materiales, cielo, agua, partículas y acabado) y `mundo3d.js` (hora, clima, sombras). `src/3d/valle/` no se edita a mano. Para conducir: los programas `FS` y `SFS` de `src/js/22-gl.js`.
+- **Pruebas:** `test.mjs 100` · `test-campana.mjs` (se puede partir: `1 50` y `51 100`) · `test-guardado.mjs` · `test-jugar.mjs` · `test-mapa.mjs --solo=web` y `--solo=carpeta,sola` · `comentarios-tragados.mjs`.
+- **Textos nuevos:** en español en el código, y su inglés en `src/data/idiomas_mas.js` («#» es una cifra; «{}», cualquier texto).
+- **Reglas que no cambian:** commits sin rastro de IA; `elmetro.v1` no se rompe; nunca llaves ni datos personales; cámara cenital y nada pintado en el suelo; no se añaden funciones reemplazadas en cadena: se edita el archivo original.
+- **Queda para el autor:** qué se vende y qué se regala (H06), el nombre (H07), cuentas de tiendas, anuncios y donaciones, secretos de firma en GitHub, y probar en aparatos reales.
+- **Queda para la siguiente sesión:** la mudanza a un repositorio privado (cuando el autor lo confirme), el muñeco del corredor, los otros diez idiomas y ordenar las funciones en cadena (H23).
+
+---
+
 # Relevo · El Metro → siguiente sesión de Claude (15‑dic‑2026)
 
 > Lee esto completo antes de tocar nada. Lo deja la sesión de Claude que hizo la 3.2.0 a la 3.9.0 (rama `ccr-2a67f935-oat714`).

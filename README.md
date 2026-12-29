@@ -1,6 +1,6 @@
 # El Metro
 
-Videojuego sobre el metro, el tranvía, los cables, los buses y la vida de Medellín, construido sobre el mapa real del Valle de Aburrá. Se juega gratis y sin internet, en doce idiomas (la historia, por ahora, en español e inglés).
+Videojuego sobre el metro, el tranvía, los cables, los buses y la vida de Medellín, construido sobre el mapa real del Valle de Aburrá. Se juega gratis y sin internet, en español e inglés.
 
 - **La Línea Cien:** campaña de cien niveles con doce cinemáticas.
 - **Ciudad Libre:** el valle a pie, en bici, en taxi, en metro, tranvía, cable o bus, con una guía que cuenta cada estación.

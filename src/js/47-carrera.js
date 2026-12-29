@@ -27,7 +27,7 @@ const CR_OBS = {
 };
 const Carrera = EM.modes.carrera = {
   id: 'carrera', name: 'Ciclovías · Carrera sin fin', sub: 'Skate, patines, bici y parkour por las ciclovías de Medellín', music: 'conduce', fullCanvas: true, substeps: true,
-  tip: 'Solo por ciclovías reales: ◀ ▶ cambia de carril o toma giros (↰/↱), ▲ salta y hace TRUCOS en el aire o sobre rampas y barandas, ▼ desliza / hace parkour bajo los arcos. Las calles cambian de amplias (3 carriles) a estrechas (2 carriles).',
+  tip: 'Solo por ciclovías reales: ◀ ▶ cambia de carril o toma giros (↰/↱), ▲ salta y hace TRUCOS en el aire o sobre rampas y barandas, ▼ se agacha bajo los arcos. Las calles cambian de amplias (3 carriles) a estrechas (2 carriles).',
   LINEAS: [
     ['A', 'Ciclovía del Río · Parques del Río', 'Corredor ciclovía paralelo al río y Línea A · plazas skate'],
     ['B', 'Ciclovía Estadio · La 70 y San Javier', 'Unidad Deportiva Atanasio Girardot · parkour y rampas'],
@@ -241,7 +241,7 @@ const Carrera = EM.modes.carrera = {
   },
   key(st, k, down) { if (!down) return; const m = { ArrowLeft: 'izq', a: 'izq', ArrowRight: 'der', d: 'der', ArrowUp: 'salta', w: 'salta', ' ': 'salta', ArrowDown: 'agacha', s: 'agacha', t: 'truco', v: 'vista', c: 'vehiculo' }[k]; if (m) this.act(st, m); },
   mount(st, el) {
-    el.innerHTML = `<div class="crbtns"><button id="crIz" aria-label="Carril a la izquierda">◀<small>izq</small></button><button id="crSa" class="cr-jump" aria-label="Saltar o truco">▲<small>saltar</small></button><button id="crAg" class="cr-duck" aria-label="Deslizar parkour">▼<small>parkour</small></button><button id="crDe" aria-label="Carril a la derecha">▶<small>der</small></button></div>
+    el.innerHTML = `<div class="crbtns"><button id="crIz" aria-label="Carril a la izquierda">◀<small>izq</small></button><button id="crSa" class="cr-jump" aria-label="Saltar o truco">▲<small>saltar</small></button><button id="crAg" class="cr-duck" aria-label="Agacharse">▼<small>agachar</small></button><button id="crDe" aria-label="Carril a la derecha">▶<small>der</small></button></div>
       <div class="vsel"><button id="crVe" title="Cambiar de vehículo">${this.V(st).ico}</button><button id="crVi" title="Primera o tercera persona">👁</button></div>`;
     $('#crIz').onclick = () => this.act(st, 'izq'); $('#crDe').onclick = () => this.act(st, 'der'); $('#crSa').onclick = () => this.act(st, 'salta'); $('#crAg').onclick = () => this.act(st, 'agacha'); $('#crVi').onclick = () => this.act(st, 'vista'); $('#crVe').onclick = () => this.act(st, 'vehiculo');
     const cv = $('#gcv'); let p0 = null; this.unmount();   // deslizar: lados cambian carril, arriba salta/truco, abajo desliza parkour

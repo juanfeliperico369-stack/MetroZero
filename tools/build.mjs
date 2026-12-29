@@ -16,7 +16,8 @@ fs.mkdirSync(dist, { recursive: true });
 const limpia = t => t.replace(/^[ \t]*\/\*(?:(?!\*\/)[\s\S])*\*\/[ \t]*\r?\n/gm, '').replace(/^[ \t]*\/\/[^\n]*\r?\n/gm, '');
 const limpiaCss = t => t.replace(/\/\*(?:(?!\*\/)[\s\S])*\*\//g, '');
 const data = ['data/valle.js', 'data/red.js', 'data/rutas.js', 'data/lugares.js', 'data/arte.js', 'data/ciudad.js', 'data/ajustes.js', 'data/encicla.js', 'data/vias.js','data/rieles.js','data/rutas_calles.js','data/metroplus.js','data/hitos.js', 'data/campana.js', 'data/cine.js', 'data/idiomas.js', 'data/historia_en.js', 'data/memoria.js','data/coleccion.js', 'data/enlaces.js', 'data/edificios.js', 'data/puentes.js', 'data/metroplus_andenes.js'].filter(p => fs.existsSync(src(p))).map(p => limpia(read(src(p))));
-if (fs.existsSync(src('data/guion.js'))) data.push(limpia(read(src('data/guion.js'))));   // la trama en datos (Plan único, M6), si ya llegó
+if (fs.existsSync(src('data/guion.js'))) data.push(limpia(read(src('data/guion.js'))));
+if (fs.existsSync(src('data/idiomas_mas.js'))) data.push(limpia(read(src('data/idiomas_mas.js'))));   // el inglés que faltaba (5.1)   // la trama en datos (Plan único, M6), si ya llegó
 const mods = fs.readdirSync(src('js')).filter(f => f.endsWith('.js')).sort().map(f => limpia(read(src('js/' + f))));
 const js = mods.join('\n');
 // verificación de sintaxis (el bot interno revisa la lógica)
@@ -42,6 +43,7 @@ self.addEventListener('fetch', e => {
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 /* los íconos (favicon, PWA) viven en src/iconos/: se copian a dist para que el servidor local y el service worker no den 404 (auditoría G-H28) */
 for (const f of fs.existsSync(src('iconos')) ? fs.readdirSync(src('iconos')) : []) fs.copyFileSync(src('iconos/' + f), path.join(dist, f));
+fs.copyFileSync(src('paginas/privacidad.html'), path.join(dist, 'privacidad.html'));
 fs.copyFileSync(path.join(root, 'tools', 'server.mjs'), path.join(dist, 'server.mjs'));
 const nv = V3.datos(dist);
 /* las direcciones de antes (5.0: un solo juego): /3d/ y /edicion-claude/ llevan al juego único con su elección puesta. Su service

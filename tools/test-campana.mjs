@@ -6,16 +6,29 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const srv = http.createServer((q, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(html); }).listen(0), url = 'http://localhost:' + srv.address().port + '/', A = +(process.argv[2] || 1) - 1, Z = +(process.argv[3] || 100), b = await chromium.launch(), mal = [];
 const abre = async () => { const p = await b.newPage({ locale: 'es-CO', viewport: { width: 412, height: 860 } }); p.on('pageerror', e => mal.push('página: ' + e.message)); await p.goto(url); await p.waitForFunction(() => window.EM && EM.campana && NET.lines.length); return p; };
 const juega = i => {
+  /* 5.1 · las misiones se juegan de verdad: con el joystick, por la calle, esquivando paredes; nada de aparecer en la meta */
+  const camina = (st, M) => {
+    let t = 0, giro = 0, gt = 0, px = st.x, py = st.y, pt = 0, bici = null; const az = new RNG(st.seed || 7), K = st.mis, dt = .05, camX = st.x, camY = st.y;
+    while (t < 1500 && !M.result(st).win) {
+      let gx = st.goal ? st.goal.x : camX, gy = st.goal ? st.goal.y : camY; if (K.k === 'rodar') { if (st.mode === 'walk') { if (!bici || !st.parked.includes(bici)) bici = st.parked.filter(p => p.kind === 'bici' || p.kind === 'patineta' || p.kind === 'skate').sort((a, b) => dist(a.x, a.y, st.x, st.y) - dist(b.x, b.y, st.x, st.y))[0] || st.parked[0]; if (!bici) return 'sin qué rodar'; gx = bici.x; gy = bici.y; if (dist(st.x, st.y, gx, gy) < 3.6) M.action(st); } else { gx = st.x + Math.cos(st.h) * 40; gy = st.y + Math.sin(st.h) * 40; } }
+      else if (K.k === 'probar' && dist(st.x, st.y, gx, gy) < 5 && (t * 20 | 0) % 14 === 0) { const p = st._pc, q = p && p.m.find(c => !(K.sab || {})[c]); if (q != null) EM.comida.comer(st, q, true); }
+      if (st.mode === 'ride') { M.action(st); } const cy = st.vista3 && st.vista3 !== 'cen3d' && st.cy != null ? st.cy + Math.PI / 2 : 0;
+      if ((pt += dt) > 1.5) { if (dist(px, py, st.x, st.y) < 1.2 && gt <= 0) { giro = (az.f() < .5 ? -1 : 1) * (1 + az.f() * 1.6); gt = 2 + az.f() * 7; } px = st.x; py = st.y; pt = 0; } gt -= dt;
+      const a = Math.atan2(gy - st.y, gx - st.x) + (gt > 0 ? giro : 0) - cy; st.joy = { x: Math.cos(a), y: Math.sin(a), m: 1 }; st.run = true; M.step(st, dt); t += dt;
+    }
+    return M.result(st).win ? '' : K.k + ' no llega: a ' + (st.goal ? dist(st.x, st.y, st.goal.x, st.goal.y) | 0 : '?') + ' m, hecho ' + (K.hecho | 0) + ' de ' + K.n + ', ' + st.mode;
+  };
+  /* siempre con el peor clima: así no depende de la hora en que corra */ if (!Mundo._peor) { const w = Mundo.weather(); Mundo._peor = 1; Mundo.weather = () => ({ ...w, k: 'tormenta', rain: true, storm: true, fog: false }); }
   const N = EM.campana.NIV[i], M = EM.modes[N.m]; if (!M) return 'sin modo'; const h0 = EM.headless; EM.headless = true; let mejor = null;
   try {
     for (const s of [5, 77, 1234]) {
       if (N.m === 'gestor') { const g = EM.modes.gestor.simular(N.lv, s); if (g.gana) return ''; mejor = 'gestor ' + JSON.stringify(g.meta); continue; }
-      const st = M.create(N.lv, { seed: s, auto: N.m !== 'mision' }), rng = new RNG(s); if (N.m === 'mision') { const K = st.mis; if (K.k === 'probar') { K.sab = {}; for (let q = 0; q < K.n; q++) K.sab[q] = 1; } else if (K.k === 'ir') { st.x = st.goal.x; st.y = st.goal.y; } else K.hecho = K.n; for (let q = 0; q < 20; q++) M.step(st, .05); if (M.result(st).win) return ''; mejor = 'misión sin cierre'; continue; }
+      const st = M.create(N.lv, { seed: s, auto: N.m !== 'mision' }), rng = new RNG(s); if (N.m === 'mision') { const q = camina(st, M); if (q) { mejor = q; continue; } if (M.result(st).win) return ''; mejor = 'misión sin cierre'; continue; }
       if (N.m === 'metroplus') {   /* quien juega mirando cinco segundos adelante */
         const v = z => z.lives * 1000 + z.score * .5 + (z.done && z.win ? 5000 : 0); for (let q = 0; q < 6000 && !st.done; q++) { if (q % 10 === 0) { const run = a => { const c = structuredClone(st); if (a) M.act(c, a); for (let k = 0; k < 110 && !c.done; k++) M.step(c, .05); return v(c); }; let b = run(null), ba = null; for (let x = 0; x < st.X.length; x++) { const w = run({ k: 'x', i: x }); if (w > b + 5) { b = w; ba = { k: 'x', i: x }; } } if (ba) M.act(st, ba); } M.step(st, .05); }
         if (EM.campana.gano(N, M.result(st))) return ''; mejor = JSON.stringify(M.result(st).lines); continue;
       }
-      const lento = N.m === 'conduce' || N.m === 'tranvia', dt = lento ? .1 : .05; for (let q = 0; q < 22000; q++) { M.step(st, dt); if (!['bus', 'volante', 'cableviaje', 'conduce', 'tranvia', 'carrera'].includes(N.m)) { if (q % 5 === 0) { const a = M.ai(st); if (a) M.act(st, a); } } else if (st.ph === 'dwell' && st.trivia) M.answer(st, 0); if (q % 20 === 0) { const r = M.result(st); if (r.done) { if (EM.campana.gano(N, r)) return ''; mejor = r.score + ' ' + JSON.stringify(r.lines); break; } } } if (!mejor) mejor = 'no termina ' + JSON.stringify(M.result(st).lines);
+      const lento = N.m === 'conduce' || N.m === 'tranvia', dt = lento ? .1 : .05; for (let q = 0; q < (N.m === 'volante' ? 30000 : 22000); q++) { M.step(st, dt); if (!['bus', 'volante', 'cableviaje', 'conduce', 'tranvia', 'carrera'].includes(N.m)) { if (q % 5 === 0) { const a = M.ai(st); if (a) M.act(st, a); } } else if (st.ph === 'dwell' && st.trivia) M.answer(st, 0); if (q % 20 === 0) { const r = M.result(st); if (r.done) { if (EM.campana.gano(N, r)) return ''; mejor = r.score + ' ' + JSON.stringify(r.lines); break; } } } if (!mejor) mejor = 'no termina ' + JSON.stringify(M.result(st).lines);
     }
   } catch (e) { return 'error ' + e.message; } finally { EM.headless = h0; } return mejor;
 };

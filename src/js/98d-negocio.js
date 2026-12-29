@@ -30,6 +30,11 @@
     usd(id) { return id === 'todo' ? E.precios.todo : /^apoyo/.test(id) ? E.precios.apoyo[+id.slice(6)] : /^(lib|tem|tit)/.test(id) ? E.precios.grande : E.precios.pieza; },
     precioTxt(id) { const p = this.puente().precios[this.sku(id)]; return p || 'US$ ' + this.usd(id).toFixed(2); },
     vende(id) { return (this.canal() === 'android' || this.canal() === 'ios') && this.puente().compras && !(id === 'todo' && this.completa()); },
+    /* 5.1 · ¿hay algo que mostrar en la pantalla de apoyo? Lo que todavía no está conectado no se ofrece */
+    hay() { return this.canal() === 'web' ? true : this.completa() || this.puente().compras; },
+    donar() { return E.donar.filter(d => d.url); },
+    /* si la tienda del teléfono dice qué compras tiene la persona, manda ella y no la marca del guardado */
+    revisa() { const p = this.puente(); if (p.compras && Array.isArray(p.tengo) && this.canal() !== 'web') { const t = p.tengo.includes('todo') ? 1 : 0; if ((this.s().plus | 0) !== t) { this.s().plus = t; Save.write(); } for (const k of p.tengo) if (/^pz_/.test(k)) EM.coleccion.dar(k.slice(3)); } },
     comprar(id, cb) { if (!this.vende(id)) { UI.toast('La tienda no está disponible en esta versión'); return; } espera[this.sku(id)] = cb || null; try { PU().comprar(this.sku(id)); } catch (e) { UI.toast('No se pudo abrir la tienda'); } },
     entregar(sku) {
       if (sku === 'todo') { this.s().plus = 1; Save.write(); Snd.play('win'); UI.toast('Versión desbloqueada: todo es tuyo, sin anuncios'); }
@@ -58,15 +63,15 @@
     tienda() {
       UI.show('apoyo'); const web = this.canal() === 'web', S = this.s(), v = this.vende('todo'), http = /^https?:$/.test(location.protocol);
       const bt = (t, url, k) => `<button class="btn sm" ${url ? '' : 'disabled'} data-ir="${k}">${esc(t)}${url ? '' : ' · Muy pronto'}</button>`;
-      let h = `<div class="cabeza"><h1>${web ? 'Apóyanos' : 'Tienda'}</h1><p class="m">Un juego hecho en Medellín, sin cuentas y sin internet. Tu partida es tuya.</p></div>`;
+      let h = `<div class="cabeza"><h1>${web ? (this.donar().length ? 'Apóyanos' : 'Descargas y más') : 'Tienda'}</h1><p class="m">Un juego hecho en Medellín, sin cuentas y sin internet. Tu partida es tuya.</p></div>`;
       if (this.completa()) h += `<div class="boxed vineta"><h2>Versión completa</h2><p class="m">Todo es tuyo y no hay anuncios. Sigue la historia a tu ritmo o salta a donde quieras. Gracias.</p></div>`;
       else if (web) h += `<div class="boxed vineta"><h2>Todo abierto, gratis</h2><p class="m">En la página puedes ganarte las cien piezas jugando o abrirlas de una vez, junto con los cien niveles.</p><button class="btn ${S.abrir ? 'gh' : 'pri'}" id="tiAb">${S.abrir ? 'Volver a ganármelo jugando' : 'Abrir todo'}</button></div>`;
       else h += `<div class="boxed vineta"><h2>Versión desbloqueada</h2><p class="m">Todas las piezas, todas las temporadas y todos los niveles, para siempre y sin anuncios. Un solo pago.</p>${v ? `<button class="btn pri" id="tiTodo">Desbloquear · ${this.precioTxt('todo')}</button> <button class="btn sm gh" id="tiRes">Restaurar compras</button>` : '<p class="pag">La tienda se abre cuando el juego se instala desde Google Play o la App Store.</p>'}<p class="m">Lo mismo se gana jugando: cada nivel entrega una pieza.</p></div>`;
       if (v && E.precios.apoyo.length) h += `<h3>Apoyar sin comprar nada</h3><div class="row">${E.precios.apoyo.map((p, i) => `<button class="btn sm" data-ap="${i}">${this.precioTxt('apoyo_' + i)}</button>`).join('')}</div>`;
       if (web) {
-        h += `<h3>Apoyar</h3><div class="row">${E.donar.map((d, i) => bt(d.n, d.url, 'donar.' + i)).join('')}<button class="btn sm gh" id="tiCo">Contarle a alguien</button></div>`;
+        h += `<h3>Apoyar</h3><div class="row">${E.donar.map((d, i) => d.url ? bt(d.n, d.url, 'donar.' + i) : '').join('')}<button class="btn sm gh" id="tiCo">Contarle a alguien</button></div>`;
         if (http) h += `<h3>Descargar para tu computador</h3><p class="m">El juego completo, gratis y sin internet, con la ciudad en 3D.</p><div class="row">${E.descargas.map(d => `<a class="btn sm" href="${d.f}" download>${esc(d.n)}</a>`).join('')}</div>`;
-        h += `<h3>Dónde jugar</h3><p class="m">Comprarlo en una tienda es otra forma de apoyarlo.</p><div class="tiendas">${E.tiendas.map((t, i) => `<button ${t.url ? '' : 'disabled'} data-ir="tiendas.${i}"><b>${esc(t.n)}</b><small>${t.url ? esc(t.d) : 'Muy pronto'}</small></button>`).join('')}</div>`;
+        if (E.tiendas.some(t => t.url)) h += `<h3>Dónde jugar</h3><p class="m">Comprarlo en una tienda es otra forma de apoyarlo.</p><div class="tiendas">${E.tiendas.map((t, i) => t.url ? `<button data-ir="tiendas.${i}"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></button>` : '').join('')}</div>`;
       }
       h += `<h3>Más juegos del valle</h3><div class="tiendas">${E.juegos.map((t, i) => `<button data-ir="juegos.${i}"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></button>`).join('')}</div><p class="pag" style="margin-top:16px">Un anuncio corto al terminar cada nivel nuevo de la campaña: cien en total, y ninguno en el resto del juego.</p>`;
       $('#apBody').innerHTML = h;

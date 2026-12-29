@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | 0 | Alistar | 2 semanas | Cuentas de las tiendas, llave de firma nueva, nombre comercial y marca (§ 4), página oficial con la 4.0 | Una persona ajena instala y juega sin ayuda |
 | 1 | Cien vecinos | 3 semanas | Beta cerrada: 100 personas de Medellín (§ 2). Play exige una prueba cerrada a las cuentas personales nuevas | 40 de 100 terminan la temporada 1; ningún cierre inesperado |
-| 2 | Página oficial | 2 semanas | Web gratis en doce idiomas, donación y descargas. Página de Steam abierta para listas de deseos | 5 000 visitas y 300 listas de deseos |
+| 2 | Página oficial | 2 semanas | Web gratis en español e inglés, donación y descargas. Página de Steam abierta para listas de deseos | 5 000 visitas y 300 listas de deseos |
 | 3 | Play Store en Colombia | 4 semanas | Al 10 %, 50 % y 100 % de los usuarios | Nota de 4,3 o más; menos de 1 % de cierres |
 | 4 | América Latina, España y App Store | 6 semanas | Misma ficha, precios regionales | 1 de cada 5 vuelve al día siguiente |
 | 5 | Steam, luego Epic, Microsoft y Amazon | Según fecha de festival | Versión completa a US$ 3 con demostración gratis | 2 000 listas de deseos antes de salir |
@@ -40,7 +40,7 @@ El juego llama a cinco funciones y no cobra ni muestra precios mientras no exist
 1. **Play Console:** crear la aplicación `co.metrozero.elmetro`, subir el paquete y crear un producto por pieza y el de la versión desbloqueada, con los mismos nombres que usa el juego.
 2. **Compras:** añadir la biblioteca de pagos en `android/app/build.gradle.kts` y completar `tienda()` en `AndroidBridge.java`.
 3. **Anuncios:** cuenta de AdMob con contenido para familias; el anuncio se pide solo al terminar un nivel.
-4. **Declaraciones:** sin recolección de datos propia; si hay anuncios, se declara lo que recoge AdMob y se actualiza la política de privacidad.
+4. **Declaraciones:** sin recolección de datos propia; si hay anuncios, se declara lo que recoge AdMob y se actualiza la política de privacidad (`src/paginas/privacidad.html`, publicada como `privacidad.html`).
 5. **iOS:** hace falta un Mac y la cuenta de Apple para envolver `dist/canal-ios/`.
 6. **Donaciones y enlaces:** se llenan en `src/data/enlaces.js` (donar, tiendas, descargas). Lo vacío no se muestra.
 

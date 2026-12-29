@@ -16,12 +16,19 @@ const Game = EM.game = {
     const L = (M.levels().find(l => l.id === lv) || {}); $('#gTitle').textContent = M.name + (L.name ? ' · ' + L.name : ''); $('#gSub').textContent = this.duel ? 'Duelo de mesa · 2 jugadores' : (L.sub || M.sub || '');
     if (M.mount && !this.duel) M.mount(this.st, $('#gctl'));
     if (M.camara && !this.duel && EM.camui) EM.camui.mount(this.st);   // pellizco, arrastre y ángulo en las vistas desde arriba
+    this.pista(M);
     Music.play(M.music || 'puzzle');
     this.last = now(); const loop = () => { this.raf = requestAnimationFrame(loop); this.frame(); }; this._loop = loop; this.raf = requestAnimationFrame(loop);
   },
+  /* 5.1 · la primera vez en cada modo, una línea que dice qué hacer. Se va al tocarla o a los pocos segundos de empezar a jugar */
+  pista(M) {
+    const v = $('#gPista'); if (v) v.remove(); const P = Save.d.pistas && typeof Save.d.pistas === 'object' ? Save.d.pistas : (Save.d.pistas = {}); if (!M.tip || P[M.id] || M.id === 'libre' || M.id === 'mision' || this.opts.tutorial) return;
+    const d = document.createElement('div'); d.id = 'gPista'; d.innerHTML = `<p>${esc(M.tip)}</p><button class="btn sm pri">Listo</button>`; $('#game').appendChild(d); let t = 0; const fin = () => { clearTimeout(t); d.remove(); P[M.id] = 1; Save.write(); };
+    d.querySelector('button').onclick = () => { Snd.init(); Snd.play('tap'); fin(); }; $('#gcv').addEventListener('pointerdown', () => { if (d.isConnected && !t) t = setTimeout(() => { if (d.isConnected) fin(); }, 5000); });
+  },
   /* congela el bucle (capturas y pruebas) */
   freeze(on) { if (on) { cancelAnimationFrame(this.raf); this.raf = 0; } else if (!this.raf && this._loop && this.mode) { this.last = now(); this.raf = requestAnimationFrame(this._loop); } },
-  stop() { cancelAnimationFrame(this.raf); this.raf = 0; this._loop = null; if (EM.camui) EM.camui.unmount(); if (this.mode && this.mode.unmount) this.mode.unmount(this.st); if (EM.g3 && EM.g3.cv) EM.g3.show(false); },
+  stop() { const pi = $('#gPista'); if (pi) pi.remove(); cancelAnimationFrame(this.raf); this.raf = 0; this._loop = null; if (EM.camui) EM.camui.unmount(); if (this.mode && this.mode.unmount) this.mode.unmount(this.st); if (EM.g3 && EM.g3.cv) EM.g3.show(false); },
   frame() {
     // tiempo real aunque el celular dé pocos cuadros: los modos con pasos cortos (substeps) avanzan lo que de verdad pasó, en pasos
     // de 1/30 s, y con su ritmo (escala: ×1, ×2, ×3); los demás, como siempre, con un tope de 50 ms por cuadro

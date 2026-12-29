@@ -118,10 +118,17 @@ Detalle en `docs/BITACORA.md`.
 | El guía | Nube, Rosalba, Doña Marleny o Don Efraín caminan contigo, muestran cada estación y sellan tu pasaporte | `98h-guia.js` |
 | La memoria del valle | 91 historias de Medellín en 12 temas, en español e inglés | `src/data/memoria.js` |
 | La ciudad, modernizada | Balcones, locales, azoteas, árboles por especie, río y horizonte por zona | `20b-ciudad-moderna.js`, `23b-lado-moderno.js` |
-| Idiomas | Doce: la interfaz completa. La historia, en español e inglés; en los otros diez se lee en inglés | `src/data/idiomas.js`, `historia_en.js` |
+| Idiomas | Español e inglés, completos (interfaz, historia y fichas). Otros diez están empezados y no se ofrecen hasta terminarlos | `src/data/idiomas.js`, `idiomas_mas.js`, `historia_en.js` |
 | Negocio y canales | Web, Android, iOS y versión completa | `98d-negocio.js` |
 
 **La historia completa para leer:** `docs/HISTORIA-PARA-LEER.md` (se genera con `node tools/historia.mjs`).
 
 ## 12. La versión 4.1
 El mismo juego, con cara propia: tipografías hechas para él, retratos y gente a tinta, portada viva y ocho escenas nuevas de Medellín. No cambia el guardado ni la historia. Detalle: `docs/PLAN-FASES.md`, fase E.
+
+## 14. La versión 5.1, la definitiva
+La misma ciudad y el mismo guardado, con luz de verdad y con las notas de la auditoría aplicadas.
+- **La luz y los materiales:** `src/3d/render3d.js` (ciudad en 3D) y `src/js/22-gl.js` (conducir). Todo se calcula en el aparato, sin imágenes ajenas. La tinta va siempre encima.
+- **La interfaz:** cuatro botones con nombre y «más», un aviso a la vez, letra y volumen a tu medida, una línea de ayuda la primera vez.
+- **Lo que decide el autor:** qué se vende y qué se regala, el nombre, y las cuentas de tiendas, anuncios y donaciones.
+- Detalle y estados: `docs/PLAN-FASES.md`, fase G.

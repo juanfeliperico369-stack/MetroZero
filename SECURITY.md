@@ -14,6 +14,8 @@
   3. Publicar con ella desde la versión siguiente y avisar en las notas: «desinstala El Metro una vez».
   4. Dejar la llave de desarrollo solo para las pruebas locales.
   5. Para Google Play: **Play App Signing**.
+- **Desde la 5.1 (dic‑2026) la llave de desarrollo no publica nada:** `tools/apk.sh` se niega a usarla si no se pide con
+  `ELMETRO_DEV=1`, y `apk.yml` no adjunta a la release un APK firmado con ella.
 - **Estado (26‑dic‑2026):** la llave privada ya existe y solo la tiene el titular (SHA‑256 `BA:ED:8C:06:25:20:7D:AE…`). `apk.yml`
   firma con ella cuando estén los secretos `ELMETRO_KEYSTORE_B64`, `ELMETRO_STORE_PASSWORD` y `ELMETRO_KEY_ALIAS`;
   sin ellos usa la de desarrollo y lo avisa. Las APK de la página siguen con la de desarrollo hasta que el titular dé el paso.

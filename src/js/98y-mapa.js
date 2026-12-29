@@ -38,7 +38,8 @@
     poner(v) {
       if (v === '3d' && !this.puede()) { UI.toast('Este aparato no puede mostrar el 3D'); return; }
       if (v === '3d' && falla) { falla = ''; if (!window.METRO3D) carga = null; else if (METRO3D.reabrir) METRO3D.reabrir(); }
-      S().mapa = v; Save.write(); this.pinta(); if (v === '3d') { this.cargar(); if (this.aqui()) this.espera(); }
+      if (v === '3d' && ((navigator.deviceMemory && navigator.deviceMemory < 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4))) UI.toast('En este aparato el 3D puede ir lento: si pasa, vuelve a la dibujada en la Pausa');
+      S().mapa = v; Save.write(); this.pinta(); this._len = 0; if (v === '3d') { this.cargar(); if (this.aqui()) this.espera(); }
     },
     aqui() { return UI.cur === 'game' && !Game.duel && (Game.mode === EM.modes.libre || Game.mode === EM.modes.bus); },
     /* mientras el código 3D llega, el juego espera en pausa: la ciudad dibujada no se asoma antes */
@@ -52,9 +53,11 @@
       dibujo: '<svg viewBox="0 0 64 40" aria-hidden="true"><rect width="64" height="40" fill="#cfe0b4"/><path d="M0 29 64 13" stroke="#f1ece0" stroke-width="8"/><path d="M22 0 34 40" stroke="#f1ece0" stroke-width="6"/><path d="M0 9C16 13 14 2 30 0" stroke="#7fb7cf" stroke-width="5" fill="none"/><g fill="#c8643c" stroke="#141414" stroke-width="1.4"><path d="M4 14h11v8H4z"/><path d="M40 24h14v10H40z"/><path d="M42 3h10v8H42z"/></g><path d="M0 29 64 13" stroke="#1c5c9c" stroke-width="2"/></svg>',
       '3d': '<svg viewBox="0 0 64 40" aria-hidden="true"><rect width="64" height="40" fill="#bfe0ea"/><path d="M0 22 14 11 26 19 42 6 64 20V40H0z" fill="#7fa65c"/><path d="M0 34 64 25V40H0z" fill="#d9d2c0"/><g stroke="#141414" stroke-width="1.2" stroke-linejoin="round"><path d="M8 17 17 21V35L8 31z" fill="#c8643c"/><path d="M17 21 25 17V31L17 35z" fill="#8f3f22"/><path d="M8 17 16 13 25 17 17 21z" fill="#e9a27a"/><path d="M38 9 47 13V33L38 29z" fill="#f1ece0"/><path d="M47 13 55 9V29L47 33z" fill="#b9b09a"/><path d="M38 9 46 5 55 9 47 13z" fill="#fff"/></g></svg>'
     },
-    selector() { const v = this.elegido(), b = (k, n, d) => `<button type="button" data-mapa="${k}" aria-pressed="${v === k}" class="${v === k ? 'on' : ''}">${this.dibujos[k]}<span><b>${n}</b><small>${d}</small></span></button>`; return `<div class="mapa-el" role="group" aria-label="Cómo se ve la ciudad">${b('dibujo', 'Dibujada', 'Liviana')}${b('3d', 'En 3D', 'Maqueta')}</div>`; },
+    selector() { const v = this.elegido(), b = (k, n, d) => `<button type="button" data-mapa="${k}" aria-pressed="${v === k}" class="${v === k ? 'on' : ''}">${this.dibujos[k]}<span><b>${n}</b><small>${d}</small></span></button>`; return `<div class="mapa-el" role="group" aria-label="Cómo se ve la ciudad">${b('dibujo', 'Dibujada', 'Liviana')}${b('3d', 'En 3D', 'Pide buen celular')}</div>`; },
     enlaza(raiz, luego) { for (const b of raiz.querySelectorAll('[data-mapa]')) b.onclick = () => { Snd.init(); Snd.play('tap'); this.poner(b.dataset.mapa); if (luego) luego(); }; },
     pinta() { const v = this.elegido(); for (const b of document.querySelectorAll('[data-mapa]')) { const on = b.dataset.mapa === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } },
+    /* si el 3D va muy lento un rato largo, se dice una vez y se explica cómo volver */
+    vigila(dt) { if (this._len < 0 || !this.en3d() || !this.listo() || !this.aqui()) return; this._len = Game.ft > .09 ? (this._len || 0) + dt : 0; if (this._len > 15) { this._len = -1; UI.toast('El 3D va lento en este aparato. En la Pausa puedes pasar a la ciudad dibujada.'); } },
     limpia() {
       const si = !!S().limpia, reto = $('#bReto'), play = $('#cvMapa'); document.body.classList.toggle('limpia', si);
       if (reto && play) { if (this._sig === undefined) this._sig = reto.nextElementSibling; if (si) play.after(reto); else if (play.nextElementSibling === reto) reto.parentNode.insertBefore(reto, this._sig); } Menu.tren($('#bPlay'));
@@ -78,5 +81,6 @@
     const r = pa0.call(this, on), x = $('#pzX'); if (!on || !x || !M.aqui() || $('#pzMapa')) return r; const d = document.createElement('div'); d.id = 'pzMapa'; d.innerHTML = '<div class="pag">Así se ve la ciudad</div>' + M.selector(); x.parentNode.after(d);
     for (const b of d.querySelectorAll('[data-mapa]')) b.onclick = () => { Snd.play('tap'); UI.close(); M.poner(b.dataset.mapa); }; return r;
   };
+  setInterval(() => { if (!Game.paused) M.vigila(1); }, 1000);
   const s0 = Game.start; Game.start = function () { const r = s0.apply(this, arguments); M.espera(); return r; };
 })();

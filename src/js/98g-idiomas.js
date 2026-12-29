@@ -7,18 +7,22 @@
    ===================================================================== */
 (function () {
   const LISTA = { es: 'Español', en: 'English', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', ru: 'Русский', tr: 'Türkçe', id: 'Bahasa Indonesia', ja: '日本語', zh: '简体中文', ko: '한국어' };
+  const VISTOS = ['es', 'en'];   // 5.1: solo se ofrecen los que están completos; los otros diez guardan su avance en src/data/idiomas.js y se añaden aquí al terminarlos
   const D = {}, NUM = /\d+(?:[.,:]\d+)*/g; for (const k in LISTA) D[k] = new Map();
-  const carga = (l, es, t) => { if (es && t) D[l].set(es, t); };
+  /* 5.1 · plantillas: «Bajas en {}» sirve para cualquier estación. Se prueban solo cuando la frase exacta no está, y el resultado se recuerda */
+  const PLA = [], ya = new Map(), esc2 = t => t.replace(/[.*+?^$()[\]\\|]/g, '\\$&').replace(/#/g, '\\d+(?:[.,:]\\d+)*').replace(/\{\}/g, '(.+?)');
+  const carga = (l, es, t) => { if (es && t) { D[l].set(es, t); if (l === 'en' && es.includes('{}')) PLA.push([new RegExp('^' + esc2(es).replace(/\\d\+\(\?:\[\.,:\]\\d\+\)\*/g, '(\\d+(?:[.,:]\\d+)*)') + '$'), t, es.replace(/[^#{]/g, ''), t.replace(/[^#{]/g, '')]); } };
+  const plantilla = k => { if (ya.has(k)) return ya.get(k); let r = null; for (const [x, t, a, b] of PLA) { const m = x.exec(k); if (!m) continue; const N = [], T = []; for (let i = 0; i < a.length; i++) (a[i] === '#' ? N : T).push(m[i + 1]); r = t.replace(/#|\{\}/g, c => c === '#' ? N.shift() || '' : (q => q == null ? '' : EM.idioma.tr(q))(T.shift())); break; } if (ya.size > 600) ya.clear(); ya.set(k, r); return r; };
   if (typeof IDIOMAS !== 'undefined') { const L = IDIOMAS.orden; for (const r of IDIOMAS.t.split('\n')) { const c = r.split('~'); if (c.length > 1) L.forEach((l, i) => carga(l, c[0], c[i + 1])); } for (const r of IDIOMAS.en.split('\n')) { const c = r.split('~'); if (c.length > 1) carga('en', c[0], c[1]); } }
   if (typeof HISTORIA_EN !== 'undefined' && typeof COLECCION !== 'undefined') { const P = HISTORIA_EN.piezas.trim().split('\n').map(x => x.split('~')); let n = 0; for (const f in COLECCION) for (const i in COLECCION[f].it) { const p = COLECCION[f].it[i], q = P[n++]; if (q) { carga('en', p[0], q[0]); carga('en', p[1], q[1]); } } }
   const I = EM.idioma = {
     LISTA, D, falta: null, l: 'es',
-    aparato() { for (const x of (navigator.languages || [navigator.language || 'es'])) { const k = String(x).slice(0, 2).toLowerCase(); if (LISTA[k]) return k; } return 'en'; },
+    aparato() { for (const x of (navigator.languages || [navigator.language || 'es'])) { const k = String(x).slice(0, 2).toLowerCase(); if (VISTOS.includes(k)) return k; } return 'en'; },
     /* una frase; si no está, intenta cambiando las cifras por # */
     tr(s) {
       if (this.l === 'es' && !this.falta) return s; const t = String(s), k = t.trim(); if (!k || !/[a-záéíóúñ]{2}/i.test(k)) return s; const A = D[this.l], B = D.en; let r = A.get(k) || null, n = null;
       if (r == null && NUM.test(k)) { NUM.lastIndex = 0; n = k.match(NUM); const q = k.replace(NUM, '#'); r = A.get(q) || B.get(k) || B.get(q) || null; if (r) { let i = 0; r = r.replace(/#/g, () => n[i++] || ''); } } NUM.lastIndex = 0;
-      if (r == null) r = B.get(k) || null; if (r == null) r = this.partes(k); if (r == null) { if (this.falta) this.falta.add(n ? k.replace(NUM, '#') : k); NUM.lastIndex = 0; return s; } return t.replace(k, () => r);
+      if (r == null) r = B.get(k) || null; if (r == null) r = plantilla(k); if (r == null) r = this.partes(k); if (r == null) { if (this.falta) this.falta.add(n ? k.replace(NUM, '#') : k); NUM.lastIndex = 0; return s; } return t.replace(k, () => r);
     },
     /* «Bus · Arena de la 13», «Nivel 24: Popular», «🚇 5 paradas»: cada parte por su lado; si ninguna está, null */
     partes(k) {
@@ -29,10 +33,10 @@
       if (n.nodeType !== 1 || n.tagName === 'CANVAS' || n.tagName === 'SCRIPT') return; for (const a of ['aria-label', 'placeholder', 'title']) { const v = n.getAttribute(a); if (v && n['_t' + a] !== v) { const r = this.tr(v); n['_t' + a] = r; if (r !== v) n.setAttribute(a, r); } } for (let c = n.firstChild; c; c = c.nextSibling) this.nodo(c);
     },
     mira() { if (this.ob || typeof MutationObserver === 'undefined') return; this.ob = new MutationObserver(L => { for (const m of L) { if (m.type === 'characterData') this.nodo(m.target); else for (const n of m.addedNodes) this.nodo(n); } }); this.ob.observe(document.body, { childList: true, subtree: true, characterData: true }); this.nodo(document.body); },
-    pon(l) { this.l = LISTA[l] ? l : this.aparato(); document.documentElement.lang = this.l; if (this.l !== 'es' || this.falta) this.mira(); },
+    pon(l) { this.l = VISTOS.includes(l) ? l : this.aparato(); document.documentElement.lang = this.l; if (this.l !== 'es' || this.falta) this.mira(); },
     /* cambiar de idioma: se guarda y se vuelve a cargar, así no queda nada mezclado */
     cambia(l) { Save.d.lang = l; Save.write(); location.reload(); },
-    selector() { return `<label class="row lang" data-notr><span>${esc(this.tr('Idioma'))}</span><select id="sLang" aria-label="${esc(this.tr('Idioma'))}">${Object.entries(LISTA).map(([k, n]) => `<option value="${k}" ${k === this.l ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`; }
+    selector() { return `<label class="row lang" data-notr><span>${esc(this.tr('Idioma'))}</span><select id="sLang" aria-label="${esc(this.tr('Idioma'))}">${VISTOS.map(k => [k, LISTA[k]]).map(([k, n]) => `<option value="${k}" ${k === this.l ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`; }
   };
   EM.tr = s => I.tr(s);
   if (EM.headless || typeof document === 'undefined') return;

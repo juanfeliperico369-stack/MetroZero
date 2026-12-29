@@ -14,7 +14,7 @@
 (function () {
   /* 2, 3 y 4: estilos */
   const css = document.createElement('style'); css.id = 'relevoZ1';
-  css.textContent = '#ghud .chips{flex:0 1 auto;min-width:0;overflow:hidden;flex-wrap:nowrap}#ghud .chips>*{flex:none}#ghud .ib{flex:none}'
+  css.textContent = '#ghud .chips>*{flex:none}#ghud .ib{flex:none}'
     + '#story canvas{flex:none;width:100%;height:auto;aspect-ratio:16/9;max-height:calc(100% - 170px);object-fit:contain;margin:auto 0}';
   document.head.appendChild(css);
   /* 3: la columna de cámara (+ − regla cámara) baja hasta quedar libre: bajo el tablero de la cabina (dibujado en el lienzo),

@@ -53,6 +53,22 @@ const Art = EM.art = {
     g.restore();
   },
   /* edificio en vista 3D (cara frontal) con ventanas pixeladas */
+  /* 5.1 · el fondo de los tableros, con la misma mano de la portada: cielo de trama, montañas y techos en tinta, y la hoja del plano encima.
+     Se pinta una vez por tamaño y se reutiliza */
+  tablero(g, w, h, x, y, bw, bh, barrio) {
+    const k = [w, h, x | 0, y | 0, bw | 0, bh | 0, barrio ? 1 : 0].join(), C = this._tab || (this._tab = {}); if (C.k !== k) {
+      const c = C.c = mkCanvas(w, h), q = c.getContext('2d'), I = '#141018', u = Math.min(w, h) / 100; C.k = k;
+      const L = q.createLinearGradient(0, 0, 0, h); L.addColorStop(0, barrio ? '#f3b45b' : '#8fc7cf'); L.addColorStop(1, barrio ? '#fbe3b4' : '#f6e7c4'); q.fillStyle = L; q.fillRect(0, 0, w, h);
+      q.fillStyle = 'rgba(20,16,24,.12)'; for (let j = 0, p = u * 2.6; j * p < h * .5; j++) for (let i = 0; i * p < w + p; i++) { const r = p * .34 * (1 - j * p / (h * .5)); if (r > .4) { q.beginPath(); q.arc(i * p + (j & 1 ? p / 2 : 0), j * p, r, 0, TAU); q.fill(); } }
+      const loma = (y0, a, f, col) => { q.beginPath(); q.moveTo(-9, h + 9); for (let i = 0; i <= 40; i++) q.lineTo(w * i / 40, y0 - a * (.55 * Math.sin(i * .19 * f + f) + .3 * Math.sin(i * .47 * f) + .15 * h2(i, f, 3))); q.lineTo(w + 9, h + 9); q.closePath(); q.fillStyle = col; q.fill(); q.strokeStyle = I; q.lineWidth = u * .7; q.lineJoin = 'round'; q.stroke(); };
+      loma(h * .15, h * .05, 1.7, barrio ? '#c96f3a' : '#4f8f7b'); loma(h * .2, h * .035, 2.9, barrio ? '#9c4a2e' : '#2f6b5f');
+      const casa = (cx, base, n) => { const cw = u * (5 + h2(n, 1, 4) * 4), ch = u * (5 + h2(n, 2, 4) * 8), P = ['#c8643c', '#f1c76a', '#e9dcc0', '#7fb3b0', '#d98a5b', '#b0452f']; q.fillStyle = P[h2(n, 3, 4) * 6 | 0]; q.strokeStyle = I; q.lineWidth = u * .55; q.fillRect(cx, base - ch, cw, ch + u * 9); q.strokeRect(cx, base - ch, cw, ch + u * 9); q.fillStyle = h2(n, 5, 4) < .4 ? '#ffe08a' : '#2c3550'; for (let a = 0; a < 2; a++) for (let b = 0; b * u * 3.4 < ch - u * 2; b++) q.fillRect(cx + cw * (.18 + a * .4), base - ch + u * (1.3 + b * 3.4), cw * .22, u * 1.7); return cw; };
+      for (const [base, s] of [[h * .235, 0], [h * .995, 60]]) for (let cx = -u * 2, n = s; cx < w; n++) cx += casa(cx, base, n) - u * .3;
+      const m = u * 2.2; q.fillStyle = I; q.fillRect(x - m + u * 1.6, y - m + u * 1.8, bw + 2 * m, bh + 2 * m); q.fillStyle = barrio ? '#fff3d6' : '#f4ead2'; q.fillRect(x - m, y - m, bw + 2 * m, bh + 2 * m); q.strokeStyle = I; q.lineWidth = u * .9; q.strokeRect(x - m, y - m, bw + 2 * m, bh + 2 * m);
+      q.save(); q.beginPath(); q.rect(x - m, y - m, bw + 2 * m, bh + 2 * m); q.clip(); q.fillStyle = 'rgba(122,59,18,.055)'; for (let i = 0; i < 420; i++) q.fillRect(x - m + h2(i, 1, 9) * (bw + 2 * m), y - m + h2(i, 2, 9) * (bh + 2 * m), u * (.4 + h2(i, 3, 9)), u * .35); q.restore();
+    }
+    g.drawImage(C.c, 0, 0, w, h);
+  },
   building(g, x, y, w, h, seed, night, brick) {
     const base = brick ? (h2(seed, 1, 9) < .5 ? PAL.ladrillo : PAL.ladrillo2) : ['#8d97a4', '#a3a9b0', '#7c8794', '#b8b0a0', '#d9cdae'][(h2(seed, 2, 9) * 5) | 0];
     g.fillStyle = PAL.negro; g.fillRect(x - 1, y - 1, w + 2, h + 1);

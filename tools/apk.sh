@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Construye el APK Android de "El Metro" a partir de dist/ y lo copia a dist/el-metro.apk.
 #
-#   tools/apk.sh                                  # build release firmado (clave DEV)
+#   ELMETRO_KEYSTORE=… ELMETRO_STORE_PASSWORD=… ELMETRO_KEY_ALIAS=… tools/apk.sh   # firmado con la llave privada: lo que se publica
+#   ELMETRO_DEV=1 tools/apk.sh                                                     # llave de desarrollo: solo para probar, nunca se publica
 #   tools/apk.sh -Pelmetro.versionName=0.2.0 -Pelmetro.versionCode=2
 #
 # Instala (si faltan) las command-line tools del SDK de Android, la plataforma y las
@@ -22,6 +23,9 @@ die() { printf '\033[1;31m[apk] ERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 gprop() { # lee una propiedad de android/gradle.properties
   sed -n "s/^$1=//p" "$ANDROID_DIR/gradle.properties" | tail -n1 | tr -d '[:space:]'
 }
+
+# La llave de desarrollo es pública: con ella cualquiera firmaría una actualización falsa (H02). Hay que pedirla a propósito.
+if [ -z "${ELMETRO_KEYSTORE:-}" ] && [ "${ELMETRO_DEV:-}" != 1 ] && [[ "$*" != *elmetro.keystore* ]]; then die "Falta la llave privada (ELMETRO_KEYSTORE…). Para una prueba local: ELMETRO_DEV=1 tools/apk.sh"; fi
 
 [ -f "$DIST/index.html" ] || die "Falta $DIST/index.html: construye primero el juego."
 command -v java >/dev/null || die "Se necesita Java 17+ (JDK) en el PATH."

@@ -36,7 +36,7 @@
     ficha(a) {
       const T = (NET._todas || NET.lines).filter(l => l.kind !== 'feeder' && l.kind !== 'future'), L = T.filter(l => this.abierta(l, a)).sort((x, y) => String(x.open).localeCompare(String(y.open)));
       const i = this.ANOS.indexOf(a), antes = a ? (this.ANOS[i + 1] || 0) : 2016, nuevas = L.filter(l => ano(l) > antes), dato = nuevas.map(l => l.fact || l.tech).find(Boolean);
-      const chip = l => `<span class="badge" style="background:${l.color}">${esc(l.id.replace(/^AL-/, ''))}</span>`;
+      const chip = l => `<span class="badge" style="background:${l.color};color:${tinta(l.color)}">${esc(l.id.replace(/^AL-/, ''))}</span>`;
       return `<div class="pag">📅 Época</div><h2>${a ? 'Medellín en ' + a : 'Hoy'}</h2>
         <p class="m"><b>En servicio (${L.length}):</b><br>${L.map(l => chip(l) + ' ' + esc(l.name) + ' <small>· desde el ' + esc(fecha(l.open)) + '</small>').join('<br>')}</p>
         ${nuevas.length ? `<p class="m"><b>Lo nuevo${a ? ' de esta época' : ' desde 2016'}:</b> ${nuevas.map(l => esc(l.name)).join(', ')}.</p>` : ''}

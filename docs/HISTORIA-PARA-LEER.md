@@ -338,7 +338,7 @@ Ganas **Gorro de lana** (gorros y sombreros): Tejido en la última estación, do
 
 #### 🎬 Cinemática: Once de la noche
 
-- Hace treinta años el último tren llegaba a las once.
+- Desde hace treinta años el último tren llega a las once.
 - Las puertas se cerraban. La gente quedaba al pie de la loma, a oscuras.
 - Entonces alguien prendió una linterna y dijo: vamos subiendo.
 - Al otro día fueron cuatro. Al mes, los perros ya no les ladraban.
@@ -1532,7 +1532,7 @@ Historia, arte y cultura de Medellín, sin dejar a nadie por fuera. Son hechos r
 
 **Dos fechas de nacimiento.** En 1616 se fundó San Lorenzo de Aburrá, un poblado de indígenas, donde hoy está El Poblado. La villa de Medellín llegó el 2 de noviembre de 1675. La ciudad celebra la segunda fecha. La primera también cuenta. *(Poblado, Parque Berrío, San Antonio)*
 
-**Los pueblos que siguen aquí.** Medellín tiene varios cabildos indígenas. El Chibcariwak, en Prado, reúne a gente de unos veintiséis pueblos: hay quien sueña en emberá y paga el pasaje en español. *(Prado, Prado (Av. Oriental), Hospital)*
+**Los pueblos que siguen aquí.** Medellín tiene varios cabildos indígenas. El Chibcariwak, en Prado, reúne a gente de pueblos de todo el país: hay quien sueña en emberá y paga el pasaje en español. *(Prado, Prado (Av. Oriental), Hospital)*
 
 **La libertad no fue un regalo.** Hombres y mujeres africanos esclavizados sacaron el oro que hizo rica a Antioquia. Muchos compraron su libertad moneda a moneda, o se fueron al monte a inventarla. La ley que acabó la esclavitud en Colombia empezó a regir en 1852. *(San Antonio, Cisneros, La Playa)*
 
