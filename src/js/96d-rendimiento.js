@@ -12,7 +12,7 @@
    ===================================================================== */
 (function () {
   if (typeof G3 === 'undefined' || !G3.draw || typeof Game === 'undefined') return;
-  const ESC = [[1, 1], [0, 1], [0, .75], [0, .58], [0, .45]], NOMBRE = ['alta', 'sin realismo', 'media', 'baja', 'mínima'];
+  const ESC = [[1, 1], [0, 1], [0, .75], [0, .58], [0, .45]];
   const S = () => (Save.d && Save.d.settings) || {};
   const R = EM.rendimiento = {
     nivel: 0, malo: 0, bueno: 0, ultimo: 0,
@@ -34,17 +34,13 @@
        siluetas hasta 600 m en vez de 1100): medido, cada cuadro dibujaba 1,5 millones de vértices. Al cruzar el umbral se rearma una vez */
     liviano() { const l = this.nivel >= 3; if (!!G3.liviano !== l) { G3.liviano = l; if (G3.ventanaPorPartes) G3.ventanaPorPartes.rehacer = true; else G3.win = null; } },   /* 3.11.1: la ventana se rehace por partes (97e), sin el tirón de rearmarla entera */
     factor() { return ESC[this.nivel][1]; },
-    /* 📏 medir: 3 s en 2D y 3 s en 3D cenital, en San Antonio; deja el escalón que sirve y lo cuenta */
+    /* 📏 medir: 3 s de Ciudad Libre en San Antonio, que es de lo más pesado; deja la calidad que sirve y lo cuenta */
     async medir() {
-      const L = EM.modes.libre; if (!L) return; Snd.init(); UI.modal('<div class="pag">📏 Medir mi celular</div><h2>Midiendo…</h2><p class="m">Unos segundos en 2D y en 3D. No toques la pantalla.</p>');
+      const L = EM.modes.libre, s = S(); if (!L) return; Snd.init(); UI.modal('<div class="pag">📏 Medir mi celular</div><h2>Midiendo…</h2><p class="m">Unos segundos. No toques la pantalla.</p>');
       const cuenta = ms => new Promise(res => { let n = 0; const t0 = performance.now(), f = () => { n++; if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(n * 1000 / (performance.now() - t0)); }; requestAnimationFrame(f); });
-      const s = S(), antes = { v: s.vistaL, c: s.cal3d }; UI.close(); Game.start('libre', 'lb:San Antonio', { back: 'cover' });
-      L.vista(Game.st, '2d'); await cuenta(800); const f2 = await cuenta(3000);
-      let f3 = 0; if (false) {   /* 3.13.0: Ciudad Libre ya no tiene mundo 3D que medir (ni que crear) */ s.cal3d = 0; this.nivel = 0; L.vista(Game.st, 'cen3d'); await cuenta(1000); f3 = await cuenta(3000); }
-      const nv = f3 >= 30 ? 0 : f3 >= 22 ? 1 : f3 >= 16 ? 2 : f3 >= 11 ? 3 : 4; s.cal3d = 'auto'; this.nivel = nv; this._2d = 0;
-      const ir2d = !f3 || f3 < 9; s.vistaL = ir2d ? '2d' : (antes.v || 'cen3d'); if (f2 < 24 && s.q !== 'low') s.q = 'low'; Save.write();
-      Game.stop(); Game.start('libre', 'lb:San Antonio', { back: 'cover' }); L.vista(Game.st, '2d');   /* 3.13.0: la ciudad semi‑3D, el único mundo de Ciudad Libre */
-      UI.modal(`<div class="pag">📏 Tu celular</div><h2>${f3 >= 22 ? 'Va muy bien' : f3 >= 11 ? 'Va bien con ajustes' : 'Mejor en 2D'}</h2><div class="kv"><b>Vista 2D</b><span>${Math.round(f2)} cuadros por segundo</span><b>Vista 3D</b><span>${f3 ? Math.round(f3) + ' cuadros por segundo' : 'sin 3D'}</span><b>Calidad 3D</b><span>automática, empieza en «${NOMBRE[nv]}»</span><b>Vista de Ciudad Libre</b><span>${ir2d ? 'desde arriba (2D)' : s.vistaL === 'cen3d' ? '3D cenital' : s.vistaL}</span>${f2 < 24 ? '<b>Calidad gráfica</b><span>celular modesto</span>' : ''}</div><p class="m">Se ajusta solo mientras juegas. Puedes cambiarlo en Ajustes.</p><button class="btn pri" id="mdOk">Listo</button>`);
+      UI.close(); if (s.q === 'low') s.q = 'auto'; delete s.volumen; Game.start('libre', 'lb:San Antonio', { back: 'cover' }); await cuenta(1500); const f = await cuenta(3000), bien = f >= 24;
+      s.cal3d = 'auto'; this.nivel = f >= 40 ? 0 : f >= 30 ? 1 : 2; if (!bien) s.q = 'low'; Save.write(); if (!bien) { Game.stop(); Game.start('libre', 'lb:San Antonio', { back: 'cover' }); }
+      UI.modal(`<div class="pag">📏 Tu celular</div><h2>${f >= 40 ? 'Va muy bien' : bien ? 'Va bien' : 'Te dejé la calidad liviana'}</h2><div class="kv"><b>Ciudad Libre</b><span>${Math.round(f)} cuadros por segundo</span><b>Calidad gráfica</b><span>${bien ? 'normal' : 'celular modesto'}</span></div><p class="m">Es la misma ciudad: con la calidad liviana los muros van pintados. Puedes cambiarla en Ajustes.</p><button class="btn pri" id="mdOk">Listo</button>`);
       const ok = $('#mdOk'); if (ok) ok.onclick = () => UI.close();
     }
   };
@@ -60,7 +56,7 @@
     Menu.settings = function () {
       const r = set0.apply(this, arguments), ok = document.getElementById('sOk'); if (!ok || document.getElementById('sCal3d')) return r;
       const s = S(), v = s.cal3d == null ? 'auto' : String(s.cal3d), d = document.createElement('div');
-      d.innerHTML = `<div class="pag">📏 Calidad 3D</div><div class="tg" id="sCal3d">${[['auto', 'Automática'], ['0', 'Alta'], ['2', 'Media'], ['4', 'Baja']].map(([k, n]) => `<button data-v="${k}" class="${v === k ? 'on' : ''}">${n}</button>`).join('')}</div><button class="btn sm" id="sMedir" style="margin-top:6px">📏 Medir mi celular</button>`;
+      d.innerHTML = `<div class="pag">📏 Definición al manejar</div><div class="tg" id="sCal3d">${[['auto', 'Automática'], ['0', 'Alta'], ['2', 'Media'], ['4', 'Baja']].map(([k, n]) => `<button data-v="${k}" class="${v === k ? 'on' : ''}">${n}</button>`).join('')}</div><button class="btn sm" id="sMedir" style="margin-top:6px">📏 Medir mi celular</button>`;
       ok.closest('.row').before(d);
       for (const b of d.querySelectorAll('#sCal3d button')) b.onclick = () => { s.cal3d = b.dataset.v === 'auto' ? 'auto' : +b.dataset.v; R.nivel = s.cal3d === 'auto' ? 0 : s.cal3d; Save.write(); for (const x of d.querySelectorAll('#sCal3d button')) x.classList.toggle('on', x === b); };
       d.querySelector('#sMedir').onclick = () => { UI.close(); R.medir(); };

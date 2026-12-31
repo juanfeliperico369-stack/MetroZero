@@ -162,8 +162,8 @@ const Ciudad = EM.ciudad = {
     for (const v of this.transit) {
       const p = this.tpos(v); if (p.x < x0 - 100 || p.x > x1 + 100 || p.y < y0 - 100 || p.y > y1 + 100) continue; const K = KIND[v.line.kind], kind = v.line.kind, col = v.line.color;
       if (fase && fase !== (kind === 'metro' ? 'alto' : kind === 'cable' ? 'cable' : 'piso')) continue;
-      if (kind === 'metro' || kind === 'tram') { const carL = kind === 'metro' ? 22 : 19.5, n = kind === 'metro' ? 3 : 2, T = kind === 'metro' && VC.on ? (x, y) => S(x, y - KIND.metro.deck * VC.ob) : S; for (let i = 0; i < n; i++) { const s0 = v.s - v.dir * i * (carL + 1), q = this.cuerda(v.line.P, s0 - v.dir * carL * .15, s0 - v.dir * carL * .85, v.dir * 2); this.car(g, q.x, q.y, q.a, carL, 3, col, kind, T, k, sh, night, true, { end: n === 1 ? 'both' : i === 0 ? 'front' : i === n - 1 ? 'back' : 'mid' }); } }
-      else if (kind === 'cable') { const q = NET.at(v.line.P, v.s), T = VC.on ? (x, y) => S(x, y - 14 * VC.ob) : S; this.car(g, q.x, q.y, q.a, 2.6, 2.2, col, 'cable', T, k, sh, night, false); }
+      if (kind === 'metro' || kind === 'tram') { const carL = kind === 'metro' ? 22 : 19.5, n = kind === 'metro' ? 3 : 2, T = kind === 'metro' && VC.on ? (x, y) => VC.sube(S, x, y, KIND.metro.deck) : S; for (let i = 0; i < n; i++) { const s0 = v.s - v.dir * i * (carL + 1), q = this.cuerda(v.line.P, s0 - v.dir * carL * .15, s0 - v.dir * carL * .85, v.dir * 2); this.car(g, q.x, q.y, q.a, carL, 3, col, kind, T, k, sh, night, true, { end: n === 1 ? 'both' : i === 0 ? 'front' : i === n - 1 ? 'back' : 'mid' }); } }
+      else if (kind === 'cable') { const q = NET.at(v.line.P, v.s), T = VC.on ? (x, y) => VC.sube(S, x, y, 14) : S; this.car(g, q.x, q.y, q.a, 2.6, 2.2, col, 'cable', T, k, sh, night, false); }
       else if (kind === 'brt') { const F = K.len * .63, B = K.len - F - .9, P = v.line.P, o = v.dir * 2.2, h = NET.at(P, v.s - v.dir * F, o), f = this.cuerda(P, v.s - v.dir * 1.4, v.s - v.dir * (F - 1.4), o), r = this.cuerda(P, v.s - v.dir * (F + 1.5), v.s - v.dir * (F + .9 + B - 1), o); this.articuladoR(g, h.x, h.y, f.a, r.a, { len: K.len, wid: 2.5, col }, S, k, sh, night, true, { doors: 'left' }); }
       else { const q = this.cuerda(v.line.P, v.s - v.dir * 2.4, v.s - v.dir * (K.len - 2.6), v.dir * 2.2); this.car(g, q.x, q.y, q.a, K.len, 2.5, col, kind, S, k, sh, night, true); }
     }
@@ -194,14 +194,14 @@ const Ciudad = EM.ciudad = {
     const path = (l, pad, T = S) => { g.beginPath(); const P = l.P.pts; let last = -2; for (let i = 0; i < P.length - 1; i++) { const p = P[i], q = P[i + 1]; if (Math.max(p.x, q.x) < x0 - pad || Math.min(p.x, q.x) > x1 + pad || Math.max(p.y, q.y) < y0 - pad || Math.min(p.y, q.y) > y1 + pad) continue; if (last !== i - 1) { const w = T(p.x, p.y); g.moveTo(w.x, w.y); } const w = T(q.x, q.y); g.lineTo(w.x, w.y); last = i; } };
     const rieles = (l, R, offs, col, lw, T = S) => { const st = Math.max(3, 2.5 / k); g.strokeStyle = col; g.lineWidth = lw; for (const o of offs) { g.beginPath(); for (let s = R[0]; s <= R[1] + st; s += st) { const q0 = NET.at(l.P, Math.min(s, R[1]), o), q = T(q0.x, q0.y); s === R[0] ? g.moveTo(q.x, q.y) : g.lineTo(q.x, q.y); } g.stroke(); } };
     // el metro va elevado: tablero a 7 m (en la vista con volumen se dibuja corrido hacia arriba, con columnas y su sombra en el piso)
-    const dz = VC.on ? KIND.metro.deck * VC.ob : 0, Se = (x, y) => S(x, y - dz), Sc = (x, y) => S(x, y - (KIND.metro.deck + 4.2) * VC.ob);
+    const dz = VC.on ? KIND.metro.deck * VC.ob : 0, Se = (x, y) => dz ? VC.sube(S, x, y, KIND.metro.deck) : S(x, y), Sc = (x, y) => VC.sube(S, x, y, KIND.metro.deck + 4.2);
     g.lineJoin = 'round'; g.lineCap = 'butt';
     for (const l of NET.lines) {
       if (l.kind === 'future' || l.kind === 'cable' || !(P0 || P1)) continue; const R = vis(l, 160); if (!R) continue; if (!P1 && l.kind === 'metro' && !dz) continue;
       if (l.kind === 'metro') { // viaducto: columnas, sombra en el piso, tablero a su altura, durmientes y dos vías (cuatro rieles)
         if (dz) {
           // edificio de acceso de cada estación, abajo del viaducto: muros claros, techo y franja del color de la línea (asoma a los lados del tablero)
-          if (P0) for (const st of l.st) { if (st.x < x0 - 90 || st.x > x1 + 90 || st.y < y0 - 90 || st.y > y1 + 90) continue; const s0 = clamp(st.s - KIND.metro.plat / 2, 0, Math.max(0, l.P.len - KIND.metro.plat)), a0 = s0 + 22, a1 = s0 + KIND.metro.plat - 22, S5 = (x, y) => S(x, y - 5 * VC.ob);
+          if (P0) for (const st of l.st) { if (st.x < x0 - 90 || st.x > x1 + 90 || st.y < y0 - 90 || st.y > y1 + 90) continue; const s0 = clamp(st.s - KIND.metro.plat / 2, 0, Math.max(0, l.P.len - KIND.metro.plat)), a0 = s0 + 22, a1 = s0 + KIND.metro.plat - 22, S5 = (x, y) => VC.sube(S, x, y, 5);
             const H = VC.hallPiezas ? VC.hallPiezas(l, st) : a1 > a0 ? [{ a: a0, b: a1, o0: -11, o1: 11 }] : [];   // sin lo que cae en la calle: la calle pasa por debajo
             for (const h of H) { this.banda(g, S, l.P, h.a, h.b, h.o0, h.o1); g.fillStyle = 'rgba(0,0,0,.22)'; g.save(); g.translate(1.6 * k, 1 * k); g.fill(); g.restore(); g.fillStyle = '#cfc6b3'; g.fill(); }
             for (const h of H) { this.banda(g, S5, l.P, h.a, h.b, h.o0, h.o1); g.fillStyle = '#e6dfcf'; g.fill(); g.strokeStyle = 'rgba(40,36,30,.5)'; g.lineWidth = Math.max(1, .2 * k); g.stroke();
@@ -245,7 +245,7 @@ const Ciudad = EM.ciudad = {
       }
     }
     // metrocables: cable doble, torres cada ~260 m y estaciones
-    if (P2) for (const l of NET.lines) { if (l.kind !== 'cable') continue; const zc = VC.on ? 14 * VC.ob : 0, Sk = (x, y) => S(x, y - zc);
+    if (P2) for (const l of NET.lines) { if (l.kind !== 'cable') continue; const zc = VC.on ? 14 * VC.ob : 0, Sk = (x, y) => zc ? VC.sube(S, x, y, 14) : S(x, y);
       for (let i = 0; i < l.st.length - 1; i++) { const a = l.st[i], b = l.st[i + 1]; if (Math.max(a.x, b.x) < x0 - 100 || Math.min(a.x, b.x) > x1 + 100 || Math.max(a.y, b.y) < y0 - 100 || Math.min(a.y, b.y) > y1 + 100) continue;
         const qa = Sk(a.x, a.y), qb = Sk(b.x, b.y), L = dist(a.x, a.y, b.x, b.y), nt = Math.max(0, Math.round(L / 260) - 1), ang = Math.atan2(b.y - a.y, b.x - a.x), ox = -Math.sin(ang) * 1.5 * k, oy = Math.cos(ang) * 1.5 * k;
         for (let t = 1; t <= nt; t++) { const f = t / (nt + 1), tx = lerp(a.x, b.x, f), ty = lerp(a.y, b.y, f), q = S(tx, ty), qt = Sk(tx, ty);   // torres: poste del piso al cable, con su brazo
@@ -253,9 +253,9 @@ const Ciudad = EM.ciudad = {
           else { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(q.x - 1.5 * k + 2 * k, q.y - 1.5 * k + 3 * k, 3 * k, 3 * k); g.fillStyle = '#8f949a'; g.fillRect(q.x - 1.5 * k, q.y - 1.5 * k, 3 * k, 3 * k); g.strokeStyle = PAL.negro; g.lineWidth = 1; g.strokeRect(q.x - 1.5 * k, q.y - 1.5 * k, 3 * k, 3 * k); } }
         if (zc) { g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = Math.max(1, .3 * k); g.beginPath(); const sa = S(a.x, a.y), sb = S(b.x, b.y); g.moveTo(sa.x + 4.5 * k, sa.y + 2.8 * k); g.lineTo(sb.x + 4.5 * k, sb.y + 2.8 * k); g.stroke(); }   // sombra del cable
         g.strokeStyle = 'rgba(20,20,20,.8)'; g.lineWidth = Math.max(1, .3 * k); g.beginPath(); g.moveTo(qa.x + ox, qa.y + oy); g.lineTo(qb.x + ox, qb.y + oy); g.moveTo(qa.x - ox, qa.y - oy); g.lineTo(qb.x - ox, qb.y - oy); g.stroke(); }
-      for (const s of l.st) { if (s.x < x0 - 60 || s.x > x1 + 60 || s.y < y0 - 60 || s.y > y1 + 60) continue; const q = S(s.x, s.y), a = NET.dirAt(l.P, s.s, 40), up = 7 * k * .45;   // estación girada con su cable: base, volumen y techo
+      for (const s of l.st) { if (s.x < x0 - 60 || s.x > x1 + 60 || s.y < y0 - 60 || s.y > y1 + 60) continue; const q = S(s.x, s.y), a = NET.dirAt(l.P, s.s, 40), qu = VC.on ? VC.sube(S, s.x, s.y, 7) : { x: q.x, y: q.y - 7 * k * .45 };   // estación girada con su cable: base, volumen y techo
         g.save(); g.translate(q.x, q.y); g.rotate(a); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(-14 * k + 2.5 * k, -9 * k + 3.5 * k, 28 * k, 18 * k); g.fillStyle = '#b9b2a4'; g.fillRect(-14 * k, -9 * k, 28 * k, 18 * k); g.restore();
-        g.save(); g.translate(q.x, q.y - up); g.rotate(a); g.fillStyle = '#e4ddcc'; g.fillRect(-14 * k, -9 * k, 28 * k, 18 * k); g.fillStyle = '#5b5f66'; g.fillRect(-9 * k, -2.2 * k, 18 * k, 4.4 * k); g.fillStyle = l.color; g.fillRect(-14 * k, -9 * k, 28 * k, 2 * k); g.fillRect(-14 * k, 7 * k, 28 * k, 2 * k); g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.strokeRect(-14 * k, -9 * k, 28 * k, 18 * k); g.restore(); } }
+        g.save(); g.translate(qu.x, qu.y); g.rotate(a); g.fillStyle = '#e4ddcc'; g.fillRect(-14 * k, -9 * k, 28 * k, 18 * k); g.fillStyle = '#5b5f66'; g.fillRect(-9 * k, -2.2 * k, 18 * k, 4.4 * k); g.fillStyle = l.color; g.fillRect(-14 * k, -9 * k, 28 * k, 2 * k); g.fillRect(-14 * k, 7 * k, 28 * k, 2 * k); g.strokeStyle = PAL.negro; g.lineWidth = 1.5; g.strokeRect(-14 * k, -9 * k, 28 * k, 18 * k); g.restore(); } }
     g.setLineDash([]);
     if (P2) for (const h of NET.stations) { if (h.x < x0 || h.x > x1 || h.y < y0 || h.y > y1 || !h.lines.some(l => l.kind !== 'future')) continue; const q = S(h.x, h.y), big = h.lines.some(l => l.kind === 'metro' || l.kind === 'tram' || l.kind === 'cable'); if (!big && k < 1.4) continue; g.fillStyle = '#fff'; g.strokeStyle = PAL.negro; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, big ? Math.max(5, 3 * k) : 3, 0, TAU); g.fill(); g.stroke(); if (k > .7 || big) { g.font = '700 ' + Math.max(10, Math.min(15, k * 5)) + 'px Cuerpo, Senales, sans-serif'; g.lineWidth = 3; g.strokeStyle = 'rgba(253,251,245,.92)'; g.strokeText(h.name, q.x + 7, q.y - 6); g.fillStyle = PAL.negro; g.fillText(h.name, q.x + 7, q.y - 6); } }
   },

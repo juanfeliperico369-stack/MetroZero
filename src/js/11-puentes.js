@@ -120,7 +120,7 @@ Object.assign(VC, {
   /* ---------- dibujo de los puentes de un nivel: sombra y pilas abajo; canto, tablero, calle y barandas arriba ---------- */
   puentesDib(g, S, k, x0, y0, x1, y1, z) {
     const ob = this.ob, L = this.puentesEn(x0 - 40, y0 - 40, x1 + 40, y1 + 80); if (!L.length) return; L.sort((a, b) => a.y1 - b.y1);
-    const T = (x, y, h) => S(x, y - h * ob);
+    const T = (x, y, h) => VC.sube(S, x, y, h);
     for (const B of L) {
       if (B.z !== z) continue; const st = Math.max(1.5, Math.min(6, 4 / k)), n = Math.max(2, Math.ceil(B.len / st) + 1), hw = B.w / 2, E = [];
       for (let i = 0; i < n; i++) { const s = Math.min(B.len, i * B.len / (n - 1)), q = this.puAt(B, s); q.h = this.puAlto(B, s); q.s = s; E.push(q); }

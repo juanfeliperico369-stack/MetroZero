@@ -16,11 +16,10 @@ Videojuego sobre el metro, el tranvía, los cables, los buses y la vida de Medel
 
 ## Construir
 ```
-node tools/build.mjs          # dist/index.html y dist/valle/ (la ciudad en 3D)
+node tools/build.mjs          # dist/index.html (todo el juego, un solo archivo)
 node tools/test.mjs 100       # autotest y 100 partidas: 0 errores
-node tools/test-mapa.mjs      # la ciudad dibujada y en 3D, en la misma partida
+node tools/test-mapa.mjs      # el mapa único en todos los modos
 node tools/test-campana.mjs   # el bot juega los cien niveles
-node tools/medir-3d.mjs       # costo de cada vista
 node tools/paquetes.mjs       # la descarga de computador
 bash tools/apk.sh             # dist/el-metro.apk (ver android/README.md)
 ```
@@ -32,7 +31,7 @@ La historia "La última vuelta" se juega dentro de Ciudad Libre (`src/js/37-tram
 | Carpeta | Qué hay |
 |---|---|
 | `src/` | El juego: `head.html`, `body.html`, `style.css`, `js/*.js` (módulos en orden) y `data/` (`valle.js` mapa OSM/SRTM de Juega EnCicla, `red.js`, `rutas.js`, `lugares.js`, `arte.js` (arte embebido) y `ciudad.js` (barrios, calles, lotes y correcciones con datos oficiales)) |
-| `src/3d/` | La ciudad en 3D: la capa de El Metro, los módulos del valle (`valle/`, no se editan aquí) y sus datos (`datos/`) |
+| `src/3d/` | Retirado en la 7.0: el segundo mapa. Se conserva como historia y no entra al juego |
 | `tools/` | Compilar (`build.mjs`), probar (`test.mjs`, `test-servidor.mjs`), arte (`arte_juego.py`, `assets.mjs`, `arte.mjs`), documentos (`todo.mjs`, `skills.mjs`), APK (`apk.sh`), servidor local (`server.mjs`), verificación contra OpenStreetMap (`osm-ventanas.mjs`, `osm_comparar.py`) |
 | `arte/` | Biblia de estilo, referencias, Medellín, historia, folclor, diseño, **guía única para las IA** (`06-guia-unica-ia.md`) y **entregas** de Gemini y ChatGPT (`entregas/`, con su inventario) |
 | `docs/` | `BITACORA.md` (estado e historial), `PLAN.md` (fases), `FUENTES.md`, `auditorias/` (servidor local, fidelidad del mapa) y lo histórico |

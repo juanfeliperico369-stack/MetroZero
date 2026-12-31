@@ -50,13 +50,13 @@
   - logros con medallas;
   - taller de la bici (llanta y cadena).
 - **Arcade por defecto y realista como opción.** Nunca se amarra el control con un diálogo.
-- **La ciudad, dibujada o en 3D:** es la misma partida. Se elige en la portada, en Ajustes o en la Pausa, y cambia sin salir. En 3D hay una sola cámara cenital, con la misma tinta de la ciudad dibujada; de noche se encienden ventanas y faroles.
+- **Un solo mapa (7.0):** la ciudad dibujada con volumen de verdad, bajo una sola cámara cenital, la misma en todos los modos. Ver § 15.
 
 ## 5. Un solo juego (desde la 5.0)
 | Qué | Dónde |
 |---|---|
 | Página | raíz de `gh-pages`. `/3d/` y `/edicion-claude/` llevan allá con su opción puesta |
-| APK | `co.metrozero.elmetro` «El Metro», con la ciudad 3D adentro |
+| APK | `co.metrozero.elmetro` «El Metro» |
 | Computador | `descargas/El-Metro-Computador.zip` (Windows, Mac y Linux) |
 | Interfaz limpia | Ajustes: menos fichas arriba y el reto del día primero (era la otra edición) |
 
@@ -70,7 +70,7 @@
 **Desde la 4.1 (manda sobre lo anterior de esta sección):** tinta gruesa con dos pasadas, color un poco fuera de registro y trama de puntos, como un afiche de imprenta popular. Letra de rótulo pintado y letra de historieta propias. La interfaz usa tiquetes de cartón, la cenefa de las chivas y placas con filete. Los colores de las líneas no cambian. Todo se dibuja por código.
 
 ## 7. Técnica
-- **Un solo HTML** sin internet (`node tools/build.mjs`). La ciudad 3D va adentro, inerte hasta que se elige; sus sectores, en `valle/`, al lado. La única pieza ajena es Three.js (MIT), también adentro. WebGL propio con recorte por cámara y regulador automático.
+- **Un solo HTML** sin internet (`node tools/build.mjs`). Sin librerías ni archivos al lado (7.0). WebGL propio con recorte por cámara y regulador automático.
 - **Guardado:** `elmetro.v1`. Los campos nuevos llevan valor por defecto; lo pesado va en otra clave, como `elmetro.v1.fantasmas`.
 - **Pruebas:** autotest interno y `node tools/test.mjs 100`, con 0 errores.
 - **Android:** WebView con lector QR (`tools/apk.sh`).
@@ -144,3 +144,33 @@ La misma ciudad y el mismo guardado, con luz de verdad y con las notas de la aud
 - **Guardado:** `Save.d.bols`, y el turno en marcha en `elmetro.bolsillo`.
 
 **Los mandos** (`98j-mandos.js`). A la izquierda, el timón: siempre a la vista, con una aguja hacia la meta; pasar el aro es correr. A la derecha, la palanca y el botón grande, que dibuja lo que va a hacer. Lo demás está en la rueda. Todo se mueve, se agranda o se aclara en «Acomodar mandos» (`settings.mando`). Funciona igual con teclado y con control de consola.
+
+## 15. La versión 7.0: un solo mapa y un solo estilo
+**La idea.** El dibujo es la piel y el volumen es el cuerpo. Nada se alterna: en el mismo cuadro conviven el suelo pintado, los muros de verdad, los rótulos y los tableros.
+
+**La cámara.** Cenital, mirando hacia abajo, con la lente corrida al sur: `pantalla = centro + (x − mx, y − my − ob·h)·k / (1 − h·q)`. Lo que está a ras de piso no se mueve, así que carros, gente y vías siguen exactos; lo alto se abre al pasar. De lejos `q` baja a 0 y empata con el mapa pintado.
+
+**Reglas que se miden**
+| Regla | Valor |
+|---|---|
+| Tinta | `#13121d`, 1 a 2,4 px en la pantalla a cualquier distancia; en los techos, 0,34 a 0,8 m del dibujo |
+| Dos tonos | sombra morada (0,60 · 0,565 · 0,70) y luz de papel (1,03 · 1 · 0,95) |
+| Noche | azul `rgb(20,32,80)` al 55 %, igual en el mapa y al manejar; ventanas `#ffb857` a `#ffe09e` |
+| Suelo | 8 px por metro de cerca, 4, 2 y 0,8 al alejarse |
+| Fachada | módulo de 3,2 m por ventana y 3,05 m por piso; ninguna ventana queda cortada |
+| Viento en los árboles | 12 poses por segundo |
+| Tablero | letra de 5 filas, píxel de 1,7 puntos, ámbar `#ffb52e` sobre `#0d0d12` |
+| Lo que te tapa | se abre un círculo a tu alrededor, solo en lo que está delante de ti |
+
+**De qué está hecha cada cosa**
+| Familia | Cómo se dibuja | Cómo se ve al jugar | Si el aparato no puede |
+|---|---|---|---|
+| Suelo, calles y parques | a mano, en trozos (`VC.trozo`) | plano pintado | igual |
+| Casas y edificios | huella real; fachada pintada por tipo (22) | muros y tejados de verdad | muros pintados en el suelo |
+| Hitos | el dibujo de siempre, que ahora también anota sus muros, puntas y cúpulas | volumen propio | pintados |
+| Árboles | copa dibujada por especie | tres capas y tronco; de lado, una copa que mira a la cámara | copa pintada |
+| Vehículos y gente | sprites en el mapa; volumen al manejar | siempre encima del piso | igual |
+| Puentes, viaducto y cables | vector, por niveles | suben con la misma lente | igual |
+| Rótulos y tableros | letra propia y píxel | encima de todo, sin efectos | igual |
+
+El choque, las rutas y la partida no dependen de nada de esto: cambiar la calidad no cambia el juego.

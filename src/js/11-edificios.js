@@ -211,7 +211,7 @@ Object.assign(VC, {
       g.strokeStyle = 'rgba(40,40,40,.6)'; g.lineWidth = .25; g.beginPath(); for (let i = 0; i < n; i++) { const x = P[2 * i], y = P[2 * i + 1]; g.moveTo(x, y); g.lineTo(x, y - up); } g.stroke();
     }
     // contorno oscuro del volumen
-    g.strokeStyle = `rgba(20,26,38,${out})`; g.lineWidth = sc >= 3.5 ? .22 : .5; g.beginPath();
+    g.strokeStyle = `rgba(20,20,34,${this._plano ? .8 : out})`; g.lineWidth = this._plano ? sc >= 7 ? .34 : sc >= 3.5 ? .5 : .8 : sc >= 3.5 ? .22 : .5; g.beginPath();
     if (!T) { g.moveTo(P[0], P[1] - up); for (let i = 1; i < n; i++) g.lineTo(P[2 * i], P[2 * i + 1] - up); g.closePath(); }
     if (!techo) for (let e = 0; e < n; e++) { const f = (e + 1) % n, ax = P[2 * e], ay = P[2 * e + 1], bx = P[2 * f], by = P[2 * f + 1]; if (-(bx - ax) <= 0) continue; g.moveTo(ax, ay); g.lineTo(ax, ay - up); g.moveTo(bx, by); g.lineTo(bx, by - up); g.moveTo(ax, ay); g.lineTo(bx, by); }
     g.stroke();

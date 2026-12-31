@@ -35,7 +35,7 @@ jobs:
       # Si dist/ no está en el repo, se construye el juego. Ajusta el comando si cambia.
       - name: Construir el juego (si falta dist/index.html)
         run: |
-          if [ ! -f dist/index.html ] || [ ! -d dist/valle ]; then
+          if [ ! -f dist/index.html ]; then
             if [ -f package-lock.json ]; then npm ci; fi
             if [ -f tools/build.mjs ]; then
               node tools/build.mjs

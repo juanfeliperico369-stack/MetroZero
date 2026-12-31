@@ -1,16 +1,16 @@
-# Relevo · El Metro (al día: 31‑dic‑2026, 6.0.0)
+# Relevo · El Metro (al día: 31‑dic‑2026, 7.0.0)
 
-> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fase H. Qué documento manda: `docs/LEEME.md`. El juego entero: `docs/REPORTE-EL-METRO-6.0.md`.
+> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fases H e I. Qué documento manda: `docs/LEEME.md`. El juego entero: `docs/REPORTE-EL-METRO-6.0.md`.
 
 - **Quién sigue:** la IA central del proyecto (el autor, 30‑dic). Las secciones de apoyo están cerradas.
-- **Qué hay:** un solo juego (6.0.0, versionCode 56). Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`. **Publicado hoy: la 5.0.0.**
+- **Qué hay:** un solo juego y un solo mapa (7.0.0, versionCode 57). Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`. **Publicado: la 7.0.0** (página y APK).
 - **Turno de bolsillo:** reglas en `98i-bolsillo-nucleo.js` y `BolsilloNucleo.java`. **Van iguales: si cambias una, cambia la otra** y corre `test-bolsillo.mjs` (necesita `javac`). Dibujo en `98i1`, pantalla y ventanas en `98i2`, avisos de Android en `BolsilloService.java`. Mientras vive en los avisos manda el servicio: `B.afuera` detiene la página.
 - **Mandos:** `98j-mandos.js`. Los botones de siempre (`#lbUp`, `#lbFoto`…) siguen en la página: la rueda solo los toca. Para añadir una herramienta se pone en `cosas()`.
-- **El aspecto 3D:** `src/3d/render3d.js` y `mundo3d.js`. `src/3d/valle/` no se edita a mano. Para conducir: los programas `FS` y `SFS` de `src/js/22-gl.js`.
-- **Pruebas:** `test.mjs 100` · `test-campana.mjs` · `test-guardado.mjs` · `test-jugar.mjs` · `test-bolsillo.mjs` · `test-mandos.mjs` · `test-mapa.mjs --solo=web` y `--solo=carpeta,sola` · `comentarios-tragados.mjs`. No recompilar mientras corren.
+- **El mapa único:** `21z-volumen.js` (`VC.vol`: mallas por región, fachadas, hitos, árboles, noche) y `97g-una-ciudad.js` (la misma ciudad, el suelo con detalle y la tinta al manejar). Lo que esté en alto se ubica con `VC.sube(S, x, y, h)`, nunca restando a mano. Un modo nuevo visto desde arriba llama `VC.vol.plano(...)`. Las reglas de estilo: Biblia, § 15. `src/3d/` está retirado. En las pruebas sin tarjeta gráfica se pide con `EM.vcity.vol.forzar = 1`.
+- **Pruebas:** `test.mjs 100` · `test-campana.mjs` · `test-guardado.mjs` · `test-jugar.mjs` · `test-bolsillo.mjs` · `test-mandos.mjs` · `test-mapa.mjs` · `comentarios-tragados.mjs`. No recompilar mientras corren.
 - **Textos nuevos:** en español en el código, y su inglés en `src/data/idiomas_mas.js` («#» es una cifra; «{}», cualquier texto).
 - **Reglas que no cambian:** commits sin rastro de IA; `elmetro.v1` no se rompe; nunca llaves ni datos personales; cámara cenital y nada pintado en el suelo.
-- **Queda para el autor:** el sí para publicar, qué se vende y qué se regala (H06), el nombre (H07), cuentas de tiendas, anuncios y donaciones, secretos de firma en GitHub, y probar en aparatos reales.
+- **Queda para el autor:** qué se vende y qué se regala (H06), el nombre (H07), cuentas de tiendas, anuncios y donaciones, secretos de firma en GitHub, y probar en aparatos reales.
 - **Queda para la siguiente sesión:** lo que el autor vea en aparatos reales, el repositorio privado (cuando lo confirme), el muñeco del corredor, los otros diez idiomas y ordenar las funciones en cadena (H23).
 
 ---

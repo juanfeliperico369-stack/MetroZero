@@ -149,6 +149,18 @@
 | Mecánicas nuevas y divertidas | Cierre justo, ritmo, vías libres, ocho decisiones a bordo, 24 objetos perdidos que se devuelven caminando, mejoras y seis líneas | Completado |
 | Mandos más detallados, originales e intuitivos | `src/js/98j-mandos.js`: timón con aguja a la meta, palanca de una pieza, botón que cambia de dibujo, rueda de herramientas, control de consola, acomodar mandos y la hoja «Así se maneja» | Completado |
 | Reporte completo y entrega de todo | `docs/REPORTE-EL-METRO-6.0.md` (el PDF con imágenes va en la entrega); APK, computador, tiendas y código | Completado |
-| Publicar | Página y APK 6.0.0 | No completado: espera el sí del autor |
+| Publicar | Página y APK 6.0.0 (el autor, 31‑dic: «Si fue») | Completado |
 
 **Pendientes que siguen:** H23 (funciones en cadena), H24 (el muñeco del corredor), los otros diez idiomas, medir el 3D en un celular, y lo que decide el autor (H06, H07, cuentas, secretos de firma, repositorio privado).
+
+## Fase I · La 7.0: un solo mapa y un solo estilo (pedido del 31‑dic: «Unifica el mapa y estilos»)
+| Pedido | Qué se hizo | Estado |
+|---|---|---|
+| Un solo mapa | Se retiraron el selector «Dibujada / En 3D» y la carpeta de 5.000 archivos. La ciudad dibujada pone el suelo, los techos y las fachadas; `src/js/21z-volumen.js` les levanta el volumen bajo la misma cámara cenital | Completado |
+| Un solo estilo | Conducir, Al volante, la carrera y las vistas desde arriba usan los mismos edificios, árboles, suelo, luz y tinta (`src/js/97g-una-ciudad.js`) | Completado; el cable de lado conserva su dibujo de siempre |
+| Técnicas mezcladas con oficio (documentos del autor) | 3D para el espacio, dibujo a mano para suelo y fachadas, vector para rótulos, píxel para los tableros de las estaciones, que dicen de verdad cuánto falta para el tren (`35b-tableros.js`) | Completado |
+| Que funcione en celulares modestos | Tres escalones con la misma identidad: volumen completo, volumen a menos resolución y muros pintados. Baja solo | Completado; falta medirlo en un celular real |
+| Menos ajustes | Salieron cuatro que ya no hacían nada o partían el estilo: mapa, cenital nuevo, pantalla en 3D, y luz y materiales | Completado |
+| Publicar | Página y APK 7.0.0 (el autor, 31‑dic: «Si») | Completado |
+
+**Retirado, sin borrar:** `src/3d/` y `tools/valle3d.mjs`, `traer-valle.mjs` y `medir-3d.mjs` quedan en el repositorio, fuera del juego.

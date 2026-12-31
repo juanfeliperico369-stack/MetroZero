@@ -124,7 +124,6 @@ const Menu = EM.menu = {
       <div class="pag">🎯 Giro</div><div class="tg" data-fx="giro">${[[.75, 'Suave'], [1, 'Normal'], [1.3, 'Rápido']].map(([v, n]) => `<button data-v="${v}" class="${(s.giro || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">🚗 Velocidad de los vehículos (Ciudad Libre)</div><div class="tg" data-fx="velo">${[[.8, '×0,8'], [1, '×1'], [1.25, '×1,25'], [1.5, '×1,5']].map(([v, n]) => `<button data-v="${v}" class="${(s.velo || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">⏫ Acelerador fijo al subir</div><div class="tg" data-fx="crucero"><button data-v="0" class="${s.crucero ? '' : 'on'}">No</button><button data-v="1" class="${s.crucero ? 'on' : ''}">Sí</button></div>
-      <div class="pag">✨ Luz y materiales al conducir</div><div class="tg" data-fx="realismo"><button data-v="1" class="${s.realismo !== 0 ? 'on' : ''}">Completa (nubes, brillo, asfalto mojado)</button><button data-v="0" class="${s.realismo === 0 ? 'on' : ''}">Liviana</button></div>
       <div class="pag">🔠 Tamaño de botones</div><div class="tg" data-fx="uiTam">${EM.iconos ? EM.iconos.TAM.map(([n], i) => `<button data-v="${i}" class="${EM.iconos.tam() === i ? 'on' : ''}">${n}</button>`).join('') : ''}</div>
       <div class="row" style="margin-top:8px"><button class="btn pri" id="sOk">Listo</button><button class="btn sm gh" id="sReset">Borrar progreso</button>${Save.copiaRota() ? '<button class="btn sm gh" id="sRota">Descargar partida dañada</button>' : ''}</div></div>`);
     if ($('#sRota')) $('#sRota').onclick = () => Save.bajarRota();
@@ -132,7 +131,7 @@ const Menu = EM.menu = {
     $$('#mBody .tg[data-vl] button').forEach(b => b.onclick = () => { s.vistaL = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-c] button').forEach(b => b.onclick = () => { s.ciclo = b.dataset.v; Mundo.h0 = null; Mundo.t0 = now(); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-ang] button').forEach(b => b.onclick = () => { s.angulo = +b.dataset.v; VC.angulo(s.angulo); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
-    $$('#mBody .tg[data-q] button').forEach(b => b.onclick = () => { s.q = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
+    $$('#mBody .tg[data-q] button').forEach(b => b.onclick = () => { s.q = b.dataset.v; delete s.volumen; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     /* 3.3 · ⚙ Flexibilidad */
     $$('#mBody .tg[data-fx] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.fx, v = b.dataset.v; s[k] = k === 'manejo' ? v : k === 'zurdo' || k === 'crucero' ? (v === '1') : +v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); if (k === 'zurdo') document.body.classList.toggle('zurdo', !!s.zurdo); if (k === 'uiTam' && EM.iconos) EM.iconos.ponTam(); if (k === 'letra') UI.letra(); Save.write(); });
     $('#sVol').oninput = e => { s.vol = +e.target.value; Snd.init(); Snd.apply(); }; $('#sVol').onchange = () => { Snd.play('ok'); Save.write(); };
@@ -143,7 +142,6 @@ const Menu = EM.menu = {
     UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. No está afiliado al Metro de Medellín ni a EnCicla, ni cuenta con su respaldo. Los datos de líneas y estaciones vienen de fuentes públicas (diciembre de 2026).</p>
       <h3>Datos del mapa</h3><ul class="m" style="padding-left:18px;margin:0">
         <li>Letra de rótulo, letra de historieta y señales: «El Metro Rótulo», «El Metro Viñeta» y «El Metro Señales», hechas para este juego. Letra de lectura: Alegreya Sans, © The Alegreya Sans Project Authors (Huerta Tipográfica), licencia SIL Open Font 1.1.</li>
-        <li>La ciudad en 3D se dibuja con Three.js, © Three.js Authors, licencia MIT, incluido dentro del juego.</li>
         ${/^https?:$/.test(location.protocol) ? '<li><a href="privacidad.html">Privacidad: el juego no recoge datos personales</a></li>' : '<li>Privacidad: el juego no recoge datos personales. Tu partida se queda en tu aparato.</li>'}
         <li>Calles, río y relieve: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps; relieve SRTM / NASA (AWS Terrain Tiles); mapa base de “Juega EnCicla”.</li>
         <li>Fuente: Portal de Datos Abiertos Subsecretaria de Catastro del Municipio de Medellín, Colombia www.medellin.gov.co/geomedellin (lotes, febrero de 2026; pisos de las construcciones de Popular, El Poblado y Robledo).</li>
