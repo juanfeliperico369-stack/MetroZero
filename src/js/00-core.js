@@ -2,7 +2,7 @@
 /* =====================================================================
    EL METRO · núcleo: utilidades, guardado, sonido, música, interfaz
    ===================================================================== */
-const EM = window.EM = { version: '5.0.0', errors: [], headless: false, modes: {}, t0: Date.now() };
+const EM = window.EM = { version: '6.0.0', errors: [], headless: false, modes: {}, t0: Date.now() };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -43,6 +43,8 @@ function festivo(d = new Date()) {
 function domingoOFestivo(d = new Date()) { return d.getDay() === 0 || !!festivo(d); }
 /* horario del Metro: lunes a sábado de 4:30 a. m. a 11 p. m.; domingos y festivos de 5 a. m. a 10 p. m. */
 function serviceOpen(d = new Date()) { const m = d.getHours() * 60 + d.getMinutes(); return domingoOFestivo(d) ? m >= 300 && m < 1320 : m >= 270 && m < 1380; }
+/* texto en blanco o en tinta sobre un color: el que más contraste dé (J y K con blanco no se leen) */
+function tinta(c) { const m = /^#?([0-9a-f]{6})$/i.exec(String(c || '')); if (!m) return '#fff'; const n = parseInt(m[1], 16), f = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, L = .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); return 1.05 / (L + .05) >= 3 ? '#fff' : '#141018'; }
 function abreTxt(d = new Date()) { const m = d.getHours() * 60 + d.getMinutes(), dia = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (m >= 1320 ? 1 : 0)); return domingoOFestivo(dia) ? '5:00 a. m.' : '4:30 a. m.'; }
 /* EnCicla presta de lunes a viernes de 5:30 a. m. a 9 p. m., los sábados de 6:30 a. m. a 7 p. m. y los domingos y festivos de 8 a. m. a 3 p. m. */
 function enciclaHorario(d = new Date()) { const m = d.getHours() * 60 + d.getMinutes(), t = domingoOFestivo(d) ? [480, 900, 'de 8 a. m. a 3 p. m.'] : d.getDay() === 6 ? [390, 1140, 'de 6:30 a. m. a 7 p. m.'] : [330, 1260, 'de 5:30 a. m. a 9 p. m.']; return { abierto: m >= t[0] && m < t[1], txt: 'hoy presta ' + t[2] }; }
@@ -54,10 +56,24 @@ function newSave() {
 }
 const Save = EM.save = {
   d: null,
+  /* Copias: KEY.ok es la última partida que abrió bien; KEY.roto guarda tal cual la que no se pudo leer. Nada se pisa sin copia. */
+  lee(txt) { try { const d = JSON.parse(txt); return d && typeof d === 'object' && !Array.isArray(d) && d.v === 1 ? d : null; } catch (e) { return null; } },
   load() {
-    let d = null;
-    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    let raw = null, ok = null, d = null;
+    this.aviso = ''; this.bloqueado = false; this.fallo = false;
+    try { raw = localStorage.getItem(KEY); ok = localStorage.getItem(KEY + '.ok'); } catch (e) { }
+    if (raw !== null) d = this.lee(raw);
+    if (d) { try { localStorage.setItem(KEY + '.ok', raw); } catch (e) { } }
+    else if (raw !== null) {
+      let copiado = false;
+      try { const ya = localStorage.getItem(KEY + '.roto'); localStorage.setItem(KEY + (ya === null || ya === raw ? '.roto' : '.roto2'), raw); copiado = true; } catch (e) { }
+      this.bloqueado = !copiado;
+      d = this.lee(ok);
+      this.aviso = (d ? 'Tu partida guardada no se pudo leer. Recuperé la última que abrió bien.' : 'Tu partida guardada no se pudo leer. Empiezas de cero.') +
+        (copiado ? ' Dejé una copia de la que falló: la puedes descargar desde Ajustes.' : ' No pude copiarla, así que en esta sesión no voy a guardar encima de ella.');
+    }
     this.d = this.sanitize(d);
+    if (raw !== null && d && this.aviso) this.write();
     return this.d;
   },
   sanitize(d) {
@@ -71,6 +87,8 @@ const Save = EM.save = {
     for (const k in b.stats) if (typeof d.stats[k] !== 'number' || !isFinite(d.stats[k])) d.stats[k] = 0;
     if (!isFinite(d.wallet) || d.wallet < 0) d.wallet = 0;
     if (!Array.isArray(d.log)) d.log = []; if (!d.libre || typeof d.libre !== 'object') d.libre = b.libre; if (!d.libre.visited || typeof d.libre.visited !== 'object') d.libre.visited = {};
+    for (const k of ['x', 'y', 'h', 'jobs', 'km']) if (typeof d.libre[k] !== 'number' || !isFinite(d.libre[k])) d.libre[k] = b.libre[k];
+    if (d.camp.sig !== undefined) d.camp.sig = Number(d.camp.sig) >= 0 && isFinite(d.camp.sig) ? Math.floor(Number(d.camp.sig)) : 0;
     if (!d.rpg || typeof d.rpg !== 'object') d.rpg = b.rpg;
     if (!d.rpg.xp || typeof d.rpg.xp !== 'object') d.rpg.xp = b.rpg.xp;
     for (const k in b.rpg.xp) if (typeof d.rpg.xp[k] !== 'number' || !isFinite(d.rpg.xp[k])) d.rpg.xp[k] = 0;
@@ -83,7 +101,19 @@ const Save = EM.save = {
     for (const k in d.rpg.barrios) if (typeof d.rpg.barrios[k] !== 'number' || !isFinite(d.rpg.barrios[k])) d.rpg.barrios[k] = 0;
     return d;
   },
-  write() { if (EM.headless) return; try { localStorage.setItem(KEY, JSON.stringify(this.d)); } catch (e) { } },
+  write() {
+    if (EM.headless || this.bloqueado) return;
+    try { localStorage.setItem(KEY, JSON.stringify(this.d)); this.fallo = false; }
+    catch (e) { if (!this.fallo) { this.fallo = true; UI.toast('No pude guardar. Exporta tus partidas desde Ajustes.'); } }
+  },
+  copiaRota() { try { return localStorage.getItem(KEY + '.roto2') || localStorage.getItem(KEY + '.roto'); } catch (e) { return null; } },
+  bajarRota() {
+    const txt = this.copiaRota(); if (!txt) return;
+    const name = 'el-metro-partida-danada.json';
+    if (window.AndroidBridge && AndroidBridge.saveFile) { try { AndroidBridge.saveFile(name, 'application/json', txt); return; } catch (e) { } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  },
+  borrar() { try { for (const s of ['.ok', '.roto', '.roto2']) localStorage.removeItem(KEY + s); } catch (e) { } this.bloqueado = false; this.d = newSave(); this.write(); },
   stars(mode, lv) { return ((this.d.stars[mode] || {})[lv]) | 0; },
   totalStars(mode) { const o = this.d.stars[mode] || {}; let t = 0; for (const k in o) t += o[k] | 0; return t; },
   record(mode, lv, r) {
@@ -103,7 +133,7 @@ const Save = EM.save = {
   },
   importFile(file) {
     const fr = new FileReader();
-    fr.onload = () => { try { const d = JSON.parse(fr.result); delete d.exportado; delete d.juego; if (d.v !== 1) throw 0; this.d = this.sanitize(d); this.write(); UI.toast('Partidas importadas ✓'); UI.refresh(); } catch (e) { UI.toast('Ese archivo no es de El Metro'); } };
+    fr.onload = () => { try { const d = JSON.parse(fr.result); delete d.exportado; delete d.juego; if (d.v !== 1) throw 0; this.d = this.sanitize(d); this.bloqueado = false; this.write(); UI.toast('Partidas importadas ✓'); UI.refresh(); } catch (e) { UI.toast('Ese archivo no es de El Metro'); } };
     fr.readAsText(file);
   }
 };
@@ -121,7 +151,7 @@ const Snd = EM.snd = {
     this.sfxG = this.ac.createGain(); this.sfxG.connect(this.master); this.mus = this.ac.createGain(); this.mus.gain.value = .32; this.mus.connect(this.master);
     this.apply();
   },
-  apply() { if (!this.ac) return; const s = Save.d.settings; this.sfxG.gain.value = s.snd ? 1 : 0; this.mus.gain.value = s.mus ? .32 : 0; },
+  apply() { if (!this.ac) return; const s = Save.d.settings, v = s.vol == null ? 1 : +s.vol; this.master.gain.value = .8 * (v >= 0 && v <= 1 ? v : 1); this.sfxG.gain.value = s.snd ? 1 : 0; this.mus.gain.value = s.mus ? .32 : 0; },
   resume() { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); },
   tone(f, d, type = 'square', vol = .15, slide = 0, delay = 0, dest) {
     const ac = this.ac; if (!ac) return; const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
@@ -215,6 +245,8 @@ const UI = EM.ui = {
   modal(html, onClose) { if (EM.headless) return; $('#mBody').innerHTML = html; $('#modal').hidden = false; this._onClose = onClose || null; const f = $('#mBody button'); if (f) setTimeout(() => f.focus(), 30); },
   close() { $('#modal').hidden = true; $('#mBody').innerHTML = ''; const f = this._onClose; this._onClose = null; if (f) f(); },
   refresh() { if (this.onshow[this.cur]) this.onshow[this.cur](this.cur); },
+  /* 5.1 · tamaño de la letra (Ajustes). «Como el aparato» lee la letra que la persona ya escogió en su teléfono o navegador */
+  letra() { const v = +Save.d.settings.letra || 0; let k = v; if (!v) { const e = document.createElement('i'); e.style.cssText = 'position:absolute;visibility:hidden;font:-apple-system-body;font-size:medium'; if (window.CSS && CSS.supports('font', '-apple-system-body')) e.style.cssText = 'position:absolute;visibility:hidden;font:-apple-system-body'; document.body.appendChild(e); const px = parseFloat(getComputedStyle(e).fontSize) || 16; e.remove(); k = clamp(px / (window.CSS && CSS.supports('font', '-apple-system-body') ? 17 : 16), 1, 1.45); } document.documentElement.style.setProperty('--letra', k.toFixed(2)); },
   gmsg(t, cls = '') { if (EM.headless) return; const d = document.createElement('div'); d.className = 'gm ' + cls; d.textContent = t; const g = $('#gmsg'); g.appendChild(d); while (g.children.length > 3) g.firstChild.remove(); setTimeout(() => d.remove(), 2700); }
 };
 EM.back = () => UI.back();

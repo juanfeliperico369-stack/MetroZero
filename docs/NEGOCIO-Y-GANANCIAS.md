@@ -48,3 +48,24 @@ Reglas que cumple el código (`src/js/98d-negocio.js`):
 **Reglas de anuncios de Google** que se respetan: el anuncio no interrumpe, se puede cerrar y es apto para familias ([política](https://support.google.com/googleplay/android-developer/answer/9900633), [familias](https://support.google.com/googleplay/android-developer/answer/9859768)).
 
 **Cómo se vuelve pronóstico:** tras dos semanas de beta, cambiar en `S` los niveles por persona y el porcentaje que compra por los medidos.
+
+## 5. Lo que añadió la auditoría (26‑dic‑2026)
+**Una contradicción por resolver (la decide el autor):** la página ofrece gratis «Abrir todo» y la descarga completa para computador, y el modelo cuenta con vender esa misma versión a US$ 3. En el caso medio con comunidad, el computador es la tercera parte del ingreso.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| Dejarlo todo gratis en la página y vivir de donaciones y convenios | Más gente, menos fricción | Casi no se vende en computador |
+| **En la página, las temporadas 1 y 2; el juego completo, de pago** (la que recomienda la auditoría) | Lo que se vende no se regala | Menos alcance, y hay que cumplirles a quienes ya lo tienen completo |
+| Página gratis y tiendas con extras (logros, nube) | Nadie pierde nada | Hay que construir los extras |
+
+**Costos que la cuenta no incluye:** las horas del autor, impuestos, abogado, soporte, traducciones, teléfonos de prueba y el registro de la marca (cerca de $1.441.000 por una clase en 2027, según Valora Analitik).
+
+**Lo que hay que medir antes de creerle a la cuenta**
+| Dato | Cómo medirlo |
+|---|---|
+| Niveles por persona y cuántas vuelven al día 1, 7 y 30 | Beta de 100 personas, con permiso |
+| Cuántas compran | Ventas entre instalaciones, dos semanas |
+| Listas de deseos | Página de Steam abierta temprano |
+| Horas del autor | Un registro sencillo |
+
+Los porcentajes de «futuros en que se gana dinero» salen de supuestos propios: sirven para comparar caminos, no para decidir una inversión.

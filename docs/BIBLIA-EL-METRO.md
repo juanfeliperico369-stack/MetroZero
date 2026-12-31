@@ -91,6 +91,8 @@
 | 4.0 | La Línea Cien, cinemáticas, Tu red, el guía y la memoria del valle, doce idiomas, ciudad modernizada y canales de tienda |
 | 4.1 | Hecha a mano: letras propias y dibujo a tinta por código |
 | 5.0 | Un solo juego: la ciudad dibujada o en 3D, a elección |
+| 5.1 | Luz, clima y materiales nuevos; notas de la auditoría |
+| 6.0 | Turno de bolsillo (barra de tareas y avisos) y mandos nuevos |
 
 Detalle en `docs/BITACORA.md`.
 
@@ -118,10 +120,27 @@ Detalle en `docs/BITACORA.md`.
 | El guía | Nube, Rosalba, Doña Marleny o Don Efraín caminan contigo, muestran cada estación y sellan tu pasaporte | `98h-guia.js` |
 | La memoria del valle | 91 historias de Medellín en 12 temas, en español e inglés | `src/data/memoria.js` |
 | La ciudad, modernizada | Balcones, locales, azoteas, árboles por especie, río y horizonte por zona | `20b-ciudad-moderna.js`, `23b-lado-moderno.js` |
-| Idiomas | Doce: la interfaz completa. La historia, en español e inglés; en los otros diez se lee en inglés | `src/data/idiomas.js`, `historia_en.js` |
+| Idiomas | Español e inglés, completos (interfaz, historia y fichas). Otros diez están empezados y no se ofrecen hasta terminarlos | `src/data/idiomas.js`, `idiomas_mas.js`, `historia_en.js` |
 | Negocio y canales | Web, Android, iOS y versión completa | `98d-negocio.js` |
 
 **La historia completa para leer:** `docs/HISTORIA-PARA-LEER.md` (se genera con `node tools/historia.mjs`).
 
 ## 12. La versión 4.1
 El mismo juego, con cara propia: tipografías hechas para él, retratos y gente a tinta, portada viva y ocho escenas nuevas de Medellín. No cambia el guardado ni la historia. Detalle: `docs/PLAN-FASES.md`, fase E.
+
+## 13. La versión 5.1, la definitiva
+La misma ciudad y el mismo guardado, con luz de verdad y con las notas de la auditoría aplicadas.
+- **La luz y los materiales:** `src/3d/render3d.js` (ciudad en 3D) y `src/js/22-gl.js` (conducir). Todo se calcula en el aparato, sin imágenes ajenas. La tinta va siempre encima.
+- **La interfaz:** cuatro botones con nombre y «más», un aviso a la vez, letra y volumen a tu medida, una línea de ayuda la primera vez.
+- **Lo que decide el autor:** qué se vende y qué se regala, el nombre, y las cuentas de tiendas, anuncios y donaciones.
+- Detalle y estados: `docs/PLAN-FASES.md`, fase G.
+
+## 14. La versión 6.0
+**Turno de bolsillo.** Un tren que sigue su línea mientras haces otra cosa. Las puertas se abren solas; cuando el botón se pone verde ya subió todo el mundo y ahí se cierra.
+- **Las reglas** (`98i-bolsillo-nucleo.js`, iguales en `BolsilloNucleo.java`): solo enteros y la hora, así que el turno es el mismo en el juego, en la franja y en los avisos. `tools/test-bolsillo.mjs` compara las dos versiones.
+- **Lo que paga:** cada cierre justo sube el ritmo (hasta 9); cada tres seguidos regalan una vía libre. Bien jugado rinde unos 800 pasajes por hora; sin tocarlo, unos 200. Nada se pierde por no mirar, y atrasar el reloj no paga.
+- **A bordo:** ocho situaciones con dos salidas y 24 objetos perdidos con dueño, estación y su frase. Devolverlos se hace en la ciudad, a pie o como uno quiera, y deja una mejora para siempre.
+- **Dónde vive:** pantalla propia, franja en el computador (`?franja=1` para los lanzadores), controles de música del sistema y avisos de Android.
+- **Guardado:** `Save.d.bols`, y el turno en marcha en `elmetro.bolsillo`.
+
+**Los mandos** (`98j-mandos.js`). A la izquierda, el timón: siempre a la vista, con una aguja hacia la meta; pasar el aro es correr. A la derecha, la palanca y el botón grande, que dibuja lo que va a hacer. Lo demás está en la rueda. Todo se mueve, se agranda o se aclara en «Acomodar mandos» (`settings.mando`). Funciona igual con teclado y con control de consola.

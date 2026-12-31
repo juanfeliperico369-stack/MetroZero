@@ -21,7 +21,7 @@ const CableViaje = EM.modes.cableviaje = {
   },
   step(st, dt) { if (st.done) return; const n = 3 * (st.ritmo || 1); for (let i = 0; i < n; i++) this.tick(st, dt); },   // base ×3, ajustable con ⏩
   tick(st, dt) {
-    const line = NET.byId[st.line], C = G3.cableGeo(line); st.t += dt; st.hourNow = st.fixH != null ? st.fixH + st.t * 10 / 3600 : Mundo.hour(); if (st.fixH == null && (st._wt = (st._wt || 0) + dt) > 3) { st._wt = 0; const w = Mundo.weather(); st.rain = w.rain; if (w.storm && !st.storm) { st.storm = { t: 0, len: 30 }; this.msg(st, '⚡ Tormenta eléctrica en el valle: detén la línea', 'r'); } }
+    const line = NET.byId[st.line], C = G3.cableGeo(line); st.t += dt; st.hourNow = st.fixH != null ? st.fixH + st.t * 10 / 3600 : Mundo.hour(); if (st.fixH == null && (st._wt = (st._wt || 0) + dt) > 3) { st._wt = 0; const w = Mundo.weather(); st.rain = w.rain; if (w.storm && !st.storm && !st._tor) { st._tor = st.stormed = true; /* una por viaje: con el cielo cerrado toda la hora, volvía a empezar y la línea nunca salía */ st.storm = { t: 0, len: 30 }; this.msg(st, '⚡ Tormenta eléctrica en el valle: detén la línea', 'r'); } }
     // viento: base + ráfagas suaves + ráfagas fuertes ocasionales; tormenta con relámpagos
     if (!st.storm && !st.stormed && st.t > st.stormT) { st.storm = { t: 0, len: 35 + (st.seed % 20) }; st.stormed = true; this.msg(st, '⚡ Tormenta eléctrica: detén la línea hasta que pase', 'r'); this.sfx(st, 'warn'); }
     if (st.storm) { st.storm.t += dt; if (st.storm.t > st.storm.len) { st.storm = null; this.msg(st, 'Pasó la tormenta: puedes reanudar', 'g'); } }

@@ -1,5 +1,27 @@
 # Bitácora · El Metro
 
+## 31-dic-2026 · 6.0.0 (versionCode 56) · El tren de bolsillo y los mandos
+- **Pedido:** volver a las referencias mirando partidas reales, mandos más detallados e intuitivos, mecánicas nuevas como jugar desde la barra de tareas del PC o desde los avisos del celular, reporte completo y entrega de todo.
+- **Hecho:** Turno de bolsillo (pantalla, franja para el computador, controles de música del sistema y servicio nativo de avisos en Android), 24 objetos perdidos que se devuelven en la ciudad, mandos nuevos con rueda, control de consola y «Acomodar mandos». Detalle: `docs/PLAN-FASES.md`, fase H.
+- **Arreglos de paso:** el tema del juego borraba el estilo de la franja al arrancar; con el juego en segundo plano, la página escribía encima de lo decidido en los avisos.
+- **Guardado:** `elmetro.v1`, con `bols` y `settings.mando` nuevos, y el turno en marcha aparte en `elmetro.bolsillo`.
+- **Sin publicar:** espera el sí del autor.
+- **Falta:** verlo en un teléfono, un Windows y un Mac reales.
+
+## 29-dic-2026 · 5.1.0 (versionCode 55) · La definitiva (sección de El Metro)
+- **Pedido:** llevar al 3D una lista de recursos de render sin perder el arte propio, aplicar las notas de la auditoría y dejar el juego definitivo.
+- **Hecho:** materiales, luz, clima, cielo, agua, nubes, partículas y tonos en la ciudad 3D y al conducir; cámara de manejo que no se mete en edificios; 30 de los 35 hallazgos resueltos en el código (los demás: H06 y H07 son del autor, H23 y H24 quedan abiertos en parte, H21 no se toca). Detalle en `docs/PLAN-FASES.md`, fase G.
+- **Arreglos de paso:** los puntos blancos del suelo en la carrera y al conducir (una comparación exacta en la tarjeta gráfica); el cable que no salía nunca si la hora traía tormenta; el bus y un carro que se quedaban frente a frente para siempre; las primeras fichas de la barra, cortadas en todos los modos; el techo de la estación, que tapaba el bus al salir.
+- **Probado:** 100 partidas con 0 errores; los 100 niveles ganados con el peor clima; guardado; juego con el dedo; las dos maneras de ver la ciudad.
+- **Guardado:** `elmetro.v1`, con `settings.vol`, `settings.letra`, `pistas` y `red.tope` nuevos.
+- **Falta:** teléfonos, Windows y Mac reales; lo que decide el autor.
+
+## 26-dic-2026 · El guardado ya no se pierde (rama `arreglo/guardado-20261226`, sin unir)
+- **Pedido:** seguir con lo primero de la auditoría total (H01, H03 y H04).
+- **Hecho:** copia de la última partida buena (`elmetro.v1.ok`) y de la que no se pueda leer (`.roto`); aviso si no se pudo leer o guardar; los números raros de campaña y Ciudad Libre se corrigen.
+- **Probado:** `node tools/test-guardado.mjs` (nueva, también en el flujo de GitHub) y `node tools/test.mjs 100`.
+- **Falta:** que el autor lo una a `main`; probar en un celular; la llave de firma (H02).
+
 ## 26-dic-2026 · 5.0.0 (versionCode 54) · Un solo juego (sección de El Metro)
 - **Pedido:** no tener varias versiones; una definitiva que una la original y la 3D, con el tipo de mapa a elección, y todo propio y completo.
 - **Hecho:**

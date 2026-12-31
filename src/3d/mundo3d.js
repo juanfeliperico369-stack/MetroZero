@@ -10,6 +10,7 @@ import { THREE } from './valle/juego/src/motor.js';
 import { MundoOrbe, NOCHE, CORTE } from './valle/juego/src/mundo.js';
 import { arteDeBarrios, conEmblematicos } from './valle/juego/src/valle-compartido.js';
 import { Acabado, FIRMAS } from './valle/juego/src/acabado.js';
+import { Acabado3D, Particulas, Matas, LUZ, prepararMateriales, marcarMateriales } from './render3d.js';
 
 export { THREE };
 /* (5.0) la firma de la novela gráfica, la misma mano de la ciudad dibujada: la tinta gruesa y casi negra, el color entero (antes el
@@ -23,7 +24,7 @@ export const Z_NORTE = (6.46 - 6.015) * 110574;   // 49 205,43 m: el borde norte
 /* de un punto de El Metro (m: x al oriente, y al sur) al valle (x, z al norte) y a la escena de three.js (x, altura, z al sur) */
 export const aValle = (x, y) => [x, Z_NORTE - y];
 export const aMetro = (x, zv) => [x, Z_NORTE - zv];
-const RAIZ = '';
+const RAIZ = '', QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 
 /* los semáforos del valle se vuelven cruces con cebra: los de El Metro los pone actores.js donde el juego los tiene */
@@ -56,13 +57,15 @@ export class Mundo3D {
     const r = this.render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(devicePixelRatio || 1, calidad === 'alta' ? 2 : calidad === 'baja' ? 1 : 1.5));
     r.shadowMap.enabled = calidad !== 'baja'; r.shadowMap.type = THREE.PCFShadowMap;
+    if (calidad !== 'baja') prepararMateriales();   // (5.1) antes de que se arme ningún material
     const e = this.escena = new THREE.Scene();
     e.background = new THREE.Color('#8fc6d8'); e.fog = new THREE.Fog(new THREE.Color('#dfe7d9'), 420, 1500);
     this.hemi = new THREE.HemisphereLight('#e8f4ff', '#7a6448', 1.5); e.add(this.hemi);
     const sol = this.sol = new THREE.DirectionalLight('#fff3d6', 2.4); sol.castShadow = calidad !== 'baja'; sol.shadow.mapSize.set(calidad === 'alta' ? 2048 : 1024, calidad === 'alta' ? 2048 : 1024);
-    Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 }); sol.shadow.bias = -0.0008; e.add(sol, sol.target);
+    Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 }); sol.shadow.bias = -0.0008; sol.shadow.radius = 2.4; e.add(sol, sol.target);
     this.camara = new THREE.PerspectiveCamera(50, 1, 2, 2600);
-    this.acabado = new Acabado(r, { calidad: calidad === 'baja' ? 'baja' : 'media', firma: 'vineta' });
+    this.acabado = new (calidad === 'baja' ? Acabado : Acabado3D)(r, { calidad: calidad === 'baja' ? 'baja' : 'media', firma: 'vineta' });
+    if (calidad !== 'baja') this.particulas = new Particulas(e, calidad === 'alta' ? 620 : 380);
   }
   /* el lienzo va justo antes del lienzo del juego, en su mismo contenedor: queda debajo de la interfaz */
   montar(lienzoJuego) {
@@ -79,7 +82,7 @@ export class Mundo3D {
       let piezas = conEmblematicos(hitos);
       if (piezas) piezas = { ...piezas, piezas: (piezas.piezas || []).filter(p => p.modelo !== 'estacion_bicis') };
       const m = this.mundo = new MundoOrbe({ escena: this.escena, zonas, base: RAIZ, radio: this.calidad === 'baja' ? 340 : 440, piezas, arteBarrios: arteDeBarrios(arte), tipologias, semaforos: null });
-      m.sinSemaforos = true;
+      m.sinSemaforos = true; if (this.particulas) { marcarMateriales(m.mat); this.matas = new Matas(this.escena, m.mat.planoLejos, this.calidad === 'alta' ? 700 : 420); }
       m.decoradoHasta = this.calidad === 'alta' ? 260 : 190; m.sombraHasta = 220; m.detalleExtra = 140;
       await m.iniciar();
       if (estorbos && m.sumarEstorbos) { const lista = typeof estorbos === 'function' ? await estorbos() : estorbos; this.estorbos = m.sumarEstorbos(lista); }
@@ -107,13 +110,34 @@ export class Mundo3D {
     const h = m.alturaCalle ? m.alturaCalle(x, zv) : m.altura(x, zv); return Number.isFinite(h) ? h : 0;
   }
   /* la luz de la hora de El Metro: el color del cielo, el del horizonte y cuánto es de noche (0 a 1) */
-  luz(cielo, horizonte, noche) {
+  luz(cielo, horizonte, noche, clima = null) {
     if (cielo && horizonte) this._cielo(cielo, horizonte); else if (cielo) this.escena.background = new THREE.Color(cielo);
     if (horizonte) this.escena.fog.color.set(horizonte);
     const d = 1 - noche; this.sol.intensity = 0.55 + 2.15 * d; this.hemi.intensity = 1.25 + 0.1 * d;
     this.hemi.color.copy(DIA.hemi).lerp(NOCTURNA.hemi, noche); this.hemi.groundColor.copy(DIA.suelo).lerp(NOCTURNA.suelo, noche); this.sol.color.copy(DIA.sol).lerp(NOCTURNA.sol, noche); this._noche = noche;
-    if (this.acabado.mat) this.acabado.mat.uniforms.uColor.value.x = FIRMAS.vineta.sat - 0.24 * noche;   // la noche, menos chillona
+    if (clima && this.particulas) this._hora(cielo, horizonte, noche, clima);
+    if (this.acabado.mat) this.acabado.mat.uniforms.uColor.value.x = FIRMAS.vineta.sat + (this.particulas ? 0.12 : 0) - 0.34 * noche;   // la noche, menos chillona
     if (this.mundo && this.mundo.mat) this.mundo.luzBarrio(SIN_BARRIO, noche, 1); else NOCHE.uNoche.value = noche;   // (5.0) de noche se encienden las ventanas
+  }
+  /* (5.1) la hora entera: el sol (de noche, la luna) recorre el cielo y mueve las sombras; el panorama, el clima, la exposición y el
+     etalonaje la siguen. c: { dir: hacia dónde está el sol, lluvia, nubes, niebla, dorada: cuánto es la hora dorada } */
+  _hora(cielo, horizonte, noche, c) {
+    const A = this.acabado, L = LUZ.rmSol, K = LUZ.rmClima, d = this._dir || (this._dir = new THREE.Vector3(-0.42, 0.85, -0.31)), t = this._t = (this._t || 0) + 1 / 60, dia = 1 - noche;
+    /* bajo el horizonte sale la luna; y nunca tan bajo que la sombra cruce toda la cuadra */
+    const s = c.dir[1] > -0.03 ? c.dir : [-c.dir[0], Math.max(0.5, -c.dir[1]), -c.dir[2]], y = Math.max(s[1], 0.42), h = Math.hypot(s[0], s[2]) || 1, k = Math.sqrt(1 - Math.min(0.92, y) ** 2) / h;
+    d.set(s[0] * k, Math.min(0.92, y), s[2] * k).normalize(); L.set(c.dir[0], Math.max(-0.2, s[1]), c.dir[2], dia); const l = Math.hypot(L.x, L.y, L.z) || 1; L.x /= l; L.y /= l; L.z /= l; if (c.dir[1] <= -0.03) { L.x = d.x; L.y = d.y; L.z = d.z; }
+    this._mojado = (this._mojado || 0) + ((c.lluvia ? 1 : 0) - (this._mojado || 0)) * (c.lluvia ? 0.01 : 0.0015); if (this._t < 0.1) this._mojado = c.lluvia ? 1 : 0;   // la calle se moja rápido y se seca despacio
+    K.set(this._mojado, noche, t, c.lluvia ? 1 : c.nubes); LUZ.rmViento.set(t * 7, t * 3.2, 0, 0);
+    const o = c.dorada || 0, gris = c.lluvia ? 1 : 0; this.sol.intensity = (0.9 + 3.0 * dia) * (1 - 0.5 * gris); this.hemi.intensity = 1.15 - 0.1 * dia + 0.35 * gris; this.sol.color.lerp(this._oro || (this._oro = new THREE.Color('#ffab5e')), 0.6 * o);
+    if (!A.activo) return; A.cielo(cielo, horizonte, gris); const u = A.mat.uniforms;
+    u.uTono2.value.set(1.02 + 0.5 * noche + 0.1 * gris, 0.5 + 0.35 * noche, this._D || 100, c.niebla ? 2.6 : 1 - 0.5 * noche); u.uBalance.value.set(1 + 0.07 * o - 0.02 * noche - 0.03 * gris, 1 - 0.01 * o, 1 - 0.1 * o + 0.05 * noche + 0.04 * gris);
+    u.uRayoC.value.copy(this.sol.color).multiplyScalar(0.13 * dia + 0.05 * noche); A.mAire.uniforms.uAire.value.x = (0.0016 + 0.0022 * o + (c.niebla ? 0.006 : 0) + 0.0012 * gris);
+  }
+  /* la altura del agua más cercana al foco (a menos de 110 m), para que el río refleje la ciudad; null si no hay */
+  _rio(x, zv) {
+    if (this._rioT && this.cuadros - this._rioT < 45) return this._rioY; this._rioT = this.cuadros + 1; let m = 110 * 110, y = null;
+    for (const g of this.mundo.sectores.values()) for (const o of g.children || []) if (o.name === 'agua' && o.geometry) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 2) { const d = (p.getX(i) - x) ** 2 + (p.getZ(i) + zv) ** 2; if (d < m) { m = d; y = p.getY(i); } } }
+    return this._rioY = y;
   }
   /* (5.0) la noche: la hilera de faroles de cada calle (los 110 más cercanos): el charco de luz cálida y el bombillo. Salen
      de las calles de El Metro (VC.near), cada 26 m y a lado y lado, siempre en el mismo sitio */
@@ -140,7 +164,7 @@ export class Mundo3D {
     f.count = n; f.instanceMatrix.needsUpdate = true;
   }
   /* la bruma empieza más allá de lo que se ve alrededor del foco (D: la distancia de la cámara): lo cercano queda nítido */
-  niebla(D, espesa = 0) { const f = this.escena.fog, k = Math.max(0, Math.min(1, espesa)); f.near = D * 1.15 + 160 * (1 - 0.75 * k); f.far = D * 1.15 + 1500 * (1 - 0.7 * k); }
+  niebla(D, espesa = 0) { this._D = D; const f = this.escena.fog, k = Math.max(0, Math.min(1, espesa)); f.near = D * 1.15 + 160 * (1 - 0.75 * k); f.far = D * 1.15 + 1500 * (1 - 0.7 * k); }
   /* el cielo: un degradado del color de arriba al del horizonte, rehecho solo si cambian */
   _cielo(arriba, horizonte) {
     const k = arriba + horizonte; if (this._cieloK === k) return; this._cieloK = k;
@@ -168,8 +192,18 @@ export class Mundo3D {
     this.mundo.actualizar(x, zv, presupuestoMs);
     this._sombraSinTapa(); this.faroles(x, zv, this._noche || 0);
     if (this.mundo.animar) this.mundo.animar(1 / 60);
-    s.target.position.set(x, y, -zv); s.position.set(x - 150, y + 320, -zv - 110); s.target.updateMatrixWorld();
-    this.acabado.dibujar(this.escena, this.camara); this.cuadros++;
+    if (!this.particulas) { s.target.position.set(x, y, -zv); s.position.set(x - 150, y + 320, -zv - 110); s.target.updateMatrixWorld(); this.acabado.dibujar(this.escena, this.camara); this.cuadros++; return; }
+    /* (5.1) la sombra sigue al sol, cubre lo que se ve (más fina de cerca) y se corre por texeles enteros, para que no tiemble */
+    const D = this._D || 100, d = this._dir || (this._dir = new THREE.Vector3(-0.42, 0.85, -0.31)), R = D < 70 ? 90 : D < 150 ? 150 : 260, c = s.shadow.camera; if (c.right !== R) { c.left = c.bottom = -R; c.right = c.top = R; c.updateProjectionMatrix(); }
+    const tx = 2 * R / s.shadow.mapSize.x, X = Math.round(x / tx) * tx, Y = Math.round(y / tx) * tx, Z = Math.round(-zv / tx) * tx; s.target.position.set(X, Y, Z); s.position.set(X + d.x * 420, Y + d.y * 420, Z + d.z * 420); s.target.updateMatrixWorld();
+    const A = this.acabado, j = jugador || [x, y, -zv], rio = A.nivel > 2 && this._mojado < 0.2 ? this._rio(x, zv) : null;
+    this.particulas.paso(x, y, -zv, this.lienzo.height / (2 * Math.tan(this.camara.fov * Math.PI / 360))); if (this.matas) this.matas.poner(this.mundo, x, zv);
+    if (A.activo) {
+      const v = (this._pj || (this._pj = new THREE.Vector3())).set(j[0], j[1] + 1, j[2]).project(this.camara), a = A.mAire.uniforms; a.uAire.value.y = D + 80; a.uAire.value.z = y; a.uNubes.value.set(y + 120, y + 175, Math.max(0, Math.min(1, (D - 230) / 120)) * 0.8, 0);
+      A.mat.uniforms.uBarrido.value.set(v.x * 0.5 + 0.5, v.y * 0.5 + 0.5, Math.min(0.2, 3.2 / D), QUIETO ? 0 : 0.55);
+      A.op = { sol: s, espejo: this._mojado > 0.2 ? y : rio, espejoAlto: this._mojado > 0.2 ? 1.6 : 3 };
+    }
+    A.dibujar(this.escena, this.camara); this.cuadros++;
   }
   /* a cada malla de los sectores que lleva la marca de lo oculto (aTapa), su sombra sin lo oculto. Un sector se arma por partes:
      se vuelve a mirar solo cuando cambia cuántas mallas tiene */

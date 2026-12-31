@@ -19,9 +19,11 @@
     levels() { return []; }, persist() { }, ai() { return null; },
     create(lv, op) {
       const m = /^(ir|probar|rodar):(.+)$/.exec(String(lv || '')) || [0, 'ir', 'San Antonio>Parque Berrío'], k = m[1], [a, b] = m[2].split(k === 'ir' ? '>' : '@'), desde = k === 'ir' ? a : b;
-      const st = Libre.create.call(this, 'lb:' + desde, op || {}); st.mis = { k, n: k === 'ir' ? 0 : +a, hecho: 0, t: 0, h: k === 'ir' ? b : b, x0: st.x, y0: st.y }; const h = this.hub(st.mis.h);
-      if (k === 'ir') { st.mis.d = dist(st.x, st.y, h.x, h.y); st.goal = { x: h.x, y: h.y, title: 'Llega a ' + b, hint: 'A pie, en lo que ruede o en metro' }; } else if (k === 'rodar') st.mis.d = st.mis.n; else st.mis.d = 260; return st;
+      const st = Libre.create.call(this, 'lb:' + desde, op || {}); if (!EM.headless) { const H = Mundo.hour(); if (lv === NIV[0].lv) Mundo.pon(4.55); else if (H < 5 || H > 22.5) Mundo.pon(6.4); } st.mis = { k, n: k === 'ir' ? 0 : +a, hecho: 0, t: 0, h: k === 'ir' ? b : b, x0: st.x, y0: st.y }; const h = this.hub(st.mis.h);
+      if (k === 'ir') { st.mis.d = dist(st.x, st.y, h.x, h.y); if (st.mis.d > 650) this.acerca(st, h, 600); st.goal = { x: h.x, y: h.y, title: 'Llega a ' + b, hint: 'A pie, en lo que ruede o en metro' }; } else if (k === 'rodar') st.mis.d = st.mis.n; else st.mis.d = 260; return st;
     },
+    /* 5.1 · una meta lejana empieza a 600 metros de ella, sobre la calle: el resto del camino ya lo contó la historia */
+    acerca(st, h, R) { const d = st.mis.d, q = VC.despeja(h.x + (st.x - h.x) * R / d, h.y + (st.y - h.y) * R / d, .8, true, 120); st.x = q.x; st.y = q.y; st.h = Math.atan2(h.y - q.y, h.x - q.x); st.mis.x0 = q.x; st.mis.y0 = q.y; st.mis.d = dist(q.x, q.y, h.x, h.y); if (st.cam) { st.cam.x = q.x; st.cam.y = q.y; } },
     step(st, dt) {
       const x = st.x, y = st.y, r = Libre.step.call(this, st, dt), M = st.mis; if (!M || M.fin) return r; M.t += dt; const d = dist(x, y, st.x, st.y);
       if (M.k === 'ir') { if (st.mode !== 'ride' && dist(st.x, st.y, st.goal.x, st.goal.y) < 42) M.fin = 1; } else if (M.k === 'rodar') { if (st.mode === 'veh' && d < 30) M.hecho += d; st.job = null; if (M.hecho >= M.n) M.fin = 1; } else { M.hecho = Object.keys(M.sab || {}).length; const P = st._pc; if (P) st.goal = { x: P.x, y: P.y, title: 'Prueba ' + M.n + (M.n > 1 ? ' sabores distintos' : ' sabor'), hint: M.hecho + ' de ' + M.n + ' · busca el puesto de la estación' }; if (M.hecho >= M.n) M.fin = 1; }
@@ -121,7 +123,7 @@
     const pon = (id, c, t, s, ref, donde, f) => { const b = document.createElement('button'); b.className = 'parada'; b.id = id; b.style.setProperty('--c', c); b.innerHTML = `<i></i><span><b>${t}</b><small>${s}</small></span>`; ref.insertAdjacentElement(donde, b); b.onclick = e => { Snd.init(); Snd.play('tap'); const ms = this.tren(e.currentTarget); setTimeout(f, ms); }; return b; };
     const ca = pon('bCamp', 'var(--lH)', 'La Línea Cien', 'La campaña: cien niveles', play, 'beforebegin', () => K.abrir()); ca.classList.add('principal'); play.classList.remove('principal'); play.querySelector('b').textContent = 'Ciudad Libre';
     const mo = $('#bModos') || play; pon('bRed', 'var(--lK)', 'Tu red', 'Traza rutas y maneja el transporte del valle', mo, 'afterend', () => Menu.go('gestor')); pon('bColec', 'var(--lJ)', 'Colección', 'Cien piezas para tu personaje, tus trenes y tu cabina', $('#bRed'), 'afterend', () => EM.coleccion.abrir());
-    pon('bApoyo', 'var(--lL)', EM.negocio.canal() === 'web' ? 'Apóyanos' : 'Tienda', EM.negocio.canal() === 'web' ? 'Donar, descargar y dónde jugar' : 'Piezas sueltas y versión desbloqueada', $('#bMulti') || play, 'afterend', () => EM.negocio.tienda()); return r;
+    EM.negocio.revisa(); const web = EM.negocio.canal() === 'web', dona = EM.negocio.donar().length; if (EM.negocio.hay()) pon('bApoyo', 'var(--lL)', web ? (dona ? 'Apóyanos' : 'Descargas y más') : 'Tienda', web ? (dona ? 'Donar, descargar y dónde jugar' : 'Llévalo a tu computador y conoce los otros juegos') : 'Piezas sueltas y versión desbloqueada', $('#bMulti') || play, 'afterend', () => EM.negocio.tienda()); return r;
   };
   const cov0 = Menu.cover; Menu.cover = function () { const r = cov0.apply(this, arguments); if (EM.headless) return r; const c = K.s(), s = $('#bCamp small'); if (s) s.textContent = c.sig >= 100 ? 'Historia completa' : c.q ? 'Nivel ' + (c.sig + 1) + ': ' + tx(NIV[c.sig]).t : 'La campaña: cien niveles'; const cr = $('#bCreditos'); void cr; return r; };
 })();

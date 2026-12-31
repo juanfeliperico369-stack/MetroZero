@@ -101,6 +101,9 @@ public class MainActivity extends ComponentActivity {
                 }
             });
 
+    private final ActivityResultLauncher<String> avisosPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), this::diceAvisos);
+
     private final ActivityResultLauncher<Intent> fileChooser =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), this::onFileChosen);
 
@@ -211,6 +214,7 @@ public class MainActivity extends ComponentActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        BolsilloService.para(this);
         if (webView != null) {
             webView.onResume();
             /* 3.10.1 · el guardián del sonido (src/js/00b-sonido-guardian.js) deja seguir lo que sonaba */
@@ -229,6 +233,8 @@ public class MainActivity extends ComponentActivity {
         }
         releaseMulticastLock();
         super.onPause();
+        /* 6.0 · si la persona lo encendió, el turno de bolsillo sigue en los avisos. Un permiso o el lector QR también pausan: ahí no */
+        if (!scanningQr && !pidiendoAvisos && !isChangingConfigurations()) BolsilloService.arranca(this);
     }
 
     @Override
@@ -265,6 +271,24 @@ public class MainActivity extends ComponentActivity {
         } catch (RuntimeException e) {
             Log.w(TAG, "multicast lock", e);
         }
+    }
+
+    // ---------------------------------------------------------------- avisos del turno de bolsillo
+
+    private boolean pidiendoAvisos;
+
+    void pideAvisos() {
+        if (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            diceAvisos(true);
+        } else {
+            pidiendoAvisos = true;
+            avisosPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
+    private void diceAvisos(boolean si) {
+        pidiendoAvisos = false;
+        if (webView != null) webView.evaluateJavascript("typeof window.EMbolsillo==='function'&&window.EMbolsillo(" + si + ")", null);
     }
 
     // ---------------------------------------------------------------- lector QR nativo

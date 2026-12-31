@@ -53,7 +53,7 @@
 | Guía que acompaña y muestra las estaciones | `98h-guia.js`: cuatro guías, rutas por línea, pasaporte | Completado |
 | Historia, arte y cultura de Medellín sin exclusiones | 91 historias en 12 temas (es y en); en las estaciones, al conducir y en la campaña | Completado; los datos por confirmar quedaron con fuente (`docs/FUENTES.md`) |
 | Diseños de la ciudad modernos y más fieles | Fachadas, azoteas, árboles por especie, río y horizonte por zona real | Completado en 2D. En 3D solo cambia la paleta |
-| Muchos idiomas | Doce: la interfaz; la historia, en español e inglés | En proceso: traducir la historia a los otros diez |
+| Muchos idiomas | Español e inglés, completos. Los otros diez están empezados y no se ofrecen hasta terminarlos | En proceso |
 | Unir lo de la otra IA | Unido el 25‑dic | Completado |
 | Todo se vende y todo se gana; 100 anuncios por persona | `98d-negocio.js`, puente nativo listo | Falta conectar las cuentas del titular (`docs/LANZAMIENTO.md` § 3) |
 | Descargas para Windows, Mac y Linux y versión completa | `tools/paquetes.mjs` | Completado. Windows y Mac sin probar en un equipo real |
@@ -88,6 +88,67 @@
 | Una APK y una descarga de computador | 46 MB y 43 MB, con el 3D adentro | Completado |
 | Publicar la 5.0 | 26‑dic, con el visto bueno del autor: PR n.º 42; `el-metro.yml` publica la página y la APK se sube aparte | Completado |
 | Probar en un celular, un Windows y un Mac reales | Aquí se probó en Chromium | No completado |
-| Auditoría total por otra IA | El prompt está en `docs/auditorias/PROMPT-AUDITORIA-TOTAL.md`; deja sus notas en `docs/auditorias/` | Listo para usar |
+| Auditoría total por otra IA | Hecha el 26‑dic; sus notas se aplicaron en la fase G | Completado |
 | Plan de negocios y simulación definitivos | Se hacen con lo que mida la auditoría | No completado |
 | Mudar el proyecto a un repositorio privado | El código, los documentos y la historia pasan al privado; la página, la APK y las descargas siguen públicas | No completado |
+
+## Fase G · La versión definitiva (5.1, pedido del 26‑dic: recursos de render + notas de la auditoría)
+### G1 · Los recursos de render (`src/3d/render3d.js` para la ciudad; `src/js/22-gl.js` para conducir)
+| Recurso pedido | Cómo quedó | Estado |
+|---|---|---|
+| Ruido procedural · geometría procedural | Todas las texturas nacen de ruido al abrir; matas, partículas y edificios se generan por código | Completado |
+| Texturas PBR · normales · rugosidad | Cuatro materiales (asfalto y concreto, ladrillo, teja, follaje) con relieve y brillo propios | Completado |
+| Oclusión ambiental | A media resolución, en esquinas y bajo los árboles | Completado |
+| Sombras direccionales suaves | Siguen al sol y a la luna según la hora; borde blando | Completado |
+| Cielo HDRI y alto contraste panorámico | Panorama propio con sol, luna, estrellas, nubes y la cordillera encendida de noche; alumbra y se refleja | Completado |
+| Reflejos planares | En el río y en los charcos | Completado |
+| Dispersión subsuperficial | Hojas, toldos y piel a contraluz | Completado |
+| Luz de borde (fresnel) · resplandor emisivo | Filo de luz; ventanas y faroles brillan | Completado |
+| Partículas | Lluvia, hojas, polvo, luciérnagas | Completado |
+| Luz y niebla volumétricas · día y noche | Rayos de sol y faroles; neblina de la mañana y de la lluvia | Completado |
+| Nubes volumétricas | Bajas, al alejar la cámara; su sombra corre por el suelo | Completado |
+| Desenfoque de movimiento | Suave; se apaga si el aparato pide menos movimiento | Completado |
+| Cáustica | En el río | Completado |
+| Dispersión atmosférica · ACES · etalonaje | Lejanías azules y tonos de papel y tinta, los mismos en las dos vistas | Completado |
+| Sin perder el arte propio | La tinta sigue encima de todo; la cámara sigue cenital; nada pintado en el suelo | Completado |
+| Celulares modestos | La calidad baja sola por escalones; «Celular modesto» usa el camino de antes | Completado; falta medir en teléfonos reales |
+
+### G2 · Las notas de la auditoría (`docs/auditorias/2026-12-26-auditoria-total/`)
+| Hallazgo | Qué se hizo | Estado |
+|---|---|---|
+| H01, H03, H04 guardado | Copias de la última partida buena, avisos y números corregidos | Completado |
+| H02 llave de desarrollo pública | Ya no publica nada: hay que pedirla a propósito y el flujo no la adjunta. La página usa la llave privada | Completado; el autor guarda los secretos en GitHub |
+| H05 pruebas que pasaban solas | `tools/test-jugar.mjs` (camina, conduce, guarda y vuelve; falla si algo de eso se rompe) y las 12 misiones de la campaña jugadas con joystick; las dos corren al publicar | Completado |
+| H06 la página regala lo que se vende · H07 nombre y marcas | No son cosas del código | Los decide el autor |
+| H08 idiomas a medias | Solo se ofrecen español e inglés; lo avanzado de los otros diez se conserva | Completado |
+| H09 edificio delante de la cámara | La cámara retrocede hasta donde haya calle y sube si está cerca; el techo de la estación se abre sobre tu bus | Completado |
+| H10 tienda vacía · H11 compra editable | No se muestra nada sin conectar; cuando haya tienda, manda ella | Completado; faltan las cuentas |
+| H12 inglés incompleto | 480 frases y todas las fichas de estaciones y líneas (`idiomas_mas.js`) | Completado |
+| H13 a H16 interfaz | Cuatro botones con nombre y «más»; un aviso a la vez; 44 px como mínimo; nada cortado; zoom permitido | Completado |
+| H17 tableros sin explicar | Una línea la primera vez en cada modo | Completado |
+| H18 caminatas largas | Las metas lejanas empiezan a 600 m | Completado |
+| H19, H20 el 3D en equipos flojos | Avisa antes, avisa si va lento y dice cómo volver; explica si falta internet | Completado; falta medir en teléfonos |
+| H21 correo en el historial | No se reescribe la historia (es la prueba de autoría); lo nuevo va sin correo personal | Completado |
+| H22 qué documento manda | `docs/LEEME.md` | Completado |
+| H23 funciones en cadena | Lo de la 5.1 se escribió en los archivos originales. Reescribir lo anterior es un trabajo aparte | No completado |
+| H24 cuatro estilos | Despacho y Alimentadores con montañas, techos y tinta; el 3D y el manejo comparten tonos | En proceso: el corredor conserva su muñeco de bloques |
+| H25, H26, H33 textos · H32 datos de la red | Corregidos | Completado; confirmar con el Metro las paradas de la Línea O y de Metroplús 2 |
+| H27 reloj · H28 verbo · H29 pasajes por adelantar el reloj | Corregidos | Completado |
+| H30 letra grande | Tamaño de letra en Ajustes; por defecto, el del aparato | Completado |
+| H31 daltonismo | Letra en cada punta y trazo propio para cable, tranvía y Metroplús | Completado |
+| H34 documentos | Corregidos | Completado |
+| H35 tarjeta al manejar | En marcha, una línea; el cuento completo, al parar | Completado |
+| Volumen, política de privacidad | En Ajustes; `privacidad.html` | Completado |
+
+## Fase H · La 6.0: el tren de bolsillo y los mandos (pedido del 30‑dic)
+| Pedido | Qué se hizo | Estado |
+|---|---|---|
+| Volver a las referencias y ver partidas reales | `docs/investigacion/2026-12-30-partidas-reales.md`: siete juegos, qué se ve y qué se adaptó | Completado con capturas y cuadros públicos; los videos completos no se pudieron reproducir |
+| Jugar desde la barra de tareas del PC | **Turno de bolsillo**: una franja que queda encima de las otras ventanas, y el lanzador «El Metro en la barra» en la descarga de Windows, Mac y Linux | Completado; falta verlo en un Windows y un Mac reales |
+| Jugar en segundo plano desde los avisos del celular | En Android, `BolsilloService.java`: el tren sigue en los avisos con sus botones, y en Android 16 pide salir como actualización en vivo. En la web y en iPhone, con los controles de música del sistema | Completado y compila; falta verlo en un teléfono real |
+| Mecánicas nuevas y divertidas | Cierre justo, ritmo, vías libres, ocho decisiones a bordo, 24 objetos perdidos que se devuelven caminando, mejoras y seis líneas | Completado |
+| Mandos más detallados, originales e intuitivos | `src/js/98j-mandos.js`: timón con aguja a la meta, palanca de una pieza, botón que cambia de dibujo, rueda de herramientas, control de consola, acomodar mandos y la hoja «Así se maneja» | Completado |
+| Reporte completo y entrega de todo | `docs/REPORTE-EL-METRO-6.0.md` (el PDF con imágenes va en la entrega); APK, computador, tiendas y código | Completado |
+| Publicar | Página y APK 6.0.0 | No completado: espera el sí del autor |
+
+**Pendientes que siguen:** H23 (funciones en cadena), H24 (el muñeco del corredor), los otros diez idiomas, medir el 3D en un celular, y lo que decide el autor (H06, H07, cuentas, secretos de firma, repositorio privado).

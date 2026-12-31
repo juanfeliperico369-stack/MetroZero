@@ -30,7 +30,7 @@ const Menu = EM.menu = {
     const loop = () => {
       if (UI.cur !== 'cover') return; requestAnimationFrame(loop); const h = new Date().getHours(); if (tinta) { if (cv._k0 !== innerWidth + '|' + innerHeight + h) { cv._k0 = innerWidth + '|' + innerHeight + h; pinta(); } } else if (!cv.hidden) Art.cover(g, 320, 200, now(), h < 6 || h >= 19);
       const abierto = serviceOpen(), t = clockStr() + abierto; if (t === last) return; last = t;
-      const el = $('#cvClock'); el.classList.toggle('cerrado', !abierto); el.textContent = abierto ? 'En servicio, ' + clockStr() : 'Cerrado, abre a las ' + abreTxt().replace(' a. m.', '');
+      const el = $('#cvClock'); el.classList.toggle('cerrado', !abierto); el.textContent = abierto ? 'En servicio, ' + clockStr() : 'El Metro real ya cerró: abre a las ' + abreTxt().replace(' a. m.', '');
     };
     loop();
   },
@@ -100,7 +100,7 @@ const Menu = EM.menu = {
       h += '<div class="tramos">' + L.map(l => `<button class="tramo" data-l="${esc(l.id)}"><span class="tx"><b>${esc(l.name)}</b><small>${esc(l.sub || '')}</small></span><span class="badge" style="background:var(--lA)">▶</span></button>`).join('') + '</div>';
     } else if (id === 'conduce' || id === 'volante' || id === 'bus') {
       const byLine = {}; for (const l of L) (byLine[l.line] || (byLine[l.line] = [])).push(l);
-      for (const lid in byLine) { const line = NET.byId[lid]; h += `<h3><span class="badge" style="background:${line.color}">${esc(lid.replace(/^AL-/, ''))}</span> ${esc(line.name)} <small class="pag">${esc(KIND[line.kind].label)} · ${line.km} km${B[lid] ? ' · ✓ ruta abierta' : ''}</small></h3><div class="tramos">`; byLine[lid].forEach(l => { const s = Save.stars(id, l.id); h += `<button class="tramo" data-l="${esc(l.id)}"><span class="tx"><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></span><span class="stars">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></button>`; }); h += '</div>'; }
+      for (const lid in byLine) { const line = NET.byId[lid]; h += `<h3><span class="badge" style="background:${line.color};color:${tinta(line.color)}">${esc(lid.replace(/^AL-/, ''))}</span> ${esc(line.name)} <small class="pag">${esc(KIND[line.kind].label)} · ${line.km} km${B[lid] ? ' · ✓ ruta abierta' : ''}</small></h3><div class="tramos">`; byLine[lid].forEach(l => { const s = Save.stars(id, l.id); h += `<button class="tramo" data-l="${esc(l.id)}"><span class="tx"><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></span><span class="stars">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></button>`; }); h += '</div>'; }
     } else {
       h += '<div class="lv">' + L.map((l, i) => { const s = Save.stars(id, l.id); return `<button class="${s ? 'done' : ''}" data-l="${esc(l.id)}"><b>${i + 1}</b><small>${esc(l.name)}</small><span class="stars">${'★'.repeat(s)}${'☆'.repeat(3 - s)}</span></button>`; }).join('') + '</div>';
     }
@@ -111,9 +111,9 @@ const Menu = EM.menu = {
   settings() {
     const s = Save.d.settings, tg = (k, a, b) => `<div class="tg" data-k="${k}"><button data-v="1" class="${s[k] ? 'on' : ''}">${a}</button><button data-v="0" class="${s[k] ? '' : 'on'}">${b}</button></div>`;
     UI.modal(`<div class="pag">Ajustes</div><h2>Tu cabina</h2><div class="col"><label class="pag">Nombre</label><input id="sName" class="campo" maxlength="16" value="${esc(Save.d.name)}">
-      <div class="pag">Sonido</div>${tg('snd', 'Sí', 'No')}<div class="pag">Música</div>${tg('mus', 'Sí', 'No')}<div class="pag">Vibración</div>${tg('vib', 'Sí', 'No')}<div class="pag">Voz de anuncios (“Próxima estación…”)</div>${tg('voz', 'Sí', 'No')}
+      <div class="pag">Sonido</div>${tg('snd', 'Sí', 'No')}<label class="pag" for="sVol">Volumen</label><input type="range" id="sVol" min="0" max="1" step=".05" value="${s.vol == null ? 1 : +s.vol}"><div class="pag">Música</div>${tg('mus', 'Sí', 'No')}<div class="pag">Vibración</div>${tg('vib', 'Sí', 'No')}<div class="pag">Voz de anuncios (“Próxima estación…”)</div>${tg('voz', 'Sí', 'No')}
       <div class="pag">Cabina del Metro y Tranvía</div>${tg('cabReal', 'Realista (llave y sentido)', 'Rápida (arranca de una)')}
-      
+      <div class="pag">Tamaño de la letra</div><div class="tg" data-fx="letra">${[[0, 'Como el aparato'], [1, 'Normal'], [1.2, 'Grande'], [1.4, 'Muy grande']].map(([v, n]) => `<button data-v="${v}" class="${(+s.letra || 0) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">Reloj del juego (día y noche)</div><div class="tg" data-c>${[['rapido', '×30 (1 min = media hora)'], ['real', 'Hora real'], ['dia', 'Siempre de día'], ['noche', 'Siempre de noche']].map(([k, n]) => `<button data-v="${k}" class="${(s.ciclo || 'rapido') === k ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">Ángulo de la cámara (Ciudad Libre y mapas)</div><div class="tg" data-ang>${VC.ANGULOS.map((A, i) => `<button data-v="${i}" class="${(s.angulo | 0) === i ? 'on' : ''}">${A.n}</button>`).join('')}</div>
       <div class="pag">Calidad gráfica</div><div class="tg" data-q><button data-v="auto" class="${s.q !== 'low' ? 'on' : ''}">Normal</button><button data-v="low" class="${s.q === 'low' ? 'on' : ''}">Celular modesto</button></div>
@@ -124,24 +124,27 @@ const Menu = EM.menu = {
       <div class="pag">🎯 Giro</div><div class="tg" data-fx="giro">${[[.75, 'Suave'], [1, 'Normal'], [1.3, 'Rápido']].map(([v, n]) => `<button data-v="${v}" class="${(s.giro || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">🚗 Velocidad de los vehículos (Ciudad Libre)</div><div class="tg" data-fx="velo">${[[.8, '×0,8'], [1, '×1'], [1.25, '×1,25'], [1.5, '×1,5']].map(([v, n]) => `<button data-v="${v}" class="${(s.velo || 1) === v ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="pag">⏫ Acelerador fijo al subir</div><div class="tg" data-fx="crucero"><button data-v="0" class="${s.crucero ? '' : 'on'}">No</button><button data-v="1" class="${s.crucero ? 'on' : ''}">Sí</button></div>
-      <div class="pag">✨ Gráficos 3D (Motor City 4.9 Realismo)</div><div class="tg" data-fx="realismo"><button data-v="1" class="${s.realismo !== 0 ? 'on' : ''}">Realista (ladrillo, asfalto y tono)</button><button data-v="0" class="${s.realismo === 0 ? 'on' : ''}">Clásico liviano</button></div>
+      <div class="pag">✨ Luz y materiales al conducir</div><div class="tg" data-fx="realismo"><button data-v="1" class="${s.realismo !== 0 ? 'on' : ''}">Completa (nubes, brillo, asfalto mojado)</button><button data-v="0" class="${s.realismo === 0 ? 'on' : ''}">Liviana</button></div>
       <div class="pag">🔠 Tamaño de botones</div><div class="tg" data-fx="uiTam">${EM.iconos ? EM.iconos.TAM.map(([n], i) => `<button data-v="${i}" class="${EM.iconos.tam() === i ? 'on' : ''}">${n}</button>`).join('') : ''}</div>
-      <div class="row" style="margin-top:8px"><button class="btn pri" id="sOk">Listo</button><button class="btn sm gh" id="sReset">Borrar progreso</button></div></div>`);
+      <div class="row" style="margin-top:8px"><button class="btn pri" id="sOk">Listo</button><button class="btn sm gh" id="sReset">Borrar progreso</button>${Save.copiaRota() ? '<button class="btn sm gh" id="sRota">Descargar partida dañada</button>' : ''}</div></div>`);
+    if ($('#sRota')) $('#sRota').onclick = () => Save.bajarRota();
     $$('#mBody .tg[data-k] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.k; s[k] = +b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Snd.apply(); if (k === 'mus') { if (s.mus) Music.play('menu'); } Save.write(); });
     $$('#mBody .tg[data-vl] button').forEach(b => b.onclick = () => { s.vistaL = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-c] button').forEach(b => b.onclick = () => { s.ciclo = b.dataset.v; Mundo.h0 = null; Mundo.t0 = now(); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-ang] button').forEach(b => b.onclick = () => { s.angulo = +b.dataset.v; VC.angulo(s.angulo); $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     $$('#mBody .tg[data-q] button').forEach(b => b.onclick = () => { s.q = b.dataset.v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); Save.write(); });
     /* 3.3 · ⚙ Flexibilidad */
-    $$('#mBody .tg[data-fx] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.fx, v = b.dataset.v; s[k] = k === 'manejo' ? v : k === 'zurdo' || k === 'crucero' ? (v === '1') : +v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); if (k === 'zurdo') document.body.classList.toggle('zurdo', !!s.zurdo); if (k === 'uiTam' && EM.iconos) EM.iconos.ponTam(); Save.write(); });
+    $$('#mBody .tg[data-fx] button').forEach(b => b.onclick = () => { const k = b.parentNode.dataset.fx, v = b.dataset.v; s[k] = k === 'manejo' ? v : k === 'zurdo' || k === 'crucero' ? (v === '1') : +v; $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); if (k === 'zurdo') document.body.classList.toggle('zurdo', !!s.zurdo); if (k === 'uiTam' && EM.iconos) EM.iconos.ponTam(); if (k === 'letra') UI.letra(); Save.write(); });
+    $('#sVol').oninput = e => { s.vol = +e.target.value; Snd.init(); Snd.apply(); }; $('#sVol').onchange = () => { Snd.play('ok'); Save.write(); };
     $('#sOk').onclick = () => { Save.d.name = ($('#sName').value || 'Aprendiz').trim().slice(0, 16); Save.write(); UI.close(); UI.refresh(); };
-    $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.d = newSave(); Save.write(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
+    $('#sReset').onclick = () => { if (confirm('¿Borrar todo el progreso de El Metro en este dispositivo?')) { Save.borrar(); UI.close(); UI.refresh(); UI.toast('Progreso borrado'); } };
   },
   credits() {
-    UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. Se sostiene con anuncios, compras opcionales y donaciones. No es un producto oficial del Metro de Medellín ni de EnCicla.</p>
+    UI.modal(`<h2>El Metro</h2><p class="m">Un juego independiente hecho en Medellín, para todo público. No está afiliado al Metro de Medellín ni a EnCicla, ni cuenta con su respaldo. Los datos de líneas y estaciones vienen de fuentes públicas (diciembre de 2026).</p>
       <h3>Datos del mapa</h3><ul class="m" style="padding-left:18px;margin:0">
         <li>Letra de rótulo, letra de historieta y señales: «El Metro Rótulo», «El Metro Viñeta» y «El Metro Señales», hechas para este juego. Letra de lectura: Alegreya Sans, © The Alegreya Sans Project Authors (Huerta Tipográfica), licencia SIL Open Font 1.1.</li>
         <li>La ciudad en 3D se dibuja con Three.js, © Three.js Authors, licencia MIT, incluido dentro del juego.</li>
+        ${/^https?:$/.test(location.protocol) ? '<li><a href="privacidad.html">Privacidad: el juego no recoge datos personales</a></li>' : '<li>Privacidad: el juego no recoge datos personales. Tu partida se queda en tu aparato.</li>'}
         <li>Calles, río y relieve: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps; relieve SRTM / NASA (AWS Terrain Tiles); mapa base de “Juega EnCicla”.</li>
         <li>Fuente: Portal de Datos Abiertos Subsecretaria de Catastro del Municipio de Medellín, Colombia www.medellin.gov.co/geomedellin (lotes, febrero de 2026; pisos de las construcciones de Popular, El Poblado y Robledo).</li>
         <li>Casas y edificios: huellas de Overture Maps Foundation (© colaboradores de OpenStreetMap, ODbL; Microsoft ML Buildings, ODbL; Google Open Buildings, CC BY 4.0). Pisos oficiales o de OpenStreetMap donde existen; en el resto, estimados por zona. Canchas, piscinas y campus: OpenStreetMap vía Overture.</li>
@@ -155,7 +158,7 @@ const Menu = EM.menu = {
     const run = n => { $('#bRes').textContent = 'Ejecutando…'; setTimeout(() => { const t0 = performance.now(), a = EM.test.selfTest(), b = EM.test.monkey(n, Date.now() & 0xffff); const errs = [...a.errors, ...b.errors, ...EM.errors.slice(-5)]; $('#bRes').innerHTML = `Validación: ${a.errors.length ? '<span class="bad">' + a.errors.length + ' errores</span>' : '<span class="ok">0 errores</span>'} · ${a.warnings.length} avisos<br>${esc(a.stats)}<br>Partidas simuladas: ${b.games} · pasos ${fmt(b.steps)} · <span class="${b.errors.length ? 'bad' : 'ok'}">${b.errors.length} errores</span><br>Victorias del bot: ${b.wins}<br>Tiempo: ${Math.round(performance.now() - t0)} ms` + errs.slice(0, 10).map(x => '<br><span class="bad">• ' + esc(x) + '</span>').join(''); }, 40); };
     $('#bOk').onclick = () => UI.close(); $('#bMore').onclick = () => run(100); run(20);
   },
-  bind() {
+  bind() { UI.letra();
     const viaje = (id, fn) => { $(id).onclick = e => { Snd.init(); Snd.play('tap'); const ms = this.tren(e.currentTarget); setTimeout(fn, ms); }; };
     viaje('#bPlay', () => this.modes()); viaje('#bGuia', () => Guia.open()); viaje('#bStory', () => Story.open()); viaje('#bMulti', () => Multi.open());
     $('#bCfg').onclick = () => { Snd.init(); this.settings(); };

@@ -153,6 +153,17 @@ const VC = EM.vcity = {
     for (let d = 2; d <= R; d += 2) { const n = Math.ceil(d * TAU / 2.5); for (let i = 0; i < n; i++) { const a = i / n * TAU, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d; if (ok(px, py)) return { x: px, y: py }; } }
     return { x, y };
   },
+  /* ¿cae (x, y, z) dentro de la caja de un edificio, tal como se dibuja en la vista de manejo? (la de choque es más ceñida) */
+  enCaja(x, y, r, z) {
+    const a = Math.floor(x / this.R), b = Math.floor(y / this.R), q = this.R * .2, L = [[a, b]]; if (x - a * this.R < q) L.push([a - 1, b]); if ((a + 1) * this.R - x < q) L.push([a + 1, b]); if (y - b * this.R < q) L.push([a, b - 1]); if ((b + 1) * this.R - y < q) L.push([a, b + 1]);
+    for (const [i, j] of L) for (const e of this.region(i, j).bs) { const dx = x - e.x, dy = y - e.y; if (Math.abs(dx) > 90 || Math.abs(dy) > 90) continue; const u = dx * e.ux + dy * e.uy, v = -dx * e.uy + dy * e.ux; if (Math.abs(u) < e.hw + r && Math.abs(v) < e.hd + r && z < MAP.elevM(e.x, e.y) + e.h + 1.5) return true; } return false;
+  },
+  /* 5.1 · la cámara que va detrás de un vehículo sin que un edificio la tape: retrocede desde él hasta donde haya calle y, si queda
+     muy cerca, sube. bk: cuánto quiere ir atrás; up: cuánto sube con el camino libre. Devuelve la posición (z sobre el nivel del mar) */
+  detras(x, y, h, bk, up, zv) {
+    const c = Math.cos(h), s = Math.sin(h); let d = bk; if (this.on) for (let k = 3; k <= bk + 4; k += 1.5) if (this.enCaja(x - c * k, y - s * k, 1.6, zv + 2.5 + up * k / bk) || this.solid(x - c * k, y - s * k, 1)) { d = Math.max(0, k - 5); break; }
+    const cerca = 1 - Math.min(1, d / bk), q = Math.max(d, 5), ex = x - c * q, ey = y - s * q; return { x: ex, y: ey, z: Math.max(zv, MAP.elevM(ex, ey)) + up + cerca * 13 };
+  },
   /* punto libre para una cámara 3D (modo cine o tercera persona): fuera de edificios con margen de 2,4 m, con línea de vista hacia (tx, ty)
      y, si ningún punto cercano está despejado, elevando la cámara por encima del techo del edificio que estorbe */
   camaraLibre(x0, y0, tx, ty, z0) {

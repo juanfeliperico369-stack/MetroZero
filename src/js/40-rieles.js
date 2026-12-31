@@ -188,20 +188,20 @@ function railMode(cfg) {
     },
     draw(g, st, vp) {
       const G = this.geo(st, vp), cs = G.cs, T = cfg.theme, X = x => G.ox + x * cs, Y = y => G.oy + y * cs;
-      g.fillStyle = T.bg; g.fillRect(0, 0, vp.w, vp.h);
+      Art.tablero(g, vp.w, vp.h, X(0), Y(0), cs * st.W, cs * st.H, cfg.alim);
       // retícula de papel / planos
       g.strokeStyle = T.grid; g.lineWidth = 1; g.beginPath(); for (let x = 0; x <= st.W; x++) { g.moveTo(X(x), Y(0)); g.lineTo(X(x), Y(st.H)); } for (let y = 0; y <= st.H; y++) { g.moveTo(X(0), Y(y)); g.lineTo(X(st.W), Y(y)); } g.stroke();
       if (cfg.alim) for (let i = 0; i < st.mask.length; i++) if (!st.mask[i] && h2(i, st.idx, 5) < .5) { const x = i % st.W, y = i / st.W | 0; for (let k = 0; k < 3; k++) Art.building(g, X(x) + cs * (.1 + k * .3), Y(y) + cs * (.75 - h2(i, k, 2) * .45), cs * .25, cs * (.2 + h2(i, k, 2) * .45), i * 3 + k, false, h2(i, k, 7) < .6); }
       const mid = (x, y, d) => d === DN ? [X(x + .5), Y(y)] : d === DE ? [X(x + 1), Y(y + .5)] : d === DS ? [X(x + .5), Y(y + 1)] : [X(x), Y(y + .5)];
       const seg = (x, y, a, b, w, col) => { const p = mid(x, y, a), q = mid(x, y, b), c = [X(x + .5), Y(y + .5)]; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); if (OPP[a] === b) g.lineTo(q[0], q[1]); else g.quadraticCurveTo(c[0], c[1], q[0], q[1]); g.stroke(); };
       g.lineCap = 'round';
-      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < st.mask.length; i++) {
-        const m = st.mask[i]; if (!m) continue; const x = i % st.W, y = i / st.W | 0, b = bitsOf(m), w = pass ? cs * .1 : cs * .3, col = pass ? T.rail2 : T.rail;
+      for (let pass = -1; pass < 2; pass++) { const dur = pass < 0; if (dur && cfg.alim) continue; g.lineCap = dur ? 'butt' : 'round'; g.setLineDash(dur ? [cs * .07, cs * .13] : []); for (let i = 0; i < st.mask.length; i++) {
+        const m = st.mask[i]; if (!m) continue; const x = i % st.W, y = i / st.W | 0, b = bitsOf(m), w = dur ? cs * .5 : pass ? cs * .1 : cs * .3, col = dur ? '#6d4a33' : pass ? T.rail2 : T.rail;
         if (st.kind[i] === 2 || st.kind[i] === 3) { const d = b[0], p = mid(x, y, d); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(X(x + .5), Y(y + .5)); g.lineTo(p[0], p[1]); g.stroke(); continue; }
         if (b.length === 2) seg(x, y, b[0], b[1], w, col);
         else if (b.length === 4) { seg(x, y, DN, DS, w, col); seg(x, y, DE, DW, w, col); }
         else { const sw = st.sw[i]; if (sw && !sw.merge) { for (const o of sw.opts) seg(x, y, sw.trunk, o, w, pass && o !== sw.opts[sw.s] ? T.off : col); } else { const tr = sw ? sw.trunk : b[0]; for (const o of b) if (o !== tr) seg(x, y, o, tr, w, col); } }
-      }
+      } }
       // agujas (círculo con flecha hacia la rama activa)
       for (const i of st.swl) {
         const sw = st.sw[i], x = i % st.W, y = i / st.W | 0, c = [X(x + .5), Y(y + .5)], d = sw.opts[sw.s], [dx, dy] = DXY[d], r = cs * .27;

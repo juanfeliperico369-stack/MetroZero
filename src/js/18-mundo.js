@@ -17,6 +17,8 @@ const Mundo = EM.mundo = {
     if (c === 'real') return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
     return (this.h0 + (now() - this.t0) * 30 / 3600) % 24;
   },
+  /* 5.1 · una escena de la historia puede fijar la hora (solo con el reloj rápido, que es el del juego) */
+  pon(h) { if (((Save.d && Save.d.settings.ciclo) || 'rapido') !== 'rapido') return; this.h0 = h; this.t0 = now(); },
   date() { return new Date(); },
   doy(d = new Date()) { return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); },
   /* ---------- clima ---------- */

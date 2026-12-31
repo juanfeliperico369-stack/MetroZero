@@ -9,8 +9,11 @@ const RedView = EM.red = {
   flota(id) { const r = Save.d.red.lines[id]; return r ? r.f : 1; },
   income() { let h = 0; for (const l of NET.lines) h += (KW[l.kind] || 0) * this.flota(l.id) * 6; return h; },   // pasajes por hora
   collect() {
-    const d = Save.d.red, hrs = clamp((Date.now() - (d.last || Date.now())) / 3600000, 0, 8), earn = Math.floor(this.income() * hrs);
-    d.last = Date.now(); if (earn > 0) { Save.d.wallet += earn; d.pax += earn * 37; Save.write(); UI.toast('Mientras no estabas la red movió ' + fmt(earn * 37) + ' pasajeros: +' + fmt(earn) + ' 🎫'); }
+    /* 5.1 · el reloj del teléfono no fabrica pasajes: «tope» es la hora más tarde que se ha visto (atrasarlo no paga hasta alcanzarla otra
+       vez) y, con el juego abierto, un salto que el cronómetro no vio tampoco cuenta */
+    const d = Save.d.red, t = Date.now(), tope = Math.max(+d.tope || 0, +d.last || 0) || t, R = this._rel || (this._rel = { t, p: performance.now() }), salto = Math.abs((t - R.t) - (performance.now() - R.p)) > 3e5; this._rel = { t, p: performance.now() };
+    const hrs = salto ? 0 : clamp((t - tope) / 3600000, 0, 8), earn = Math.floor(this.income() * hrs);
+    d.last = t; d.tope = Math.max(tope, t); if (earn > 0) { Save.d.wallet += earn; d.pax += earn * 37; Save.write(); UI.toast('Mientras no estabas la red movió ' + fmt(earn * 37) + ' pasajeros: +' + fmt(earn) + ' 🎫'); }
   },
   open() {
     UI.show('red'); this.collect(); const cv = $('#rcv'); fitCanvas(cv);
@@ -21,6 +24,10 @@ const RedView = EM.red = {
       if (k === '_rot') { const c = this.icam; Iso.rot = (Iso.rot + 1) % 4; this.isoKey = ''; this.icam = c; return; } this.on[k] = !this.on[k]; b.classList.toggle('off', !this.on[k]); });
     this.info(); cancelAnimationFrame(this.raf); const loop = () => { if (UI.cur !== 'red') return; this.raf = requestAnimationFrame(loop); this.draw(); }; loop();
   },
+  /* 5.1 · además del color, cada medio tiene su trazo: el cable lleva puntos, el tranvía rayas y el Metroplús rayas largas */
+  trama(g, l, lw) { const D = { cable: [lw * .05, lw * 2.4], tram: [lw * 1.1, lw * 1.5], brt: [lw * 3, lw * 1.6] }[l.kind]; if (!D || (l.status && l.status !== 'operativa')) return; const c0 = g.lineCap; g.setLineDash(D); g.lineCap = l.kind === 'cable' ? 'round' : 'butt'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = Math.max(1, lw * (l.kind === 'cable' ? .62 : .34)); g.stroke(); g.setLineDash([]); g.lineCap = c0; },
+  /* la letra de la línea en cada punta: en blanco o en tinta, según el color, para que siempre se lea */
+  letra(g, x, y, l, r) { const t = l.id.replace(/^ESC13$/, 'EE').replace(/^MP(\d)$/, '$1'); if (t.length > 2) return; g.fillStyle = l.color; g.strokeStyle = '#141018'; g.lineWidth = r * .22; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.stroke(); g.fillStyle = tinta(l.color); g.font = '900 ' + r * 1.25 + 'px Senales, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + r * .06); g.textBaseline = 'alphabetic'; },
   info() { $('#rInfo').textContent = fmt(Save.d.wallet) + ' 🎫 · ' + fmt(this.income()) + '/h'; },
   S(x, y) { const cv = $('#rcv'); return { x: cv.width / 2 + (x - this.cam.x) * this.cam.k, y: cv.height / 2 + (y - this.cam.y) * this.cam.k }; },
   W(sx, sy) { const cv = $('#rcv'); return { x: this.cam.x + (sx - cv.width / 2) / this.cam.k, y: this.cam.y + (sy - cv.height / 2) / this.cam.k }; },
@@ -39,7 +46,7 @@ const RedView = EM.red = {
     for (const l of NET.lines) {   // las líneas sobre el relieve: metro en viaducto, cables por encima de la loma
       if (!this.on[l.kind] || l.kind === 'future') continue; const lift = l.kind === 'cable' ? 35 : l.kind === 'metro' ? 10 : 1; g.beginPath();
       l.P.pts.forEach((p, i) => { const q = S(p.x, p.y, MAP.elevM(p.x, p.y) + lift); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); });
-      g.strokeStyle = 'rgba(15,34,56,.85)'; g.lineWidth = lw + 2 * dpr; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = l.color; g.lineWidth = lw; g.stroke();
+      g.strokeStyle = 'rgba(15,34,56,.85)'; g.lineWidth = lw + 2 * dpr; g.lineJoin = 'round'; g.stroke(); g.strokeStyle = l.color; g.lineWidth = lw; g.stroke(); this.trama(g, l, lw);
     }
     const isoOrd = NET.stations.slice().sort((a, b) => (b === this.sel ? 100 : b.lines.length) - (a === this.sel ? 100 : a.lines.length)), isoBox = [];
     for (const s of isoOrd) {
@@ -65,9 +72,9 @@ const RedView = EM.red = {
     for (const l of NET.lines) {
       if (!this.on[l.kind]) continue; g.setLineDash(l.status && l.status !== 'operativa' ? [lw * 2, lw * 1.5] : []);
       g.strokeStyle = PAL.negro; g.lineWidth = lw + 3 * dpr; g.lineJoin = 'round'; g.beginPath(); l.P.pts.forEach((p, i) => { const s = this.S(p.x, p.y); i ? g.lineTo(s.x, s.y) : g.moveTo(s.x, s.y); }); g.stroke();
-      g.strokeStyle = l.color; g.lineWidth = lw; g.stroke();
+      g.strokeStyle = l.color; g.lineWidth = lw; g.stroke(); this.trama(g, l, lw);
     }
-    g.setLineDash([]);
+    g.setLineDash([]); for (const l of NET.lines) if (this.on[l.kind] && l.kind !== 'feeder') { const P = l.P.pts; for (const p of [P[0], P[P.length - 1]]) { const s = this.S(p.x, p.y); if (s.x > -20 && s.y > -20 && s.x < w + 20 && s.y < h + 20) this.letra(g, s.x, s.y - 13 * dpr, l, 8.5 * dpr); } }
     // vehículos en servicio (ida y vuelta)
     for (const l of NET.lines) {
       if (!this.on[l.kind] || l.kind === 'future') continue; const n = 1 + this.flota(l.id), v = l.kind === 'cable' ? 60 : 160;
@@ -96,7 +103,7 @@ const RedView = EM.red = {
     const fact = NET.fact(s.name), muni = MAP.ready ? MAP.muniAt(s.x, s.y) : '', com = MAP.ready ? MAP.comunaAt(s.x, s.y) : '';
     const drive = s.lines.filter(l => ['metro', 'tram', 'brt', 'feeder'].includes(l.kind));
     el.innerHTML = `<div class="row" style="justify-content:space-between"><div class="pag">${esc(muni)}${com ? ' · ' + esc(com) : ''}</div><button class="btn sm gh" id="rcX">✕</button></div>
-      <h2>${esc(s.name)}</h2><div class="row" style="gap:6px;margin-bottom:8px">${s.lines.map(l => `<span class="badge" style="background:${l.color}">${esc(l.id)}</span><small>${esc(l.name)}</small>`).join(' ')}</div>
+      <h2>${esc(s.name)}</h2><div class="row" style="gap:6px;margin-bottom:8px">${s.lines.map(l => `<span class="badge" style="background:${l.color};color:${tinta(l.color)}">${esc(l.id)}</span><small>${esc(l.name)}</small>`).join(' ')}</div>
       ${fact ? `<p class="m"><b>¿Sabías que…?</b> ${esc(fact)}</p>` : ''}${MAP.ready ? `<p class="m">Altura: ${Math.round(MAP.elevM(s.x, s.y))} m sobre el nivel del mar</p>` : ''}
       <div class="row">${drive.map(l => `<button class="btn sm tin" data-l="${l.id}">▶ Conducir ${esc(l.id)}</button>`).join('')}${s.lines.some(l => l.kind === 'cable') ? '<button class="btn sm mos" id="rcC">Armar cable</button>' : ''}</div>`;
     el.classList.remove('hide'); Save.d.facts[s.name] = 1;
@@ -106,7 +113,7 @@ const RedView = EM.red = {
   },
   flotaCard() {
     const el = $('#rCard'); this.sel = null;
-    const rows = NET.lines.filter(l => l.kind !== 'future').map(l => { const f = this.flota(l.id), cost = 40 * f * f; return `<div class="row" style="justify-content:space-between;border-bottom:2px solid var(--negro);padding:6px 0"><span><span class="badge" style="background:${l.color}">${esc(l.id)}</span> <b>${esc(l.name)}</b><br><small>Flota ${'▮'.repeat(f)}${'▯'.repeat(5 - f)} · ${(KW[l.kind] || 0) * f * 6} 🎫/h</small></span>${f < 5 ? `<button class="btn sm" data-u="${l.id}" ${Save.d.wallet < cost ? 'disabled' : ''}>+1 · ${cost} 🎫</button>` : '<b class="gold">MÁX</b>'}</div>`; }).join('');
+    const rows = NET.lines.filter(l => l.kind !== 'future').map(l => { const f = this.flota(l.id), cost = 40 * f * f; return `<div class="row" style="justify-content:space-between;border-bottom:2px solid var(--negro);padding:6px 0"><span><span class="badge" style="background:${l.color};color:${tinta(l.color)}">${esc(l.id)}</span> <b>${esc(l.name)}</b><br><small>Flota ${'▮'.repeat(f)}${'▯'.repeat(5 - f)} · ${(KW[l.kind] || 0) * f * 6} 🎫/h</small></span>${f < 5 ? `<button class="btn sm" data-u="${l.id}" ${Save.d.wallet < cost ? 'disabled' : ''}>+1 · ${cost} 🎫</button>` : '<b class="gold">MÁX</b>'}</div>`; }).join('');
     el.innerHTML = `<div class="row" style="justify-content:space-between"><div class="pag">Gerencia de la red</div><button class="btn sm gh" id="rcX">✕</button></div><h2>Flota</h2><p class="m">Más vehículos = más pasajeros. La red sigue trabajando mientras no juegas (hasta 8 horas). Tienes <b>${fmt(Save.d.wallet)} 🎫</b>.</p>${rows}`;
     el.classList.remove('hide'); $('#rcX').onclick = () => this.card(null);
     $$('#rCard [data-u]').forEach(b => b.onclick = () => { const id = b.dataset.u, f = this.flota(id), cost = 40 * f * f; if (Save.d.wallet < cost || f >= 5) return; Save.d.wallet -= cost; Save.d.red.lines[id] = { f: f + 1 }; Save.write(); Snd.play('coin'); this.info(); this.flotaCard(); });

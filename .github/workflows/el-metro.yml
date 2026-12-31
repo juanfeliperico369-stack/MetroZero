@@ -40,6 +40,20 @@ jobs:
       - name: Autotest y partidas del bot
         run: node tools/test.mjs 20
 
+      - name: Ninguna partida se pierde
+        run: node tools/test-guardado.mjs
+
+      - name: Se juega con el dedo y se guarda
+        run: node tools/test-jugar.mjs
+
+      - name: Los mandos y el turno de bolsillo
+        run: |
+          node tools/test-bolsillo.mjs
+          node tools/test-mandos.mjs
+
+      - name: La campaña entera, jugada
+        run: node tools/test-campana.mjs
+
       - name: Un solo juego, dos maneras de ver la ciudad
         # por partes: aquí el 3D se dibuja sin tarjeta gráfica, y tres recorridos a la vez ahogan la máquina
         run: |
@@ -71,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           for d in valle 3d edicion-claude descargas; do mkdir -p "pages/$d"; rsync -a --delete "dist/$d/" "pages/$d/"; done
-          cp dist/index.html dist/sw.js dist/manifest.webmanifest dist/server.mjs dist/*.png dist/favicon.svg pages/
+          cp dist/index.html dist/privacidad.html dist/sw.js dist/manifest.webmanifest dist/server.mjs dist/*.png dist/favicon.svg pages/
           test "$(ls pages/valle | wc -l)" -gt 5000
           cmp dist/index.html pages/index.html
           cd pages
