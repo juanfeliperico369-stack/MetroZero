@@ -6,7 +6,7 @@
 - **Peso:** la APK pasa de 46,5 a 6,4 MB; la descarga de computador, de 45,1 a 6,0 MB.
 - **Guardado:** `elmetro.v1`. Sale `settings.mapa`; entra `settings.volumen` (0 si el aparato fue justo). Las partidas con el 3D elegido abren igual.
 - **Probado:** 100 partidas con 0 errores; los 100 niveles ganados por el bot; guardado, juego con el dedo, bolsillo, mandos y el mapa único en cuatro recorridos. Dibujar un cuadro en San Antonio, sin tarjeta gráfica: 24 ms con muros pintados y 63 ms con volumen (medianas de 60 cuadros). Ese dato sirve para comparar, no para un celular.
-- **Sin publicar:** espera el sí del autor.
+- **Publicada** el 31‑dic con el sí del autor (página y APK).
 - **Falta:** medirlo en celulares reales. Aquí no hay tarjeta gráfica, así que no hay cifras de cuadros por segundo.
 
 ## 31-dic-2026 · 6.0.0 (versionCode 56) · El tren de bolsillo y los mandos

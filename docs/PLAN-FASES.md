@@ -161,6 +161,6 @@
 | Técnicas mezcladas con oficio (documentos del autor) | 3D para el espacio, dibujo a mano para suelo y fachadas, vector para rótulos, píxel para los tableros de las estaciones, que dicen de verdad cuánto falta para el tren (`35b-tableros.js`) | Completado |
 | Que funcione en celulares modestos | Tres escalones con la misma identidad: volumen completo, volumen a menos resolución y muros pintados. Baja solo | Completado; falta medirlo en un celular real |
 | Menos ajustes | Salieron cuatro que ya no hacían nada o partían el estilo: mapa, cenital nuevo, pantalla en 3D, y luz y materiales | Completado |
-| Publicar | Página y APK 7.0.0 | No completado: espera el sí del autor |
+| Publicar | Página y APK 7.0.0 (el autor, 31‑dic: «Si») | Completado |
 
 **Retirado, sin borrar:** `src/3d/` y `tools/valle3d.mjs`, `traer-valle.mjs` y `medir-3d.mjs` quedan en el repositorio, fuera del juego.
