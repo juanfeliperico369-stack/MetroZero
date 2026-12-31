@@ -129,6 +129,24 @@ final class AndroidBridge {
         });
     }
 
+    /** El turno de bolsillo: el juego entrega aquí cómo va y, si está encendido, sigue en los avisos al salir. */
+    @JavascriptInterface
+    public void bolsillo(String json) {
+        if (json != null && json.length() < 60000) BolsilloService.guarda(activity, json);
+    }
+
+    /** Cómo va el turno según los avisos: {id, s, fuera} o null. */
+    @JavascriptInterface
+    public String bolsilloEstado() {
+        return BolsilloService.estado(activity);
+    }
+
+    /** Pide permiso para los avisos (Android 13 o más). Responde con window.EMbolsillo(true|false). */
+    @JavascriptInterface
+    public void bolsilloPermiso() {
+        activity.runOnUiThread(activity::pideAvisos);
+    }
+
     /** versionName del APK (p. ej. "0.1.0"). */
     @JavascriptInterface
     public String version() {

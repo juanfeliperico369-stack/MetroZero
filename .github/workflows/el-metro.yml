@@ -46,6 +46,11 @@ jobs:
       - name: Se juega con el dedo y se guarda
         run: node tools/test-jugar.mjs
 
+      - name: Los mandos y el turno de bolsillo
+        run: |
+          node tools/test-bolsillo.mjs
+          node tools/test-mandos.mjs
+
       - name: La campaña entera, jugada
         run: node tools/test-campana.mjs
 

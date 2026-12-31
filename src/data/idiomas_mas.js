@@ -556,4 +556,215 @@ Letra de rótulo, letra de historieta y señales~Sign, comic and signal typeface
 Datos abiertos de la Alcaldía de Medellín~Open data from Medellín City Hall
 Privacidad: el juego no recoge datos personales~Privacy: the game collects no personal data
 Privacidad: el juego no recoge datos personales. Tu partida se queda en tu aparato.~Privacy: the game collects no personal data. Your game stays on your device.
-Un juego independiente hecho en Medellín, para todo público. No está afiliado al Metro de Medellín ni a EnCicla, ni cuenta con su respaldo. Los datos de líneas y estaciones vienen de fuentes públicas (diciembre de 2026).~An independent game made in Medellín, for all ages. It is not affiliated with or endorsed by the Medellín Metro or EnCicla. Line and station data come from public sources (December 2026).`;
+Un juego independiente hecho en Medellín, para todo público. No está afiliado al Metro de Medellín ni a EnCicla, ni cuenta con su respaldo. Los datos de líneas y estaciones vienen de fuentes públicas (diciembre de 2026).~An independent game made in Medellín, for all ages. It is not affiliated with or endorsed by the Medellín Metro or EnCicla. Line and station data come from public sources (December 2026).
+Sombrilla azul~Blue umbrella
+La sombrilla sale conmigo cuando hace sol. Cuando llueve, siempre se me olvida.~The umbrella comes out with me when it is sunny. When it rains, I always forget it.
+Tenía el pasaje de toda la semana. Me tocó pedir prestado hasta para el tinto.~It had my fares for the whole week. I even had to borrow money for coffee.
+Tarjeta Cívica~Cívica card
+Termo de tinto~Coffee flask
+Todavía está tibio. Siéntese, que de aquí salen dos.~It is still warm. Sit down, there is enough here for two.
+Cuaderno de geometría~Geometry notebook
+El examen es mañana y ahí está todo, hasta los dibujos del profesor.~The exam is tomorrow and everything is in there, even my drawings of the teacher.
+Gorra tejida~Knitted hat
+La tejió mi abuela con lo que le sobró de una cobija.~My grandma knitted it with what was left of a blanket.
+Audífonos~Headphones
+Llevaba dos días oyendo la ciudad. No suena mal, pero le falta batería.~I spent two days listening to the city. It sounds fine, but it lacks battery.
+Llavero de silletero~Silletero keyring
+Me abrieron los vecinos. Llevo desde anoche tomando chocolate ajeno.~The neighbours let me in. I have been drinking their hot chocolate since last night.
+Saco de lana~Wool sweater
+En el tren hace frío y afuera calor. Una nunca sabe con qué quedarse.~It is cold on the train and hot outside. You never know what to wear.
+Lonchera de lata~Tin lunchbox
+¿Y el banano? Bueno, no importa. Gracias por traerla.~And the banana? Well, never mind. Thanks for bringing it.
+Gafas de leer~Reading glasses
+Corregí veinte exámenes a ojo. Voy a tener que mirarlos otra vez.~I marked twenty exams by guesswork. I will have to look at them again.
+Ringlete de papel~Paper pinwheel
+¡Todavía gira! Lo hicimos en el parque con mi papá.~It still spins! My dad and I made it in the park.
+Casco de bici~Bike helmet
+Vine caminando con la bici al lado. Sin casco no me monto.~I walked here with my bike beside me. No helmet, no ride.
+Carriel de cuero~Leather carriel
+Tiene doce bolsillos y uno secreto. No lo encontraron, ¿cierto?~It has twelve pockets and a secret one. You did not find it, right?
+Tiple viejo~Old tiple guitar
+Con este tiple enamoré a mi señora. Con otro no me sé la canción.~I won my wife over with this tiple. On any other one I forget the song.
+Sombrero aguadeño~Aguadas straw hat
+Era de mi papá. Lo uso los domingos para que no se ponga triste.~It was my dad's. I wear it on Sundays so it does not get sad.
+Cámara de rollo~Film camera
+Quedan tres fotos. Quédese quieto, que una es para usted.~Three shots left. Hold still, one is for you.
+Ruana de lana~Wool ruana
+Allá arriba amanece haciendo frío. Esta me la hilaron en Santa Elena.~Mornings are cold up there. This one was spun for me in Santa Elena.
+Trompo de madera~Wooden spinning top
+Mi bisabuelo le ganó a todo el barrio con él. Yo voy en la mitad.~My great-grandfather beat the whole neighbourhood with it. I am halfway there.
+Libro de poemas~Book of poems
+Está rayado porque lo leí en turno de noche. Cada raya es una madrugada.~It is full of marks because I read it on night shifts. Each mark is a dawn.
+Cometa de colores~Colourful kite
+Falta cola y sobra viento. ¿Nos ayuda a elevarla?~Not enough tail, plenty of wind. Will you help us fly it?
+Tiquete del primer día~First-day ticket
+Noviembre de 1995. Hice la fila desde las cuatro y me fui de punta a punta sin bajarme.~November 1995. I queued from four in the morning and rode end to end without getting off.
+Silleta pequeña~Small silleta
+Es la primera silleta de la niña. En agosto desfila con ella.~It is our girl's first silleta. She parades with it in August.
+Carta sin abrir~Unopened letter
+La mandó mi hermano desde la terminal hace cuarenta años. Hoy sí la abro.~My brother sent it from the bus terminal forty years ago. Today I open it.
+Reloj de leontina~Pocket watch
+Fue del jefe de la estación del tren viejo. Nunca se atrasó: el que llegaba tarde era yo.~It belonged to the old railway stationmaster. It never ran late: I was the one who did.
+los hermanos Rúa~the Rúa brothers
+la familia Atehortúa~the Atehortúa family
+Llévale esto a los hermanos Rúa~Take this to the Rúa brothers
+Llévale esto a la familia Atehortúa~Take this to the Atehortúa family
+Llévale esto a {}~Take this to {}
+Tu tren está listo~Your train is ready
+Hace la línea solo. Tú cierras las puertas en el momento justo.~It runs the line by itself. You close the doors at just the right moment.
+Empezar el turno~Start the shift
+Ritmo~Rhythm
+Vías libres~Clear tracks
+Turno de bolsillo~Pocket shift
+Un tren que sigue andando mientras haces otra cosa~A train that keeps running while you do something else
+Ponerlo junto a la barra de tareas~Put it by the taskbar
+Usar los controles de música del sistema~Use the system's music controls
+Quitar los controles del sistema~Remove the system controls
+Seguir en los avisos del teléfono~Keep going in phone notifications
+Sigue en los avisos: sí~Keeps going in notifications: yes
+Al salir del juego, el tren queda en tus avisos con sus botones. Se quita desde ahí mismo cuando quieras.~When you leave the game, the train stays in your notifications with its buttons. You can remove it from there any time.
+El tren suena bajito, como una canción, y sus botones salen en los avisos y en la pantalla bloqueada: siguiente cierra las puertas o toma la primera decisión, anterior toma la segunda.~The train plays softly, like a song, and its buttons show up in notifications and on the lock screen: next closes the doors or takes the first choice, previous takes the second.
+La franja queda encima de las otras ventanas. Espacio cierra las puertas.~The strip stays on top of other windows. Space closes the doors.
+Fijar encima~Pin on top
+Dejarla encima de las otras ventanas~Keep it on top of other windows
+Cuando el botón se pone verde ya subió todo el mundo: cierra ahí. Cada cierre justo da ritmo, el ritmo paga más y cada tres seguidos regalan una vía libre. Si no tocas nada, el tren sigue igual, más despacio y sin ritmo. En las horas pico de verdad hay más gente.~When the button turns green, everyone is on board: close then. Each perfect close builds rhythm, rhythm pays more, and every three in a row give you a clear track. If you do nothing, the train still runs, slower and without rhythm. There are more people at real rush hours.
+Mejoras~Upgrades
+Más vagones~More cars
+Caben # personas más~Room for # more people
+Puertas ágiles~Quick doors
+La gente sube antes y el momento justo dura más~People board sooner and the right moment lasts longer
+Andén amplio~Wide platform
+Llega # % más gente a cada estación~#% more people come to each station
+Auxiliar de andén~Platform assistant
+A veces cierra justo por ti, y el turno dura una hora más~Sometimes closes perfectly for you, and the shift lasts an hour longer
+Línea~Line
+Se abre a las # estaciones servidas (llevas #)~Opens at # stations served (you have #)
+Objetos perdidos~Lost property
+# de # encontrados, # devueltos. Cada objeto tiene dueño: llévaselo caminando por la ciudad y tu tren gana más. Hoy va en # % extra.~# of # found, # returned. Every object has an owner: walk it across the city and your train earns more. Currently #% extra.
+# de # encontrados, # devueltos. Cada objeto tiene dueño: llévaselo caminando por la ciudad y tu tren gana más para siempre.~# of # found, # returned. Every object has an owner: walk it across the city and your train earns more forever.
+Sin encontrar~Not found yet
+Suben # de #~Boarding # of #
+Va lleno. Suben # de #~It is full. Boarding # of #
+Quedó en una silla: {}~Left on a seat: {}
+Espera…~Wait…
+¡Cierra ya!~Close now!
+¡Ya!~Now!
+Cierra~Close
+En camino~On the way
+A bordo~On board
+A bordo #/#~On board #/#
+Esperan~Waiting
+Puertas abiertas~Doors open
+Puertas abiertas: {}~Doors open: {}
+Cerrar puertas~Close doors
+Próxima estación~Next station
+Próxima estación: {}~Next station: {}
+Próxima estación: {} · # s~Next station: {} · # s
+Quedó una bolsa en una silla~A bag was left on a seat
+Recogerla~Pick it up
+Avisar por el altavoz~Announce it
+Un músico pregunta si puede tocar~A musician asks to play
+Que toque~Let them play
+Hoy no~Not today
+Va lleno y hace calor~It is packed and hot
+Abrir el aire~Turn on the air
+Ir más rápido~Go faster
+Un niño pregunta cómo se maneja un tren~A child asks how to drive a train
+Explicarle con calma~Explain it calmly
+Saludarlo con el pito~Greet them with the horn
+La próxima estación está repleta~The next station is packed
+Pedir que sigan al fondo~Ask people to move in
+Llamar otro tren~Call another train
+Empieza un aguacero~A downpour begins
+Bajar la velocidad~Slow down
+Seguir igual~Carry on
+Dos amigos se quedaron en estaciones distintas~Two friends got off at different stations
+Esperarlos~Wait for them
+Darles el mensaje~Pass on the message
+Subió un vendedor de solteritas~A solteritas vendor got on
+Recordarle la norma con cariño~Kindly remind them of the rule
+Decirle que lo buscas afuera~Say you will meet them outside
+¡Justo!~Perfect!
+¡Justo! Subieron #~Perfect! # boarded
+De afán: alguien se quedó en el andén~Too soon: someone was left on the platform
+Un poco tarde~A bit late
+Las puertas se cerraron solas~The doors closed by themselves
+El auxiliar cerró justo a tiempo~The assistant closed right on time
+Vía libre hasta la próxima estación~Clear track to the next station
+Apareció esto~Look what turned up
+De vuelta a la vía~Back on track
+El tren está en el patio~The train is in the depot
+Terminó su jornada en {} y te espera.~It finished its day at {} and is waiting for you.
+Salir a la vía~Head out
+Terminar~Finish
+Objeto perdido~Lost item
+Objeto perdido: {}~Lost item: {}
+Objeto raro~Rare item
+Objeto único~Unique item
+Devuelto a {} en {}.~Returned to {} at {}.
+Lo busca {}. Vive cerca de la estación {}.~{} is looking for it. Lives near {} station.
+Lo buscan {}. Viven cerca de la estación {}.~{} are looking for it. They live near {} station.
+Llevárselo~Take it back
+Devuelto: +# pasajes~Returned: +# tickets
+Tu turno de bolsillo dejó {} pasajes~Your pocket shift earned {} tickets
+El navegador no dejó abrir la ventana~The browser blocked the window
+El navegador no dejó encender el sonido~The browser blocked the sound
+Listo. Sal del juego y el tren queda en tus avisos.~Done. Leave the game and the train stays in your notifications.
+Android no dio permiso para los avisos. Se cambia en los ajustes del teléfono.~Android did not allow notifications. You can change it in the phone settings.
+⏭ cierra las puertas~⏭ close the doors
+⏭ vía libre~⏭ clear track
+Mandos~Controls
+Así se maneja~How to play
+Mandos: así se maneja~Controls: how to play
+Con los dedos~Touch
+Con el teclado~Keyboard
+Con un control~Controller
+W A S D o flechas~W A S D or arrows
+Moverse, acelerar y frenar~Move, speed up and brake
+Mayús~Shift
+E o Entrar~E or Enter
+El botón grande~The big button
+Espacio~Space
+Freno de mano, timbre o truco~Handbrake, bell or trick
+La rueda de herramientas~The tool wheel
+El mapa~The map
+Pito~Horn
+Acercar y alejar~Zoom in and out
+Alejar y acercar~Zoom out and in
+P o Esc~P or Esc
++ y −~+ and −
+Timón~Helm
+Arrastra desde cualquier punto de su mitad. Pasa el aro para correr~Drag from anywhere on its half. Go past the ring to run
+Aguja amarilla~Yellow needle
+Señala la meta desde el aro del timón~Points to your goal from the ring
+Botón grande~Big button
+Hace lo que muestra su dibujo: subir, hablar, abordar~Does what its drawing shows: get on, talk, board
+Palanca~Lever
+Arriba acelera, abajo frena. El dedo puede pasar de una punta a la otra~Up speeds up, down brakes. Your finger can slide from one end to the other
+Tócalo, o mantenlo, arrastra hasta una herramienta y suelta~Tap it, or hold, drag to a tool and let go
+Más~More
+La mitad de arriba~The top half
+Arrastra para mirar y pellizca para acercar~Drag to look and pinch to zoom
+Palanca izquierda~Left stick
+Moverse. A fondo, correr~Move. All the way, run
+Gatillos~Triggers
+Derecho acelera, izquierdo frena~Right speeds up, left brakes
+LB y RB~LB and RB
+En los menús~In menus
+La cruceta se mueve, A entra y B vuelve~D-pad moves, A selects and B goes back
+Control conectado~Controller connected
+arrastra~drag
+Elige~Choose
+El mapa del valle~Map of the valley
+Cómo se maneja y dónde va cada cosa~How to play and where each control goes
+Tu turno de bolsillo~Your pocket shift
+mapa~map
+ritmo ×#~speed ×#
+mandos~controls
+bolsillo~pocket
+Acomodar mandos~Arrange controls
+Arrastra cada pieza~Drag each piece
+Tamaño~Size
+Opacidad~Opacity
+Como venía~Reset
+`;
