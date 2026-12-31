@@ -767,4 +767,16 @@ Arrastra cada pieza~Drag each piece
 Tamaño~Size
 Opacidad~Opacity
 Como venía~Reset
+Ya~Now
+📏 Definición al manejar~📏 Sharpness when driving
+📏 Medir mi celular~📏 Test my phone
+Midiendo…~Measuring…
+Unos segundos. No toques la pantalla.~A few seconds. Don't touch the screen.
+📏 Tu celular~📏 Your phone
+Va muy bien~Runs very well
+Va bien~Runs well
+Te dejé la calidad liviana~I set the light quality for you
+# cuadros por segundo~# frames per second
+celular modesto~modest phone
+Es la misma ciudad: con la calidad liviana los muros van pintados. Puedes cambiarla en Ajustes.~It is the same city: on light quality the walls are painted. You can change it in Settings.
 `;

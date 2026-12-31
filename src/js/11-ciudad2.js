@@ -11,8 +11,9 @@
 const VC = EM.vcity = {
   on: false, sw: true, ch: [], cg: new Map(), CG: 160, reg: new Map(), R: 640, ob: .45,
   // niveles de detalle: trozos de 80 m a 4 px/m (pantallas densas, a pie), 160 m a 2 px/m, 640 m a 0,8 px/m y 2,5 km a 0,2 px/m
-  L: [{ i: 0, d: 0, sc: 4, S: 80, max: 44, k: 2.6 }, { i: 1, d: 0, sc: 2, S: 160, max: 32, k: 1.1 }, { i: 2, d: 1, sc: .8, S: 640, max: 14, k: .32 }, { i: 3, d: 2, sc: .2, S: 2560, max: 8, k: 0 }],
-  cache: [new Map(), new Map(), new Map(), new Map()],
+  // 7.0: y de cerca, trozos de 40 m a 8 px/m, para que la calle y los techos no se vean borrosos
+  L: [{ i: 0, d: 0, sc: 8, S: 40, max: 72, k: 5.4 }, { i: 1, d: 0, sc: 4, S: 80, max: 48, k: 2.6 }, { i: 2, d: 0, sc: 2, S: 160, max: 32, k: 1.1 }, { i: 3, d: 1, sc: .8, S: 640, max: 14, k: .32 }, { i: 4, d: 2, sc: .2, S: 2560, max: 8, k: 0 }],
+  cache: [new Map(), new Map(), new Map(), new Map(), new Map()],
   DEFW: { 1: 7, 2: 15, 3: 12, 4: 10, 5: 2.5, 6: 5, 7: 3 },
   /* ---------- carga: cadenas de vía en metros e índice por celdas de 160 m ---------- */
   async init() {
@@ -222,7 +223,7 @@ const VC = EM.vcity = {
     if (!cand.length) return; cand.sort((a, b) => a[3] - b[3]); const [L3, cx, cy] = cand[0], C = this.cache[L3.i]; C.set(cx * 4096 + cy, this.trozo(L3, cx, cy)); while (C.size > L3.max) C.delete(C.keys().next().value);
   },
   /* ---------- dibujo ---------- */
-  pick(k) { const low = Save.d && Save.d.settings && Save.d.settings.q === 'low'; for (const L of this.L) if (k >= L.k * (low ? 1.3 : 1)) return L; return this.L[3]; },
+  pick(k) { const low = Save.d && Save.d.settings && Save.d.settings.q === 'low'; for (const L of this.L) if (k >= L.k * (low ? L.i ? 1.3 : 99 : 1)) return L; return this.L[4]; },
   drawTop(g, W, H, mx, my, k, night = 0) {
     const L = this.pick(k), S = L.S, n = Math.round(S * L.sc), s = k / L.sc, x0 = mx - W / 2 / k, y0 = my - H / 2 / k, x1 = mx + W / 2 / k, y1 = my + H / 2 / k, C = this.cache[L.i];
     g.imageSmoothingEnabled = s < 1.6; MAP._vis = [];
@@ -256,8 +257,8 @@ const VC = EM.vcity = {
     if (L.d < 2 && this.suelosEsp) this.suelosEsp(g, X0, Y0, S + 2 / sc, sc, L.d);
     this.calles(g, X0, Y0, S + 2 / sc, sc, L.d);
     if (L.d < 2 && this.PG) { const I = (x, y) => ({ x, y }); this.puentesDib(g, I, sc, X0, Y0, X0 + S + 2 / sc, Y0 + S + 2 / sc, -1); }
-    if (L.d < 2) this.estructuras(g, X0, Y0, S + 2 / sc, sc, L.d, c);
-    if (L.d < 2 && this.PG) { const I = (x, y) => ({ x, y }); for (const z of [1, 2, 3]) this.puentesDib(g, I, sc, X0, Y0, X0 + S + 2 / sc, Y0 + S + 2 / sc, z); }
+    if (L.d < 2) { const ob = this.ob; if (this._plano) this.ob = 0; try { this.estructuras(g, X0, Y0, S + 2 / sc, sc, L.d, c); } finally { this.ob = ob; } }   // 7.0: en planta (_plano) los techos van sobre su huella; el volumen lo levanta 21z-volumen.js
+    if (L.d < 2 && this.PG && !this._plano) { const I = (x, y) => ({ x, y }); for (const z of [1, 2, 3]) this.puentesDib(g, I, sc, X0, Y0, X0 + S + 2 / sc, Y0 + S + 2 / sc, z); }
     g.setTransform(1, 0, 0, 1, 0, 0);
     return c;
   },
@@ -427,7 +428,7 @@ const VC = EM.vcity = {
     if (lod === 1) this.edifLejos(g, B, ob, cv);   // de lejos: casas en lote por color, edificios uno por uno
     else for (const b of B) { if (b.hito) this.hito(g, b.hito, lod, cv); else this.dibEd(g, b, sc); }
     // copas de los árboles (encima de su sombra; los guayacanes florecen amarillo o rosado)
-    if (this.arboles) this.arboles(g, T, lod); else { const cop = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];   // copas por color, en cuatro pasadas
+    if (this._plano) { /* las copas son geometría */ } else if (this.arboles) this.arboles(g, T, lod); else { const cop = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];   // copas por color, en cuatro pasadas
       for (let q = 0; q < T.length; q += 2) { const A = T[q], i = T[q + 1], x = A[i], y = A[i + 1], r = A[i + 2], fl = A[i + 3], c = fl ? (h2(x | 0, y | 0, 5) < .5 ? 2 : 3) : 1; cop[0].moveTo(x + r, y - 1.6); cop[0].arc(x, y - 1.6, r, 0, TAU); const r2 = r * .74, cx = x - r * .2, cy = y - 1.6 - r * .25; cop[c].moveTo(cx + r2, cy); cop[c].arc(cx, cy, r2, 0, TAU); }
       ['#2f5b2f', '#4f8a45', '#f0c13a', '#e78bb8'].forEach((c, i) => { g.fillStyle = c; g.fill(cop[i]); }); }
     // luces de ventanas para la noche (capa aparte, se arma cuando hace falta)
@@ -457,6 +458,7 @@ const VC = EM.vcity = {
     return (c.lightCv = lc);
   },
   lightsTop(g, night, t) {
+    if (this.vol && this.vol.luces(g, night, t)) return;   // 7.0: con volumen, las ventanas encendidas van en los muros de verdad
     if (night < .25 || !MAP._vis) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = clamp(night * (.85 + .15 * Math.sin(t * 1.7)), 0, 1);
     for (const [c, sx, sy, sw, sh] of MAP._vis) if ((c.lights && c.lights.length) || (c.glow && c.glow.length)) g.drawImage(this.luces(c), 1, 1, c.width - 2, c.height - 2, sx, sy, sw, sh);
     g.restore();

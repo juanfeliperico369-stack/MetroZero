@@ -29,7 +29,7 @@
   const CEN = EM.cenital = {
     activo: false, forzar: null, st: null, M: null, _ojo: null,
     n: { ventanas: 0, relleno: 0, reales: 0, anillo: 0, zocalos: 0, sombras: 0 },
-    encendida() { if (this.forzar != null) return !!this.forzar; if (URL_ON != null) return !!URL_ON; const v = S().cenital; return v == null ? !!PREDETERMINADA : v === 1; },
+    encendida() { if (this.forzar != null) return !!this.forzar; if (URL_ON != null) return !!URL_ON; return !!PREDETERMINADA; },
     /* el piso de la malla cercana en (x, y), exacto (la misma triangulación de 40 m de buildNear), con su pendiente */
     piso(x, y) {
       const W = G3.win; if (!W) return [MAP.elevM(x, y), 0, 0];
@@ -271,17 +271,4 @@
     }
     return parts0.apply(this, arguments);
   };
-
-  /* ---------- Ajustes: 🛰 Cenital nuevo (Ciudad Libre y Bus) ---------- */
-  if (typeof Menu !== 'undefined' && Menu.settings) {
-    const set0 = Menu.settings;
-    Menu.settings = function () {
-      const r = set0.apply(this, arguments), ok = document.getElementById('sOk'); if (!ok || document.getElementById('sCenital')) return r;
-      const s = S(), v = CEN.encendida() ? '1' : '0', d = document.createElement('div');
-      d.innerHTML = `<div class="pag">🛰 Cenital nuevo · Ciudad Libre y Bus</div><div class="tg" id="sCenital">${[['1', 'Encendido'], ['0', 'Apagado']].map(([k, n]) => `<button data-v="${k}" class="${v === k ? 'on' : ''}">${n}</button>`).join('')}</div>`;
-      ok.closest('.row').before(d);
-      for (const b of d.querySelectorAll('#sCenital button')) b.onclick = () => { s.cenital = +b.dataset.v; Save.write(); for (const x of d.querySelectorAll('#sCenital button')) x.classList.toggle('on', x === b); };
-      return r;
-    };
-  }
 })();

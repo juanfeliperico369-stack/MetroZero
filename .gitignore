@@ -40,6 +40,7 @@ motor-valle/geo/__pycache__/
 .run-city/
 # capturas de node tools/test-3d.mjs --capturas
 tools/out-3d/
+tools/out-mapa/
 
 # (15-dic-2026, seguridad) llaves, contraseñas y configuraciones locales: nunca entran al repositorio (SECURITY.md)
 *.jks

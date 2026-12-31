@@ -74,6 +74,7 @@ Object.assign(VC, {
   },
   /* el volumen de cada hito, en su turno del orden de pintura */
   hito(g, H, lod, cv) {
+    if (this._plano && (H.k === 'botero' || H.k === 'luces')) return;   // 7.0: esculturas y postes son geometría
     const ob = this.ob, h = H.h, fino = lod === 0, L = cv.lights || (cv.lights = []), G = cv.glow || (cv.glow = []);
     const contorno = (Q, z) => { g.strokeStyle = 'rgba(20,26,38,.55)'; g.lineWidth = fino ? .32 : .8; g.beginPath(); this.pol(g, Q, z); g.stroke(); };
     switch (H.k) {

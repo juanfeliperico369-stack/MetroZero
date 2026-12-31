@@ -656,17 +656,6 @@ img.sthero,.fiesta-ban,.trcard .in{border-radius:2px;border:2.5px solid var(--ti
 #bModos i:before{content:'▦';font-size:20px}#bGestor i:before,#bRed i:before{content:'🗺';font-size:20px}#bColec i:before,#bCol i:before{content:'🎨';font-size:20px}#bReto i:before{content:'📅';font-size:19px}#bCine i:before{content:'🎬';font-size:19px}#bTienda i:before{content:'🎫';font-size:20px}
 @media (orientation:landscape) and (max-height:520px){#cover .titulo{font-size:min(64px,17vh)}#cover .hero{height:58vh}}
 #bApoyo i:before{content:'🎫';font-size:20px}
-/* 5.0 · CÓMO SE VE LA CIUDAD: el plano o la maqueta (98y-mapa.js), en la portada, en Ajustes y en la Pausa */
-.mapa-el{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mapa-el button{display:flex;align-items:center;gap:9px;min-height:52px;padding:5px 8px 5px 5px;text-align:left;background:var(--pap);color:var(--ti);border:2px solid var(--ti);border-radius:3px;font:inherit;cursor:pointer;opacity:.78}
-.mapa-el svg{flex:none;width:58px;height:38px;border:1.5px solid var(--ti);border-radius:2px;filter:saturate(.45)}
-.mapa-el b{display:block;font:700 17px/1.05 var(--ft,Titulos),sans-serif}.mapa-el small{font-size:12.5px;color:inherit}
-.mapa-el .on{opacity:1;background:var(--mostaza);box-shadow:3px 3px 0 var(--ti)}.mapa-el .on svg{filter:none}
-.mapa-el button:focus-visible{outline:3px solid var(--lA);outline-offset:2px}
-#cvMapa{margin:-4px 0 14px 62px;max-width:330px}#cvMapa .mapa-el button{background:transparent;color:inherit;border-color:currentColor}#cvMapa .mapa-el .on{background:var(--mostaza);color:var(--ti);border-color:var(--ti)}
-#pzMapa{margin-top:12px}
-#tapa3d{position:absolute;inset:0;z-index:31;display:grid;place-content:center;justify-items:center;gap:6px;background:#0f2a45;color:#fdfbf5;font:600 16px Cuerpo,sans-serif}#tapa3d b{font:700 26px Titulos,sans-serif;color:var(--mostaza)}
-
 /* ---------- 5.1 · lo que pidió la auditoría: letra a tu medida, nada de menos de 44 px, nada cortado, un aviso a la vez ---------- */
 :root{--letra:1}
 .scroll,.mbox,#guia,#gmsg .gm,#game .trtalk,#game .jobbar,#gPista{zoom:var(--letra)}

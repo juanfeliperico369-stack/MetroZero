@@ -1,7 +1,7 @@
-# El Metro, un solo juego (5.0): en cada PR a main se construye y se prueba, con la ciudad dibujada y la ciudad en 3D. Un push a
-# main, con las pruebas en verde, publica la página: el juego, su ciudad 3D (valle/), la descarga de computador y las direcciones
+# El Metro, un solo juego y un solo mapa (7.0): en cada PR a main se construye y se prueba. Un push a
+# main, con las pruebas en verde, publica la página: el juego, la descarga de computador y las direcciones
 # viejas (/3d/ y /edicion-claude/), que llevan al juego único. La APK, el documento único y el arte de la página no se tocan.
-# No le pide nada a otro repositorio: la ciudad 3D vive en src/3d.
+# No le pide nada a otro repositorio.
 name: El Metro · probar y publicar
 
 on:
@@ -54,18 +54,15 @@ jobs:
       - name: La campaña entera, jugada
         run: node tools/test-campana.mjs
 
-      - name: Un solo juego, dos maneras de ver la ciudad
-        # por partes: aquí el 3D se dibuja sin tarjeta gráfica, y tres recorridos a la vez ahogan la máquina
-        run: |
-          node tools/test-mapa.mjs --solo=web
-          node tools/test-mapa.mjs --solo=carpeta,sola
+      - name: Un solo mapa, en todos los modos
+        run: node tools/test-mapa.mjs
 
       - name: Si falló, lo que se veía
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: capturas
-          path: tools/out-3d/
+          path: tools/out-mapa/
           if-no-files-found: ignore
 
       - name: La descarga de computador
@@ -84,9 +81,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for d in valle 3d edicion-claude descargas; do mkdir -p "pages/$d"; rsync -a --delete "dist/$d/" "pages/$d/"; done
+          for d in 3d edicion-claude descargas; do mkdir -p "pages/$d"; rsync -a --delete "dist/$d/" "pages/$d/"; done
           cp dist/index.html dist/privacidad.html dist/sw.js dist/manifest.webmanifest dist/server.mjs dist/*.png dist/favicon.svg pages/
-          test "$(ls pages/valle | wc -l)" -gt 5000
+          rm -rf pages/valle   # 7.0: el segundo mapa se retiró
           cmp dist/index.html pages/index.html
           cd pages
           git config user.name 'github-actions[bot]'

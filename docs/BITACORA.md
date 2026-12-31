@@ -1,11 +1,20 @@
 # Bitácora · El Metro
 
+## 31-dic-2026 · 7.0.0 (versionCode 57) · Un solo mapa y un solo estilo
+- **Pedido:** «Unifica el mapa y estilos», con dos documentos sobre videojuegos híbridos.
+- **Hecho:** la ciudad dibujada ganó volumen de verdad y es la única, también al manejar; se retiraron el selector, el segundo mapa y Three.js; tableros con el próximo tren en las estaciones; cuatro ajustes menos. Detalle: `docs/PLAN-FASES.md`, fase I, y Biblia § 15.
+- **Peso:** la APK pasa de 46,5 a 6,4 MB; la descarga de computador, de 45,1 a 6,0 MB.
+- **Guardado:** `elmetro.v1`. Sale `settings.mapa`; entra `settings.volumen` (0 si el aparato fue justo). Las partidas con el 3D elegido abren igual.
+- **Probado:** 100 partidas con 0 errores; los 100 niveles ganados por el bot; guardado, juego con el dedo, bolsillo, mandos y el mapa único en cuatro recorridos. Dibujar un cuadro en San Antonio, sin tarjeta gráfica: 24 ms con muros pintados y 63 ms con volumen (medianas de 60 cuadros). Ese dato sirve para comparar, no para un celular.
+- **Sin publicar:** espera el sí del autor.
+- **Falta:** medirlo en celulares reales. Aquí no hay tarjeta gráfica, así que no hay cifras de cuadros por segundo.
+
 ## 31-dic-2026 · 6.0.0 (versionCode 56) · El tren de bolsillo y los mandos
 - **Pedido:** volver a las referencias mirando partidas reales, mandos más detallados e intuitivos, mecánicas nuevas como jugar desde la barra de tareas del PC o desde los avisos del celular, reporte completo y entrega de todo.
 - **Hecho:** Turno de bolsillo (pantalla, franja para el computador, controles de música del sistema y servicio nativo de avisos en Android), 24 objetos perdidos que se devuelven en la ciudad, mandos nuevos con rueda, control de consola y «Acomodar mandos». Detalle: `docs/PLAN-FASES.md`, fase H.
 - **Arreglos de paso:** el tema del juego borraba el estilo de la franja al arrancar; con el juego en segundo plano, la página escribía encima de lo decidido en los avisos.
 - **Guardado:** `elmetro.v1`, con `bols` y `settings.mando` nuevos, y el turno en marcha aparte en `elmetro.bolsillo`.
-- **Sin publicar:** espera el sí del autor.
+- **Publicada** el 31‑dic (página y APK).
 - **Falta:** verlo en un teléfono, un Windows y un Mac reales.
 
 ## 29-dic-2026 · 5.1.0 (versionCode 55) · La definitiva (sección de El Metro)

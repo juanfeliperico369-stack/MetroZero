@@ -89,7 +89,7 @@ const CableViaje = EM.modes.cableviaje = {
       if (st.storm && (st.t % 7) < .15) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(0, 0, W, H); }
       if (st.view === 'cab') { g.strokeStyle = '#141414'; g.lineWidth = Math.min(W, H) * .05; g.strokeRect(0, 0, W, H); g.fillStyle = 'rgba(20,20,20,.9)'; g.fillRect(0, H * .82, W, H * .18); }
     } else if (st.view === 'top') {
-      if (G3.cv) G3.show(false); const c = this.cabin(st), k = Math.min(W, H) / 380; g.fillStyle = PAL.noche; g.fillRect(0, 0, W, H); if (MAP.ready) MAP.drawTop(g, W, H, c.x, c.y, k);
+      if (G3.cv) G3.show(false); const c = this.cabin(st), k = Math.min(W, H) / 380; g.fillStyle = PAL.noche; g.fillRect(0, 0, W, H); if (MAP.ready) VC.vol.plano(g, W, H, c.x, c.y, k, W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W));
       const S = (x, y) => ({ x: W / 2 + (x - c.x) * k, y: H / 2 + (y - c.y) * k }); g.strokeStyle = PAL.negro; g.lineWidth = 3; g.beginPath(); C.pts.forEach((p, i) => { const q = S(p.x, p.y); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.stroke();
       for (const p of C.pts) { const q = S(p.x, p.y); g.fillStyle = p.st ? col : '#9aa0a6'; g.fillRect(q.x - (p.st ? 9 : 4), q.y - (p.st ? 6 : 4), p.st ? 18 : 8, p.st ? 12 : 8); }
       Art.cabin(g, W / 2, H / 2, 3, col);

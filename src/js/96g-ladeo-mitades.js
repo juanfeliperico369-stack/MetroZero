@@ -247,28 +247,4 @@
   }
 
   /* Ajustes → ⚙ Flexibilidad: opción «✂ Pantalla en 3D» */
-  if (typeof Menu !== 'undefined' && Menu.settings && !Menu._conPantalla3d) {
-    Menu._conPantalla3d = 1;
-    const set0 = Menu.settings;
-    Menu.settings = function () {
-      const r = set0.apply(this, arguments);
-      const mBody = document.getElementById('mBody');
-      if (!mBody || document.getElementById('sPant3d')) return r;
-      const zurdoTg = mBody.querySelector('.tg[data-fx="zurdo"]');
-      const ancla = zurdoTg || mBody.querySelector('.tg[data-fx="uiTam"]');
-      if (!ancla) return r;
-      const s = Save.d.settings, cur = s.pantalla === 'clasica' ? 'clasica' : 'mitades';
-      const wrap = document.createElement('div');
-      wrap.innerHTML = `<div class="pag">✂ Pantalla en 3D (Ciudad Libre)</div><div class="tg" id="sPant3d"><button data-v="mitades" class="${cur === 'mitades' ? 'on' : ''}">En mitades: arriba cámara, abajo manejo</button><button data-v="clasica" class="${cur === 'clasica' ? 'on' : ''}">Clásica: joystick amplio</button></div>`;
-      ancla.after(wrap);
-      for (const b of wrap.querySelectorAll('#sPant3d button')) {
-        b.onclick = () => {
-          s.pantalla = b.dataset.v === 'clasica' ? 'clasica' : 'mitades';
-          MT.aplicarClase(); Save.write();
-          for (const x of wrap.querySelectorAll('#sPant3d button')) x.classList.toggle('on', x === b);
-        };
-      }
-      return r;
-    };
-  }
 })();

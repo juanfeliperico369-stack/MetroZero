@@ -261,7 +261,7 @@ const Carrera = EM.modes.carrera = {
       if (st.primera && EM.taller) EM.taller.primera(g, this.V(st).mesh, W, H, (st.cx - st.c) * .22 + (st.y > 0 ? -.04 : 0));
     } else {
       if (typeof G3 !== 'undefined' && G3.cv) G3.show(false); const k = 4 * (W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W)), mx = p.x, my = p.y, S = (x, y) => ({ x: W / 2 + (x - mx) * k, y: H * .62 + (y - my) * k });
-      g.fillStyle = '#3a6b45'; g.fillRect(0, 0, W, H); if (MAP.ready) MAP.drawTop(g, W, H, mx, my - (H * .12) / k, k);
+      g.fillStyle = '#3a6b45'; g.fillRect(0, 0, W, H); if (MAP.ready) VC.vol.plano(g, W, H, mx, my - (H * .12) / k, k, W / Math.max(1, ($('#gcv') || { clientWidth: W }).clientWidth || W));
       // franja verde de la ciclovía en 2D
       const l = NET.byId[st.line]; g.strokeStyle = 'rgba(89,171,66,.55)'; g.lineWidth = (st.ancho === 2 ? 5.2 : 8.2) * k; g.beginPath();
       for (let s = Math.max(0, st.s - 10); s <= Math.min(l.P.len, st.s + 80); s += 6) { const q = S(NET.at(l.P, s, st.off).x, NET.at(l.P, s, st.off).y); s <= Math.max(0, st.s - 10) ? g.moveTo(q.x, q.y) : g.lineTo(q.x, q.y); } g.stroke();
