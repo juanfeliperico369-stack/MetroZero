@@ -1,5 +1,5 @@
 /* El Metro · service worker: guarda el juego para abrir sin internet, y cada parte de la ciudad 3D donde ya se jugó */
-const CACHE = 'el-metro-v5.0.0-97eb8d06', VALLE = 'el-metro-valle-c4fc20b48b01', FILES = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon.svg"];
+const CACHE = 'el-metro-v6.0.0-727e186b', VALLE = 'el-metro-valle-c4fc20b48b01', FILES = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon-32.png","favicon.svg"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => /^el-metro-(v|valle-|3d-|ec-)/.test(k) && k !== CACHE && k !== VALLE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
