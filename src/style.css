@@ -720,7 +720,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--lA)}
 html.franja,html.franja body{height:100%;margin:0;background:#141018;overflow:hidden}html.franja #boT{height:100%}
 .bt-p.chico{height:100%;border:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,33%);grid-template-rows:minmax(0,1fr) auto;border-radius:0}.chico .bt-c{grid-row:1/3;height:100%;min-height:0}.chico .bt-m{padding:8px 10px 2px;min-height:0;align-items:flex-start}.chico .bt-tx b{font-size:17px}.chico .bt-tx small{font-size:13px}.chico .bt-f span:first-child{width:44px}.chico .bt-b{flex-direction:column;gap:5px;padding:4px 8px 8px}.chico .bt-b .btn{min-height:44px;flex:0 0 auto;font-size:15px;padding:6px 10px}
 @media (max-width:430px){.bt-p.chico{grid-template-columns:1fr;grid-template-rows:minmax(70px,1fr) auto auto}.chico .bt-c{grid-row:auto}.chico .bt-b{flex-direction:row}.chico .bt-b .btn{flex:1}}
-.chico{position:relative}.bt-pin{position:absolute;left:8px;top:8px;min-height:34px;padding:4px 12px;background:#fff7e2;color:#141018;border:2.5px solid #141018;border-radius:3px;font:700 13px/1 Cuerpo,Senales,sans-serif;opacity:.85}
+.bt-p.chico{position:relative}.bt-pin{position:absolute;left:8px;top:8px;min-height:34px;padding:4px 12px;background:#fff7e2;color:#141018;border:2.5px solid #141018;border-radius:3px;font:700 13px/1 Cuerpo,Senales,sans-serif;opacity:.85}
 
 /* ---------- los mandos (6.0): timón, palanca, botón y rueda ---------- */
 #game.enlibre .lbmini{left:auto;right:9px;bottom:auto;top:calc(60px + var(--sat));width:92px;height:92px;transform:none}
@@ -747,3 +747,4 @@ body.zurdo #game .lbbtns.mando{direction:rtl}body.zurdo #game .lbbtns.mando .abt
 #game.acom .joy,#game.acom .lbbtns,#game.acom #lbView{outline:3px dashed #F6C538;outline-offset:3px;opacity:var(--mo,1)!important}
 @media (orientation:landscape) and (max-height:540px){#game.enlibre #lbView{top:calc(56px + var(--sat));right:112px;flex-direction:row}#game.enlibre .jobbar{right:auto;max-width:44vw}#game.enlibre .actbar{left:150px;right:250px;bottom:12px}.ac-p{top:calc(52px + var(--sat))}}
 #game.enlibre #guiaB{bottom:calc(252px + var(--sab))}@media (orientation:landscape) and (max-height:540px){#game.enlibre #guiaB{left:150px;bottom:84px}}
+.chico .bt-tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chico .bt-tx{min-width:0;flex:1}

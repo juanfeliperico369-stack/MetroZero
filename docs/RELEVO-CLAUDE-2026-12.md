@@ -1,16 +1,17 @@
-# Relevo · El Metro (al día: 29‑dic‑2026, 5.1.0)
+# Relevo · El Metro (al día: 31‑dic‑2026, 6.0.0)
 
-> **Sección cerrada el 29‑dic por pedido del autor.** Sigue la IA central: `docs/entregas/2026-12-29/ENTREGA-EL-METRO-5.1.0.md`.
->
-> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fase G. Qué documento manda: `docs/LEEME.md`.
+> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fase H. Qué documento manda: `docs/LEEME.md`. El juego entero: `docs/REPORTE-EL-METRO-6.0.md`.
 
-- **Qué hay:** un solo juego (5.1.0, versionCode 55), con la ciudad dibujada o en 3D. Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`.
-- **El aspecto 3D:** `src/3d/render3d.js` (materiales, cielo, agua, partículas y acabado) y `mundo3d.js` (hora, clima, sombras). `src/3d/valle/` no se edita a mano. Para conducir: los programas `FS` y `SFS` de `src/js/22-gl.js`.
-- **Pruebas:** `test.mjs 100` · `test-campana.mjs` (se puede partir: `1 50` y `51 100`) · `test-guardado.mjs` · `test-jugar.mjs` · `test-mapa.mjs --solo=web` y `--solo=carpeta,sola` · `comentarios-tragados.mjs`.
+- **Quién sigue:** la IA central del proyecto (el autor, 30‑dic). Las secciones de apoyo están cerradas.
+- **Qué hay:** un solo juego (6.0.0, versionCode 56). Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`. **Publicado hoy: la 5.0.0.**
+- **Turno de bolsillo:** reglas en `98i-bolsillo-nucleo.js` y `BolsilloNucleo.java`. **Van iguales: si cambias una, cambia la otra** y corre `test-bolsillo.mjs` (necesita `javac`). Dibujo en `98i1`, pantalla y ventanas en `98i2`, avisos de Android en `BolsilloService.java`. Mientras vive en los avisos manda el servicio: `B.afuera` detiene la página.
+- **Mandos:** `98j-mandos.js`. Los botones de siempre (`#lbUp`, `#lbFoto`…) siguen en la página: la rueda solo los toca. Para añadir una herramienta se pone en `cosas()`.
+- **El aspecto 3D:** `src/3d/render3d.js` y `mundo3d.js`. `src/3d/valle/` no se edita a mano. Para conducir: los programas `FS` y `SFS` de `src/js/22-gl.js`.
+- **Pruebas:** `test.mjs 100` · `test-campana.mjs` · `test-guardado.mjs` · `test-jugar.mjs` · `test-bolsillo.mjs` · `test-mandos.mjs` · `test-mapa.mjs --solo=web` y `--solo=carpeta,sola` · `comentarios-tragados.mjs`. No recompilar mientras corren.
 - **Textos nuevos:** en español en el código, y su inglés en `src/data/idiomas_mas.js` («#» es una cifra; «{}», cualquier texto).
-- **Reglas que no cambian:** commits sin rastro de IA; `elmetro.v1` no se rompe; nunca llaves ni datos personales; cámara cenital y nada pintado en el suelo; no se añaden funciones reemplazadas en cadena: se edita el archivo original.
-- **Queda para el autor:** qué se vende y qué se regala (H06), el nombre (H07), cuentas de tiendas, anuncios y donaciones, secretos de firma en GitHub, y probar en aparatos reales.
-- **Queda para la siguiente sesión:** la mudanza a un repositorio privado (cuando el autor lo confirme), el muñeco del corredor, los otros diez idiomas y ordenar las funciones en cadena (H23).
+- **Reglas que no cambian:** commits sin rastro de IA; `elmetro.v1` no se rompe; nunca llaves ni datos personales; cámara cenital y nada pintado en el suelo.
+- **Queda para el autor:** el sí para publicar, qué se vende y qué se regala (H06), el nombre (H07), cuentas de tiendas, anuncios y donaciones, secretos de firma en GitHub, y probar en aparatos reales.
+- **Queda para la siguiente sesión:** lo que el autor vea en aparatos reales, el repositorio privado (cuando lo confirme), el muñeco del corredor, los otros diez idiomas y ordenar las funciones en cadena (H23).
 
 ---
 

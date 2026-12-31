@@ -22,7 +22,7 @@
     tramos(l) { const T = []; for (let i = 1; i < l.st.length; i++) T.push(clamp(Math.round((14000 + Math.abs(l.st[i].s - l.st[i - 1].s) * 11) / 100) * 100, 15000, 46000)); return T; },
     est(i) { return this.line().st[clamp(i, 0, this.line().st.length - 1)].name; },
     lee() { let q = null; try { q = JSON.parse(localStorage.getItem(KB)); } catch (e) { /* sin turno */ } if (!q || !NET.byId[q.L] || !Array.isArray(q.S) || q.S.length !== this.N || !q.S.every(Number.isSafeInteger)) return false; const T = this.tramos(NET.byId[q.L]); if (q.S[1] < 0 || q.S[1] > T.length || (q.S[3] === 0 && (q.S[1] + q.S[2] < 0 || q.S[1] + q.S[2] > T.length))) return false; this.LN = q.L; this.id = +q.id || 0; this.S = q.S; this.T = T; return true; },
-    guarda() { try { localStorage.setItem(KB, JSON.stringify({ v: 1, L: this.LN, id: this.id, S: this.S })); } catch (e) { /* sin espacio */ } this.aNativo(); },
+    guarda() { if (this.afuera) return; try { localStorage.setItem(KB, JSON.stringify({ v: 1, L: this.LN, id: this.id, S: this.S })); } catch (e) { /* sin espacio */ } this.aNativo(); },
     /* pone las mejoras y lo que ya se tiene en el turno */
     ajusta() { const b = this.s(), S = this.S; if (!S || FR) return; for (let i = 0; i < 4; i++) S[17 + i] = b.niv[i]; S[16] = b.ten; S[21] = this.extra(); },
     extra() { const b = this.s(); return P2(b.dev & 0xfff) * 2 + P2(b.dev >> 12 & 0xff) * 3 + P2(b.dev >> 20) * 5; },
@@ -34,7 +34,7 @@
       if (nu) for (let i = 0; i < 24; i++) if (nu >> i & 1) UI.toast(tr('Objeto perdido: ' + this.OBJ[i][0])); if (aviso && g > 0) UI.toast('Tu turno de bolsillo dejó ' + fmt(g) + ' pasajes'); return g;
     },
     /* al día; devuelve true si cambió algo que se ve */
-    tic(t = Date.now()) { const S = this.S; if (!S) return false; const a = S[3] + ':' + S[1] + ':' + S[4]; this.avanza(S, this.T, t); if (a === S[3] + ':' + S[1] + ':' + S[4]) return false; this.cobra(); this.guarda(); this.sistema(); return true; },
+    tic(t = Date.now()) { const S = this.S; if (!S || this.afuera) return false; const a = S[3] + ':' + S[1] + ':' + S[4]; this.avanza(S, this.T, t); if (a === S[3] + ':' + S[1] + ':' + S[4]) return false; this.cobra(); this.guarda(); this.sistema(); return true; },
     toca(a) {
       Snd.init(); if (!this.S) { this.empieza(); Snd.play('bell'); this.sistema(); return; } const r = this.accion(this.S, this.T, Date.now(), a); if (!r) return;
       Snd.play({ 1: 'star', 2: 'door', 3: 'warn', 6: 'whoosh', 7: 'coin', 8: 'ok', 9: 'bell' }[r] || 'tap'); vib(r === 1 ? 35 : 14); this.cobra(); this.guarda(); this.sistema();
@@ -44,9 +44,9 @@
       const S = this.S; if (!S) return { t: 'Tu tren está listo', d: 'Hace la línea solo. Tú cierras las puertas en el momento justo.', a: 'Empezar el turno', b: '', c: '', k: 0 };
       const x = t - S[4], fal = Math.max(0, Math.ceil((S[4] + S[5] - t) / 1000)); if (S[3] === 2) return { t: 'El tren está en el patio', d: 'Terminó su jornada en ' + this.est(S[1]) + ' y te espera.', a: 'Salir a la vía', b: '', c: '', k: 0 };
       if (S[3] === 1) { const q = this.sube(S), z = this.ancho(S), cab = Math.min(S[7], this.cupo(S) - S[6]), y = x >= q ? cab : Math.min(cab, Math.floor(S[7] * x / q)); return { t: this.est(S[1]), d: S[27] === 7 && x < 4000 ? 'Quedó en una silla: ' + this.OBJ[S[28]][0] : S[7] > cab && x >= q ? 'Va lleno. Suben ' + y + ' de ' + S[7] : 'Suben ' + y + ' de ' + S[7], a: x < q ? 'Espera…' : x <= q + z ? '¡Cierra ya!' : 'Cierra', b: '', c: x < q ? 'antes' : x <= q + z ? 'ya' : 'tarde', k: clamp(x / S[5], 0, 1), z: [q / S[5], (q + z) / S[5]] }; }
-      const sig = this.est(S[1] + S[2]), k = clamp(x / Math.max(1, S[5]), 0, 1); if (S[13]) { const e = this.EVT[S[13] - 1]; return { t: e[0], d: 'Próxima estación: ' + sig + ' · ' + fal + ' s', a: e[1], b: e[2], c: 'ev', k }; }
+      const sig = this.est(S[1] + S[2]), k = clamp(x / Math.max(1, S[5]), 0, 1); if (S[13]) { const e = this.EVT[S[13] - 1]; return { t: e[0], d: fal + ' s · Próxima estación: ' + sig, a: e[1], b: e[2], c: 'ev', k }; }
       const y = S[28], R = { 1: '¡Justo! Subieron ' + y, 2: 'De afán: alguien se quedó en el andén', 3: 'Un poco tarde', 4: 'Las puertas se cerraron solas', 5: 'El auxiliar cerró justo a tiempo', 6: 'Vía libre hasta la próxima estación', 7: 'Apareció esto: ' + (this.OBJ[y] || [''])[0], 8: 'Listo', 9: 'De vuelta a la vía' }[S[27]] || '';
-      return { t: 'Próxima estación: ' + sig, d: (R ? tr(R) + ' · ' : '') + fal + ' s', a: S[9] ? 'Vía libre' : '', b: '', c: 'va', k };
+      return { t: 'Próxima estación: ' + sig, d: fal + ' s' + (R ? ' · ' + tr(R) : ''), a: S[9] ? 'Vía libre' : '', b: '', c: 'va', k };
     },
     /* ---------- el tablero: el mismo en la pantalla, en la franja y en la ventana ---------- */
     tablero(doc, host, chico) {
@@ -126,9 +126,11 @@
   addEventListener('keydown', e => { if ((UI.cur === 'bols' && $('#modal').hidden && !/^(BUTTON|INPUT|SELECT|A)$/.test(e.target.tagName)) || FR) B.tecla(e); });
   addEventListener('storage', e => { if (e.key === KB && B.S) { const a = B.id; if (B.lee()) { if (a !== B.id) B.V_ = {}; B.cobra(); } } });
   const alDia = () => { if (!EM.ready || !Save.d) return; if (B.lee() || B.S) { B.deNativo(); B.tic(); B.cobra(document.visibilityState === 'visible'); B.guarda(); B.sistema(); } if (UI.cur === 'bols') B.repinta(); };
-  addEventListener('app:sigue', alDia); document.addEventListener('visibilitychange', () => { if (B.S) { B.tic(); B.sistema(); } });
+  /* mientras el turno vive en los avisos de Android, manda el servicio: aquí no se avanza ni se escribe */
+  addEventListener('app:pausa', () => { if (B.S && B.s().av && window.AndroidBridge && AndroidBridge.bolsillo) { B.tic(); B.guarda(); B.afuera = true; } });
+  addEventListener('app:sigue', () => { B.afuera = false; alDia(); }); document.addEventListener('visibilitychange', () => { if (B.S) { B.tic(); B.sistema(); } });
   setInterval(() => { if (EM.ready && B.S) B.tic(); if (EM.ready && UI.cur === 'cover' && B.S) { const s = $('#bBols small'), D = B.dice(); if (s) s.textContent = D.c && D.c !== 'ev' && D.c !== 'va' ? 'Puertas abiertas: ' + D.t : D.t; } }, 1000);
   /* la franja sola: los lanzadores del paquete para computador la abren con ?franja=1. No escribe la partida: solo el turno */
   if (FR) { document.documentElement.classList.add('franja'); Save.write = () => { }; }
-  const t = setInterval(() => { if (!EM.ready) return; clearInterval(t); if (!FR) { alDia(); return; } if (EM.idioma) EM.idioma.pon(Save.d.lang || ''); if (!B.lee()) { B.LN = B.s().L; B.empieza(B.s().L); } document.body.innerHTML = '<div id="boT"></div>'; UI.cur = 'franja'; B.tablero(document, $('#boT'), true); const w = Math.min(820, screen.availWidth - 20); try { resizeTo(w, 200 + outerHeight - innerHeight - 24); moveTo((screen.availLeft || 0) + screen.availWidth - w - 6, (screen.availTop || 0) + screen.availHeight - outerHeight); } catch (e) { /* el navegador decide */ } }, 60);
+  const t = setInterval(() => { if (!EM.ready) return; clearInterval(t); if (!FR) { alDia(); return; } if (EM.idioma) EM.idioma.pon(Save.d.lang || ''); if (!B.lee()) { B.LN = B.s().L; B.empieza(B.s().L); } document.documentElement.classList.add('franja'); /* el tema la borra al arrancar */ document.body.innerHTML = '<div id="boT"></div>'; UI.cur = 'franja'; B.tablero(document, $('#boT'), true); const w = Math.min(820, screen.availWidth - 20); try { resizeTo(w, 200 + outerHeight - innerHeight - 24); moveTo((screen.availLeft || 0) + screen.availWidth - w - 6, (screen.availTop || 0) + screen.availHeight - outerHeight); } catch (e) { /* el navegador decide */ } }, 60);
 })();

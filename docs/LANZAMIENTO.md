@@ -38,6 +38,7 @@
 El juego llama a cinco funciones y no cobra ni muestra precios mientras no existan: `tienda()`, `comprar(sku)`, `restaurar()`, `anuncio()` y `abrir(url)`. Responden con `EMcompra(sku, ok)` y `EManuncio(ok)`. Están descritas al comienzo de `src/js/98d-negocio.js`.
 
 1. **Play Console:** crear la aplicación `co.metrozero.elmetro`, subir el paquete y crear un producto por pieza y el de la versión desbloqueada, con los mismos nombres que usa el juego.
+   - **Servicio en primer plano (desde la 6.0):** Play pide declarar el tipo «uso especial» en *Contenido de la aplicación*. Texto para pegar: «El jugador enciende un turno de tren y lo maneja con los botones del aviso: cierra las puertas y decide en cada estación. Empieza solo si él lo activa, no usa internet y se apaga desde el mismo aviso». Play también pide un video corto donde se vea.
 2. **Compras:** añadir la biblioteca de pagos en `android/app/build.gradle.kts` y completar `tienda()` en `AndroidBridge.java`.
 3. **Anuncios:** cuenta de AdMob con contenido para familias; el anuncio se pide solo al terminar un nivel.
 4. **Declaraciones:** sin recolección de datos propia; si hay anuncios, se declara lo que recoge AdMob y se actualiza la política de privacidad (`src/paginas/privacidad.html`, publicada como `privacidad.html`).

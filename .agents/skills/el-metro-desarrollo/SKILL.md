@@ -267,3 +267,9 @@ node tools/todo.mjs                  # COMPILA TODO: dist/EL-METRO-TODO.md (docu
 - El tamaño del HTML importa. Desde v1.2.0 pesa unos 8 MB: 4,5 MB son las casas y edificios reales (`src/data/edificios.js`) y 0,5 MB el arte. El arte nuevo va en WebP pequeño o SVG minificado, dentro de `src/data/arte.js`. Antes de sumar datos, mide qué flujo pesa más (posiciones, medidas, ángulos, polígonos).
 - Lo que el bot no ve (tarjetas, diálogos, portada) se revisa con capturas: en v0.6.0 un comentario anuló una línea y solo se notó en la captura.
 - El mapa cenital: mide las vías **con las de su mismo tipo** (en los datos, autopista, avenida y viaducto vienen pegados) y revisa el banco de sitios reales (Niquía, Acevedo, San Antonio, Parque Berrío, Santo Domingo, Poblado, Industriales, Floresta) a k = 2,1, 1 y 0,42.
+
+## Desde la 6.0
+- **Turno de bolsillo:** las reglas están dos veces, `src/js/98i-bolsillo-nucleo.js` y `BolsilloNucleo.java`. Se cambian juntas y se comprueban con `node tools/test-bolsillo.mjs`. Solo enteros y la hora: nada de decimales, azar del sistema ni pantalla.
+- **Mandos:** `src/js/98j-mandos.js`. Los botones de Ciudad Libre siguen en la página y la rueda los toca; una herramienta nueva se agrega en `cosas()`. Prueba: `node tools/test-mandos.mjs`.
+- **La franja (`?franja=1`)** no escribe la partida. El tema del juego reescribe las clases de `<html>`: lo que dependa de una clase ahí se pone después de arrancar.
+- **Avisos de Android:** con el juego en segundo plano manda `BolsilloService`; la página no avanza ni guarda (`Bols.afuera`).

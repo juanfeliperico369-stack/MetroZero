@@ -1,5 +1,13 @@
 # Bitácora · El Metro
 
+## 31-dic-2026 · 6.0.0 (versionCode 56) · El tren de bolsillo y los mandos
+- **Pedido:** volver a las referencias mirando partidas reales, mandos más detallados e intuitivos, mecánicas nuevas como jugar desde la barra de tareas del PC o desde los avisos del celular, reporte completo y entrega de todo.
+- **Hecho:** Turno de bolsillo (pantalla, franja para el computador, controles de música del sistema y servicio nativo de avisos en Android), 24 objetos perdidos que se devuelven en la ciudad, mandos nuevos con rueda, control de consola y «Acomodar mandos». Detalle: `docs/PLAN-FASES.md`, fase H.
+- **Arreglos de paso:** el tema del juego borraba el estilo de la franja al arrancar; con el juego en segundo plano, la página escribía encima de lo decidido en los avisos.
+- **Guardado:** `elmetro.v1`, con `bols` y `settings.mando` nuevos, y el turno en marcha aparte en `elmetro.bolsillo`.
+- **Sin publicar:** espera el sí del autor.
+- **Falta:** verlo en un teléfono, un Windows y un Mac reales.
+
 ## 29-dic-2026 · 5.1.0 (versionCode 55) · La definitiva (sección de El Metro)
 - **Pedido:** llevar al 3D una lista de recursos de render sin perder el arte propio, aplicar las notas de la auditoría y dejar el juego definitivo.
 - **Hecho:** materiales, luz, clima, cielo, agua, nubes, partículas y tonos en la ciudad 3D y al conducir; cámara de manejo que no se mete en edificios; 30 de los 35 hallazgos resueltos en el código (los demás: H06 y H07 son del autor, H23 y H24 quedan abiertos en parte, H21 no se toca). Detalle en `docs/PLAN-FASES.md`, fase G.
