@@ -682,7 +682,8 @@ img.sthero,.fiesta-ban,.trcard .in{border-radius:2px;border:2.5px solid var(--ti
 input[type=range]{width:100%;height:44px;accent-color:var(--lA)}
 .camui button,.campanel button{min-width:44px;min-height:44px}
 .actbar{flex-wrap:wrap}
-.actbar button{min-height:46px;white-space:normal;text-align:center;line-height:1.05;font-size:11.5px;text-overflow:clip;padding:4px 5px;overflow-wrap:anywhere}
+.actbar button{min-height:46px;white-space:normal;text-align:center;line-height:1.05;font-size:11.5px;text-overflow:clip;padding:4px 5px;overflow-wrap:normal;min-width:min-content}
+.actbar:has(button:nth-child(3)) button{flex-direction:column;gap:2px}
 @media (max-width:350px){.actbar{right:146px}.actbar button{flex:1 1 100%;min-height:44px}}
 /* un aviso a la vez: la charla manda, luego el guía, luego la barra y el letrero del lugar */
 #game:has(.trtalk:not(.hide)) #guia,#game:has(.trtalk:not(.hide)) .actbar,#game:has(#guia:not([hidden])) .actbar,#game:has(#guia:not([hidden])) .lugar,#game:has(#gPista) #guia{display:none!important}
@@ -726,7 +727,7 @@ html.franja,html.franja body{height:100%;margin:0;background:#141018;overflow:hi
 .mando.rueda .abtn.pu{grid-row:1/4;border-radius:35px 35px 10px 10px;width:auto;height:auto}.mando.rueda .abtn.pd{border-radius:10px 10px 35px 35px}
 .mando .abtn.hb{grid-row:1/3;grid-column:3}.mando .abtn.cru{grid-row:1/3;grid-column:2}.mando .abtn.cru small{font-size:12.5px}
 body.zurdo #game .lbbtns.mando{direction:rtl}body.zurdo #game .lbbtns.mando .abtn{direction:ltr}
-#game.enlibre .actbar{bottom:calc(178px + var(--sab))}#game.enlibre #guia.enlibre{bottom:calc(180px + var(--sab))}
+#game.enlibre .actbar{bottom:calc(178px + var(--sab))}@media (max-width:460px){#game.enlibre .actbar{right:76px}body.zurdo #game.enlibre .actbar{left:76px;right:10px}}#game.enlibre #guia.enlibre{bottom:calc(180px + var(--sab))}
 #rueda{position:absolute;inset:0;z-index:30;background:rgba(20,16,24,.55);animation:ruE .14s ease-out}@keyframes ruE{from{opacity:0;scale:1.06}}
 .ru-l{position:absolute;left:50%;top:50%;width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;border:11px solid #F6C538;outline:3.5px solid #141018;box-shadow:inset 0 0 0 3.5px #141018;box-sizing:border-box}
 .ru-c{position:absolute;left:50%;top:50%;width:calc(var(--r)*1.36);translate:-50% -50%;text-align:center;color:#fff7e2;pointer-events:none}.ru-c b{display:block;font:400 27px/1 Titulos,Senales,sans-serif;text-transform:uppercase}.ru-c small{display:block;font:600 14px/1.2 Cuerpo,Senales,sans-serif;margin-top:5px;color:#ffe9a8}
