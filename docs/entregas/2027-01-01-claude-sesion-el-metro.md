@@ -7,9 +7,9 @@
 | Qué | Estado |
 |---|---|
 | Versión publicada | **7.0.0** (versionCode 57), página y APK, con el sí del autor |
-| `main` | `b830de92` (PR #46). Antes, la 6.0.0: `da0d9948` (PR #45) |
+| Código en `main` | `b830de92` (PR #46). Antes, la 6.0.0: `da0d9948` (PR #45) |
 | `gh-pages` | `7ada2a3` la página, `075fa51` la APK |
-| Rama de esta sesión | `claude/dazzling-heisenberg-k1rjyd`. **Le faltan por unir a `main` solo documentos:** el reporte al día con la 7.0.0 y esta entrega. No hay PR abierto |
+| Rama de esta sesión | `claude/dazzling-heisenberg-k1rjyd`. Todo está en `main`: los últimos documentos (el reporte al día y esta entrega) entraron con un PR aparte, con el sí del autor |
 | Huellas (SHA‑256) | `index.html` `cab9b1f8af3c…` · APK `d89a66105476…` · certificado de firma `baed8c06…` |
 
 La APK no sale de `main`: se construye aparte con la llave privada del autor y se sube a `gh-pages`.
