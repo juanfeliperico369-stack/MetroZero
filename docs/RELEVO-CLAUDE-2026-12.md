@@ -1,6 +1,6 @@
 # Relevo · El Metro (al día: 31‑dic‑2026, 7.0.0)
 
-> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fases H e I. Qué documento manda: `docs/LEEME.md`. El juego entero: `docs/REPORTE-EL-METRO-6.0.md`.
+> **Empieza aquí.** Lo de más abajo (15‑dic) es historia donde choque con esto. El estado de cada pedido: `docs/PLAN-FASES.md`, fases H e I. Qué documento manda: `docs/LEEME.md`. El juego entero: `docs/REPORTE-EL-METRO.md`.
 
 - **Quién sigue:** la IA central del proyecto (el autor, 30‑dic). Las secciones de apoyo están cerradas.
 - **Qué hay:** un solo juego y un solo mapa (7.0.0, versionCode 57). Rama `claude/dazzling-heisenberg-k1rjyd`; se une a `main` con PR y solo con el sí del autor; `el-metro.yml` publica la página. La APK se construye aparte con la llave privada del autor y se sube a `gh-pages`. **Publicado: la 7.0.0** (página y APK).

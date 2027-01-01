@@ -103,7 +103,10 @@ Antes de trabajar, sigue el **PROTOCOLO PARA TODA IA** (`arte/PROTOCOLO-IA.md`, 
 | `18-mundo.js` | Reloj del juego, clima y fechas de Medellín |
 | `19-atlas.js` | `Atlas`: arte de las IA (`src/data/arte.js`) con respaldo procedural: `has`, `url`, `img`, `tag`, `ico`, `retrato`, `fiesta`, `check` |
 | `20-art.js` / `21-sprites.js` | Paleta `PAL` y sprites procedurales |
-| `22-gl.js` | Motor 3D WebGL1 propio `G3` |
+| `21z-volumen.js` (7.0) | **El mapa único:** `VC.vol` levanta muros, techos, hitos y árboles sobre la ciudad pintada (WebGL 2). Lo que va en alto se ubica con `VC.sube`; una vista nueva desde arriba usa `VC.vol.plano`. Reglas de estilo: Biblia, § 15 |
+| `97g-una-ciudad.js` (7.0) | La misma ciudad, suelo y tinta en los modos de manejo |
+| `35b-tableros.js` (7.0) | Tableros de píxel con el próximo tren |
+| `22-gl.js` | Motor 3D propio `G3` (WebGL 2, con respaldo en WebGL 1) |
 | `23-lado.js` | Panorámica lateral por capas |
 | `24-iso.js` | Maqueta 2:1: el valle en proyección dimétrica, dibujado por columnas con búfer de altura (`Iso.render`, `Iso.P`, `Iso.Pi`, `Iso.rot`) |
 | `25-game.js` | Bucle de juego, HUD, pausa, `Game.freeze()`. Desde 1.3.0: los modos con `substeps` avanzan el tiempo real en pasos de 1/30 s con su `escala` (ritmo), la calidad automática baja o sube la densidad de píxeles según el tiempo de cuadro y los modos con `camara: {}` reciben `CamUI` |
@@ -212,7 +215,7 @@ Datos en `src/data/`:
 - **Una versión «pintada» de un tipo de vehículo es `Object.create(V)` con su propio `col`.** Hereda lo demás, así sigue cualquier ajuste de velocidad. Se guarda por objeto en un `WeakMap`.
 
 ### Reglas aprendidas (ciudad viva, 3.6.0)
-- **Antes de subir la calidad 3D, mide** con `node tools/medir-3d.mjs`: vértices y llamadas por cuadro, y cuadros por segundo por escalón.
+- **Antes de subir la calidad 3D, mide**: vértices y llamadas por cuadro, y cuadros por segundo por escalón.
 - **Geometría de todo el valle = recorte por celdas** (`MBC` en `22-gl.js`).
 - **El regulador `EM.rendimiento` manda en el 3D:** `G3.simple` apaga el realismo y `G3.liviano` arma la ciudad cercana como en «Celular modesto».
 - **Auditoría de jugabilidad en el repositorio** (`node tools/auditoria-jugabilidad.mjs [modos] [carpeta]`): todo modo debe avanzar con ▲ y con ritmo 1,0.
