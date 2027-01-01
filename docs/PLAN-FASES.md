@@ -148,7 +148,7 @@
 | Jugar en segundo plano desde los avisos del celular | En Android, `BolsilloService.java`: el tren sigue en los avisos con sus botones, y en Android 16 pide salir como actualización en vivo. En la web y en iPhone, con los controles de música del sistema | Completado y compila; falta verlo en un teléfono real |
 | Mecánicas nuevas y divertidas | Cierre justo, ritmo, vías libres, ocho decisiones a bordo, 24 objetos perdidos que se devuelven caminando, mejoras y seis líneas | Completado |
 | Mandos más detallados, originales e intuitivos | `src/js/98j-mandos.js`: timón con aguja a la meta, palanca de una pieza, botón que cambia de dibujo, rueda de herramientas, control de consola, acomodar mandos y la hoja «Así se maneja» | Completado |
-| Reporte completo y entrega de todo | `docs/REPORTE-EL-METRO-6.0.md` (el PDF con imágenes va en la entrega); APK, computador, tiendas y código | Completado |
+| Reporte completo y entrega de todo | `docs/REPORTE-EL-METRO.md` (el PDF con imágenes va en la entrega); APK, computador, tiendas y código | Completado |
 | Publicar | Página y APK 6.0.0 (el autor, 31‑dic: «Si fue») | Completado |
 
 **Pendientes que siguen:** H23 (funciones en cadena), H24 (el muñeco del corredor), los otros diez idiomas, medir el 3D en un celular, y lo que decide el autor (H06, H07, cuentas, secretos de firma, repositorio privado).

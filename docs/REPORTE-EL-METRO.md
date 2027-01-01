@@ -1,6 +1,6 @@
 # El Metro · Reporte completo del videojuego
 
-Versión 6.0.0 · 31 de diciembre de 2026
+Versión 7.0.0 · publicada el 31 de diciembre de 2026
 
 ## 1. En una página
 El Metro es un juego familiar sobre Medellín y su transporte. Se maneja el metro, el tranvía, los buses y los cables; se recorre el valle a pie o en bici; se organiza la red; y se vive una historia de cien niveles. Funciona sin internet y sin cuentas.
@@ -10,12 +10,21 @@ El Metro es un juego familiar sobre Medellín y su transporte. Se maneja el metr
 | La red | 31 líneas y 159 estaciones, con datos públicos |
 | Maneras de jugar | 14 modos y el turno de bolsillo |
 | La historia | La Línea Cien: 10 temporadas, 100 niveles, tres finales |
-| La ciudad | Dibujada a tinta o en 3D, con cámara cenital; se cambia sin salir de la partida |
+| La ciudad | Un solo mapa dibujado a tinta, con volumen de verdad y cámara cenital |
 | Dónde corre | Navegador, Android 7 o más, Windows, Mac y Linux |
 | Idiomas | Español e inglés |
 | Lo que pide | Nada: ni registro, ni datos, ni conexión |
 
-## 2. Lo nuevo de la 6.0
+## 2. Lo nuevo de la 7.0: un solo mapa
+
+Antes había que escoger entre la ciudad dibujada y la ciudad en 3D. Ahora es una sola: el dibujo es la piel y el volumen es el cuerpo.
+- **Los edificios se levantan.** Muros, tejados, árboles y lugares conocidos tienen altura, y se abren al pasar por encima. Las fachadas están pintadas a mano, por tipo de edificio.
+- **El mismo estilo en todas partes.** Ciudad Libre, metro, tranvía, buses y ciclovía comparten edificios, árboles, suelo, luz y tinta. De noche, las mismas ventanas encendidas. El cable visto de lado conserva su dibujo de siempre.
+- **Tableros en las estaciones.** Un letrero de píxel dice cuánto falta de verdad para el próximo tren.
+- **Pesa mucho menos.** La app de Android pasó de 46,5 a 6,4 MB, y la descarga de computador, de 45,1 a 6,0 MB.
+- **Se acomoda al celular.** Si el aparato va justo, baja la resolución y, en último caso, pinta los muros. La partida no cambia.
+
+## 3. El turno de bolsillo y los mandos (6.0)
 
 ### El turno de bolsillo
 
@@ -43,7 +52,7 @@ Un tren que sigue su línea mientras haces otra cosa. Se juega con un toque.
 - **A tu medida.** «Acomodar mandos» deja mover cada pieza, agrandarla o aclararla. También hay modo zurdo.
 - **Control de consola y teclado** en todos los modos y menús. La hoja «Así se maneja» lo explica en una pantalla.
 
-## 3. Todos los modos
+## 4. Todos los modos
 
 | Modo | Qué se hace | Niveles |
 |---|---|---|
@@ -51,7 +60,7 @@ Un tren que sigue su línea mientras haces otra cosa. Se juega con un toque.
 | La Línea Cien | La historia: decisiones, viñetas y cinemáticas | 100 |
 | Metro | Conducir el tren, parar en la marca y manejar las puertas | 38 |
 | Tranvía de Ayacucho | Por la calle, con campana y peatones | 6 |
-| Al volante | Metroplús y alimentadores desde la cabina, en 3D | 31 |
+| Al volante | Metroplús y alimentadores desde la cabina | 31 |
 | Bus | Los mismos recorridos, vistos desde arriba | 34 |
 | Metroplús | Dar el verde en los cruces | 8 |
 | Alimentadores | Llevar cada barrio a su estación | 9 |
@@ -65,13 +74,13 @@ Un tren que sigue su línea mientras haces otra cosa. Se juega con un toque.
 
 También se juega de a dos en el mismo celular o entre varios aparatos en la misma red.
 
-## 4. La historia
+## 5. La historia
 
 Rosalba conduce trenes desde hace años y está por jubilarse. Tú llegas como turista o como persona de acá, y eso cambia lo que te cuentan. A lo largo de diez temporadas aprendes el oficio, conoces la loma, sostienes la red en un aguacero y decides qué hacer con la Línea Cien. Hay tres finales. El texto completo está en `HISTORIA-PARA-LEER.md`.
 
 **Las temporadas:** El mapa al revés · Aprendiz de cabina · La loma · Calle viva · El Puesto de Control · El recorte · Aguacero · La red de los otros · La noche sin trenes · La Línea Cien.
 
-## 5. Lo que se consigue jugando
+## 6. Lo que se consigue jugando
 - **Pasajes:** la moneda del juego. Se ganan en todos los modos y no caducan.
 - **Colección:** cien piezas en trece familias (ropa, pinturas, libreas, bocinas, marcos y más), una por cada nivel de la historia.
 - **Logros:** 25, con medalla.
@@ -80,25 +89,25 @@ Rosalba conduce trenes desde hace años y está por jubilarse. Tú llegas como t
 - **Calendario:** Feria de las Flores, Velitas, Novena, Alumbrados y Ciclovía, en su fecha.
 - **Reto del día** con racha, y fantasmas para competir contra tu propia marca.
 
-## 6. Cómo se ve y cómo suena
-Tinta gruesa, color un poco corrido y trama de puntos, como un afiche de imprenta popular. Las letras de rótulo y de historieta son propias. Los colores de las líneas son los de siempre. Los dibujos del juego se hacen con código en el aparato, y los sonidos y la música también. En 3D hay sol, luna, lluvia, reflejos y niebla, siempre con la tinta encima.
+## 7. Cómo se ve y cómo suena
+Tinta gruesa, color un poco corrido y trama de puntos, como un afiche de imprenta popular. Las letras de rótulo y de historieta son propias. Los colores de las líneas son los de siempre. Los dibujos del juego se hacen con código en el aparato, y los sonidos y la música también. Hay sol, noche, lluvia y niebla, siempre con la tinta encima.
 
-## 7. Para que lo juegue cualquiera
+## 8. Para que lo juegue cualquiera
 - Botones de 44 puntos como mínimo, letra ajustable y modo zurdo.
 - Cada línea se distingue por letra y trazo, no solo por color.
 - Se puede bajar el movimiento, el volumen y la calidad gráfica.
 - Todo público: sin violencia, sin apuestas y sin datos personales.
 
-## 8. Por dentro
+## 9. Por dentro
 | Parte | Cómo es |
 |---|---|
-| El juego | Un solo archivo HTML, sin internet. La única pieza ajena es Three.js (licencia MIT), ya incluida |
-| La ciudad en 3D | Sus sectores van en la carpeta `valle/`, al lado |
+| El juego | Un solo archivo HTML, sin internet y sin librerías ajenas |
+| La ciudad | El mapa dibujado pone el suelo y las fachadas; la tarjeta gráfica del aparato les da volumen |
 | La app de Android | Lleva el mismo juego adentro. El turno en los avisos y el lector QR son nativos |
 | La partida | Se guarda en el aparato, con copias de respaldo, y se puede exportar |
 | Las reglas del turno | Iguales en el juego y en Android, comparadas por una prueba automática |
 
-## 9. Qué se probó
+## 10. Qué se probó
 | Prueba | Resultado |
 |---|---|
 | 100 partidas jugadas por un robot en todos los modos | 0 errores |
@@ -107,19 +116,18 @@ Tinta gruesa, color un poco corrido y trama de puntos, como un afiche de imprent
 | Jugar con el dedo: caminar, subir, manejar, guardar y volver | Bien |
 | Timón, palanca, rueda, control de consola, franja y objetos | Bien |
 | Las reglas del turno, iguales en el juego y en Android | 60 de 60 turnos idénticos |
-| Las dos maneras de ver la ciudad: página, carpeta y sin el 3D | Bien |
+| El mapa único: a pie, manejando, en un aparato sin tarjeta gráfica y en la descarga de computador | Bien |
 
-**Lo que no se ha probado:** ningún teléfono, Windows, Mac ni control de consola real. Los avisos de Android compilan y sus reglas están comprobadas, pero nadie los ha visto todavía en un teléfono. Tampoco se ha medido la velocidad del 3D en un celular modesto.
+**Lo que no se ha probado:** ningún teléfono, Windows, Mac ni control de consola real. Los avisos de Android compilan y sus reglas están comprobadas, pero nadie los ha visto todavía en un teléfono. Tampoco se ha medido la velocidad en un celular: aquí no hay tarjeta gráfica. En esta máquina, dibujar un cuadro con volumen toma 63 ms y con los muros pintados 24 ms; sirve para comparar, no para saber cómo irá en un celular.
 
-## 10. El negocio
+## 11. El negocio
 Gratis en la página y en los celulares, con un tope de cien anuncios en toda la vida de una partida; US$ 3, una sola vez, por la versión sin anuncios y con todo abierto; y completa en las tiendas de computador. Nada se vende que no se pueda ganar jugando. Hoy no hay anuncios ni compras conectados: faltan las cuentas. La cuenta entera está en `NEGOCIO-Y-GANANCIAS.md` y los pasos en `LANZAMIENTO.md`.
 
-## 11. Lo que falta
+## 12. Lo que falta
 | Pendiente | Quién |
 |---|---|
-| Dar el sí para publicar la 6.0. Hoy en la página está la 5.0 | El autor |
-| Probar en un teléfono y en un computador reales, sobre todo los avisos y la franja | El autor; las fallas se corrigen aquí |
+| Probar en un teléfono y en un computador reales, sobre todo la fluidez del mapa, los avisos y la franja | El autor; las fallas se corrigen aquí |
 | Decidir qué se vende y qué se regala, y el nombre comercial. «Metro de Medellín», «Metroplús» y «EnCicla» son marcas de entidades públicas: para vender hace falta permiso o un nombre propio | El autor, con un abogado |
 | Cuentas de Google Play, Apple, Steam, anuncios y donaciones | El autor |
 | Versión de iPhone para la tienda: necesita un Mac y la cuenta de Apple | El autor |
-| El muñeco del corredor, que conserva el estilo anterior; diez idiomas más; ordenar código antiguo | Siguiente ronda |
+| El suelo pegado a la cámara, que al manejar se ve algo borroso; el muñeco del corredor, que conserva el estilo anterior; diez idiomas más; ordenar código antiguo | Siguiente ronda |

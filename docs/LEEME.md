@@ -9,7 +9,7 @@
 **De consulta**
 | Documento | Para qué |
 |---|---|
-| `REPORTE-EL-METRO-6.0.md` | El reporte completo del videojuego |
+| `REPORTE-EL-METRO.md` | El reporte completo del videojuego |
 | `investigacion/2026-12-30-partidas-reales.md` | Qué se aprendió de otros juegos |
 | `HISTORIA-PARA-LEER.md` | La historia completa (se genera: `node tools/historia.mjs`) |
 | `FUENTES.md` | De dónde sale cada dato |
